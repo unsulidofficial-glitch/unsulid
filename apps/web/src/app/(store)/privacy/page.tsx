@@ -49,7 +49,9 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc pl-5 space-y-2 text-[#7A6E64]">
               <li>
-                <strong className="text-[#0B0B0B]">Authentication Data:</strong> Mobile phone numbers for 6-digit OTP dispatch and verification. We do not store plain-text OTPs; hashes are ephemeral and expire in 5 minutes.
+                <strong className="text-[#0B0B0B]">Authentication Data:</strong> Google account
+                profile (verified email address, full name, profile photo, and Google account
+                subject identifier) for secure sign-in and HTTP-only session management.
               </li>
               <li>
                 <strong className="text-[#0B0B0B]">Delivery Information:</strong> Full name, shipping address, landmark, PIN code, and contact coordinates for Shiprocket Surat logistics.

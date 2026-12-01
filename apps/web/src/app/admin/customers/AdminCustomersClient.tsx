@@ -29,9 +29,9 @@ export default function AdminCustomersClient() {
     loadCustomers();
   };
 
-  const handleToggleBlock = async (id: string, phone: string, currentlyBlocked: boolean) => {
+  const handleToggleBlock = async (id: string, label: string, currentlyBlocked: boolean) => {
     const action = currentlyBlocked ? 'unblock' : 'restrict';
-    if (!confirm(`Are you sure you want to ${action} customer account for ${phone}?`)) return;
+    if (!confirm(`Are you sure you want to ${action} customer account for ${label}?`)) return;
 
     try {
       const res = await api.admin.toggleBlockCustomer(id);
@@ -54,7 +54,8 @@ export default function AdminCustomersClient() {
           </span>
           <h1 className="font-serif text-3xl font-medium text-white">Customer Accounts</h1>
           <p className="text-xs text-white/50 font-sans mt-1">
-            Registered customer mobile profiles, lifetime order values, and account status controls.
+            Registered Google &amp; customer profiles, contact details, lifetime order values, and
+            account status controls.
           </p>
         </div>
 
@@ -86,7 +87,7 @@ export default function AdminCustomersClient() {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by phone (+91...) or name..."
+          placeholder="Search by email, name, or phone..."
           className="w-full bg-[#141414] border border-white/15 rounded-xl py-2 pl-10 pr-4 text-xs text-white focus:outline-none focus:border-[#C6A15B]"
         />
       </form>
@@ -96,9 +97,9 @@ export default function AdminCustomersClient() {
         <table className="w-full text-left text-xs font-sans">
           <thead className="text-white/40 uppercase tracking-wider text-[10px] border-b border-white/10">
             <tr>
-              <th className="pb-3">Mobile Identifier</th>
-              <th className="pb-3">Customer Name</th>
+              <th className="pb-3">Customer</th>
               <th className="pb-3">Email</th>
+              <th className="pb-3">Mobile</th>
               <th className="pb-3">Orders</th>
               <th className="pb-3">Lifetime Spend</th>
               <th className="pb-3">Status</th>
@@ -115,9 +116,25 @@ export default function AdminCustomersClient() {
             ) : (
               customers.map((c) => (
                 <tr key={c.id} className="hover:bg-white/5 transition-colors">
-                  <td className="py-4 font-mono font-bold text-white text-sm">{c.phone}</td>
-                  <td className="py-4 text-white font-medium">{c.name || 'Anonymous User'}</td>
-                  <td className="py-4 text-white/60 font-mono">{c.email || '—'}</td>
+                  <td className="py-4 text-white font-medium">
+                    <div className="flex items-center gap-2.5">
+                      {c.avatarUrl ? (
+                        <img
+                          src={c.avatarUrl}
+                          alt={c.name || 'Avatar'}
+                          referrerPolicy="no-referrer"
+                          className="w-7 h-7 rounded-full object-cover border border-[#C6A15B]/50"
+                        />
+                      ) : (
+                        <div className="w-7 h-7 rounded-full bg-[#5B0F18] text-[#C6A15B] flex items-center justify-center text-[11px] font-bold">
+                          {(c.name?.[0] || c.email?.[0] || 'U').toUpperCase()}
+                        </div>
+                      )}
+                      <span>{c.name || 'Google User'}</span>
+                    </div>
+                  </td>
+                  <td className="py-4 text-white/80 font-mono text-xs">{c.email || '—'}</td>
+                  <td className="py-4 font-mono text-white/70 text-xs">{c.phone || 'Not added'}</td>
                   <td className="py-4 font-mono text-white/80">{c.totalOrders}</td>
                   <td className="py-4 font-serif font-bold text-sm text-[#C6A15B]">
                     ₹{c.totalSpent.toLocaleString('en-IN')}
@@ -133,7 +150,9 @@ export default function AdminCustomersClient() {
                   </td>
                   <td className="py-4 text-right">
                     <button
-                      onClick={() => handleToggleBlock(c.id, c.phone, c.isBlocked)}
+                      onClick={() =>
+                        handleToggleBlock(c.id, c.email || c.phone || c.id, c.isBlocked)
+                      }
                       className={`text-xs underline font-semibold transition-colors ${
                         c.isBlocked
                           ? 'text-emerald-400 hover:text-emerald-300'

@@ -18,8 +18,12 @@ services:
         generateValue: true
       - key: FRONTEND_URL
         sync: false
-      - key: OTP_PROVIDER
-        value: console
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_CALLBACK_URL
+        sync: false
       - key: INITIAL_ADMIN_EMAIL
         value: admin@unsulid.com
       - key: INITIAL_ADMIN_PASSWORD

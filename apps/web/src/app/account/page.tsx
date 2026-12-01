@@ -2,32 +2,36 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   User as UserIcon,
   Package,
   MapPin,
   LogOut,
   ArrowRight,
-  ShieldCheck,
   ChevronRight,
   Clock,
+  AlertCircle,
+  CheckCircle2,
+  Phone,
 } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import { useAuth } from '@/context/AuthContext';
+import { GoogleLogo } from '@/components/auth/GoogleAuthModal';
 import { api } from '@/lib/api';
 
 export default function AccountPage() {
-  const { user, isAuthenticated, isLoading, logout, openOtpModal } = useAuth();
+  const {
+    user,
+    isAuthenticated,
+    isLoading,
+    logout,
+    openAuthModal,
+    signInWithGoogle,
+    authError,
+    authSuccess,
+  } = useAuth();
   const [orders, setOrders] = useState<any[]>([]);
   const [addresses, setAddresses] = useState<any[]>([]);
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
-      openOtpModal('/account');
-    }
-  }, [isLoading, isAuthenticated, openOtpModal]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -59,21 +63,45 @@ export default function AccountPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="py-20 bg-[#FAF6F0] min-h-[60vh] flex items-center justify-center">
+      <div className="py-20 bg-[#FAF6F0] min-h-[65vh] flex items-center justify-center">
         <Container className="text-center max-w-md mx-auto">
-          <div className="w-16 h-16 rounded-full bg-[#5B0F18]/10 text-[#5B0F18] flex items-center justify-center mx-auto mb-4">
-            <UserIcon className="w-8 h-8" />
+          <div className="bg-white rounded-3xl border border-[#E6D9C9] p-8 shadow-sm">
+            <div className="w-16 h-16 rounded-full bg-[#5B0F18]/10 text-[#5B0F18] flex items-center justify-center mx-auto mb-4">
+              <UserIcon className="w-8 h-8" />
+            </div>
+            <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#C6A15B] font-bold block mb-1">
+              UNSULID® CONCIERGE
+            </span>
+            <h1 className="font-serif text-3xl text-[#0B0B0B] mb-2">Member Account</h1>
+            <p className="text-xs text-[#8B8178] font-sans mb-6 leading-relaxed">
+              Continue with your Google account to manage your profile, saved delivery addresses,
+              and fragrance orders.
+            </p>
+
+            {authError && (
+              <div className="mb-5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-sans flex items-start gap-2 text-left">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{authError}</span>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => signInWithGoogle('/account')}
+              className="w-full py-3.5 px-6 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] text-sm font-sans font-semibold hover:border-[#5B0F18] transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md cursor-pointer"
+            >
+              <GoogleLogo className="w-5 h-5" />
+              <span>Continue with Google</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openAuthModal('/account')}
+              className="mt-3 text-xs font-sans text-[#8B8178] hover:text-[#5B0F18] underline"
+            >
+              Open sign-in dialog
+            </button>
           </div>
-          <h1 className="font-serif text-3xl text-[#0B0B0B] mb-2">Member Concierge</h1>
-          <p className="text-xs text-[#8B8178] font-sans mb-6">
-            Please verify your mobile number to view your orders, saved addresses, and profile.
-          </p>
-          <button
-            onClick={() => openOtpModal('/account')}
-            className="px-8 py-3.5 rounded-full bg-[#5B0F18] text-[#F8F1E7] text-sm font-semibold hover:bg-[#741522] transition-colors"
-          >
-            Sign In with Mobile OTP
-          </button>
         </Container>
       </div>
     );
@@ -82,12 +110,28 @@ export default function AccountPage() {
   return (
     <div className="py-10 lg:py-16 bg-[#FAF6F0] min-h-screen text-[#0B0B0B]">
       <Container>
+        {authSuccess && (
+          <div className="mb-6 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-sans flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{authSuccess}</span>
+          </div>
+        )}
+
         {/* Welcome Header */}
         <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-[#5B0F18] text-[#C6A15B] flex items-center justify-center font-serif text-2xl font-bold shadow-md shrink-0">
-              {(user?.name ? user.name[0] : 'U').toUpperCase()}
-            </div>
+            {user?.avatarUrl ? (
+              <img
+                src={user.avatarUrl}
+                alt={user.name || 'Customer Avatar'}
+                referrerPolicy="no-referrer"
+                className="w-16 h-16 rounded-full object-cover border-2 border-[#C6A15B] shadow-md shrink-0"
+              />
+            ) : (
+              <div className="w-16 h-16 rounded-full bg-[#5B0F18] text-[#C6A15B] flex items-center justify-center font-serif text-2xl font-bold shadow-md shrink-0">
+                {(user?.name ? user.name[0] : user?.email ? user.email[0] : 'U').toUpperCase()}
+              </div>
+            )}
             <div>
               <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#C6A15B] font-bold block mb-0.5">
                 PRIVILEGED CLIENT
@@ -95,9 +139,24 @@ export default function AccountPage() {
               <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#0B0B0B]">
                 {user?.name || 'Fragrance Enthusiast'}
               </h1>
-              <p className="text-xs font-mono text-[#8B8178] mt-0.5">
-                {user?.phone} {user?.email ? `• ${user.email}` : ''}
-              </p>
+              <div className="text-xs font-sans text-[#8B8178] mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                {user?.email && <span className="font-mono">{user.email}</span>}
+                {user?.phone && (
+                  <span className="inline-flex items-center gap-1 font-mono text-[#5B0F18]">
+                    <Phone className="w-3 h-3" />
+                    {user.phone}
+                  </span>
+                )}
+              </div>
+              {(user?.address || user?.city || user?.state || user?.pinCode) && (
+                <p className="text-xs font-sans text-[#7A6E64] mt-1.5 flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />
+                  <span>
+                    {[user.address, user.city, user.state].filter(Boolean).join(', ')}
+                    {user.pinCode ? ` — ${user.pinCode}` : ''}
+                  </span>
+                </p>
+              )}
             </div>
           </div>
 
@@ -123,7 +182,8 @@ export default function AccountPage() {
               Orders &amp; Shipments
             </h2>
             <p className="text-xs text-[#8B8178] font-sans mt-1">
-              {orders.length} {orders.length === 1 ? 'order placed' : 'orders placed'} • Track Surat dispatches
+              {orders.length} {orders.length === 1 ? 'order placed' : 'orders placed'} • Track
+              Surat dispatches
             </p>
             <div className="mt-4 flex items-center gap-1 text-xs font-sans font-semibold text-[#5B0F18]">
               <span>View History</span>
@@ -142,7 +202,8 @@ export default function AccountPage() {
               Delivery Addresses
             </h2>
             <p className="text-xs text-[#8B8178] font-sans mt-1">
-              {addresses.length} saved {addresses.length === 1 ? 'location' : 'locations'} for fast checkout
+              {addresses.length} saved {addresses.length === 1 ? 'location' : 'locations'} for fast
+              checkout
             </p>
             <div className="mt-4 flex items-center gap-1 text-xs font-sans font-semibold text-[#5B0F18]">
               <span>Manage Addresses</span>
@@ -158,13 +219,13 @@ export default function AccountPage() {
               <UserIcon className="w-6 h-6 stroke-[1.5]" />
             </div>
             <h2 className="font-serif text-xl font-medium text-[#0B0B0B] group-hover:text-[#5B0F18] transition-colors">
-              Personal Profile
+              My Profile
             </h2>
             <p className="text-xs text-[#8B8178] font-sans mt-1">
-              Update name, email preferences, and security details
+              View Google profile &amp; edit mobile number, address, city, state, and PIN code
             </p>
             <div className="mt-4 flex items-center gap-1 text-xs font-sans font-semibold text-[#5B0F18]">
-              <span>Edit Details</span>
+              <span>Edit Profile</span>
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </div>
           </Link>
@@ -187,7 +248,9 @@ export default function AccountPage() {
           {orders.length === 0 ? (
             <div className="text-center py-10">
               <Clock className="w-10 h-10 text-[#8B8178]/50 mx-auto mb-3" />
-              <p className="text-sm font-sans text-[#7A6E64] mb-4">You have not placed any orders yet.</p>
+              <p className="text-sm font-sans text-[#7A6E64] mb-4">
+                You have not placed any orders yet.
+              </p>
               <Link
                 href="/shop"
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#5B0F18] text-[#F8F1E7] text-xs font-semibold hover:bg-[#741522] transition-colors"
@@ -213,7 +276,13 @@ export default function AccountPage() {
                       </span>
                     </div>
                     <p className="text-[#8B8178]">
-                      Placed on {new Date(ord.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} • {ord.items.length} items
+                      Placed on{' '}
+                      {new Date(ord.createdAt).toLocaleDateString('en-IN', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}{' '}
+                      • {ord.items.length} items
                     </p>
                   </div>
 
@@ -237,4 +306,3 @@ export default function AccountPage() {
     </div>
   );
 }
-

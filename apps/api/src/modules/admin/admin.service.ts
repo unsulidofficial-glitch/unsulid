@@ -5,6 +5,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { DbStoreService, ProductRecord } from '@/database/db-store.service';
+import { PrismaService } from '@/database/prisma.service';
 import { ShiprocketService } from '@/modules/shipping/shiprocket.service';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
@@ -25,6 +26,7 @@ import {
 export class AdminService {
   constructor(
     private readonly store: DbStoreService,
+    private readonly prisma: PrismaService,
     private readonly shiprocketService: ShiprocketService
   ) {}
 
@@ -474,7 +476,7 @@ export class AdminService {
       const q = search.trim().toLowerCase();
       users = users.filter(
         (u) =>
-          u.phone.includes(q) ||
+          (u.phone && u.phone.toLowerCase().includes(q)) ||
           (u.name && u.name.toLowerCase().includes(q)) ||
           (u.email && u.email.toLowerCase().includes(q))
       );
@@ -487,9 +489,13 @@ export class AdminService {
 
       return {
         id: u.id,
-        phone: u.phone,
-        name: u.name,
-        email: u.email,
+        phone: u.phone || null,
+        name: u.name || null,
+        email: u.email || null,
+        avatarUrl: u.avatarUrl || null,
+        city: u.city || null,
+        state: u.state || null,
+        isGoogleAccount: Boolean(u.googleId),
         isBlocked: u.isBlocked,
         totalOrders: userOrders.length,
         totalSpent,
@@ -499,12 +505,18 @@ export class AdminService {
     });
   }
 
-  toggleBlockCustomer(adminEmail: string, userId: string) {
+  async toggleBlockCustomer(adminEmail: string, userId: string) {
     const user = this.store.users.find((u) => u.id === userId);
     if (!user) throw new NotFoundException('Customer not found');
 
     const prev = user.isBlocked;
     user.isBlocked = !user.isBlocked;
+
+    if (this.prisma.isConnected) {
+      await this.prisma.user
+        .update({ where: { id: user.id }, data: { isBlocked: user.isBlocked } })
+        .catch(() => {});
+    }
 
     this.store.logAdminAction(
       adminEmail,
@@ -517,7 +529,7 @@ export class AdminService {
 
     return {
       success: true,
-      message: `Customer account ${user.phone} is now ${user.isBlocked ? 'RESTRICTED' : 'ACTIVE'}`,
+      message: `Customer account ${user.email || user.phone || user.id} is now ${user.isBlocked ? 'RESTRICTED' : 'ACTIVE'}`,
       isBlocked: user.isBlocked,
     };
   }
@@ -543,7 +555,8 @@ export class AdminService {
       orders = orders.filter(
         (o) =>
           o.orderNumber.toLowerCase().includes(q) ||
-          o.customerSnapshot.phone.includes(q) ||
+          (o.customerSnapshot.phone && o.customerSnapshot.phone.includes(q)) ||
+          (o.customerSnapshot.email && o.customerSnapshot.email.toLowerCase().includes(q)) ||
           (o.customerSnapshot.name && o.customerSnapshot.name.toLowerCase().includes(q))
       );
     }
@@ -583,6 +596,19 @@ export class AdminService {
 
     // Synchronize real-time tracking events and Amazon/Flipkart checkpoints
     this.shiprocketService.syncTrackingEventsForStatus(order, dto.orderStatus);
+
+    if (this.prisma.isConnected) {
+      this.prisma.order
+        .update({
+          where: { id: order.id },
+          data: {
+            orderStatus: order.orderStatus,
+            paymentStatus: order.paymentStatus,
+            notes: order.notes ?? null,
+          },
+        })
+        .catch(() => {});
+    }
 
     this.store.logAdminAction(
       adminEmail,
@@ -630,7 +656,7 @@ export class AdminService {
       `"${o.orderNumber}"`,
       `"${new Date(o.createdAt).toISOString()}"`,
       `"${o.customerSnapshot.name || ''}"`,
-      `"${o.customerSnapshot.phone}"`,
+      `"${o.customerSnapshot.phone || ''}"`,
       `"${o.customerSnapshot.email || ''}"`,
       `"${o.orderStatus}"`,
       `"${o.paymentMethod}"`,

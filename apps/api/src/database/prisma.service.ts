@@ -5,6 +5,7 @@ import { PrismaClient } from '@prisma/client';
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(PrismaService.name);
   public isConnected = false;
+  private connectPromise: Promise<boolean> | null = null;
 
   constructor() {
     super({
@@ -12,17 +13,50 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     });
   }
 
-  async onModuleInit() {
+  async ensureConnected(): Promise<boolean> {
+    if (this.isConnected) return true;
+    if (this.connectPromise) return this.connectPromise;
+
+    this.connectPromise = (async () => {
+      try {
+        await this.$connect();
+        this.isConnected = true;
+        this.logger.log('✅ Connected to PostgreSQL database via Prisma');
+        return true;
+      } catch (error: any) {
+        this.isConnected = false;
+        this.logger.warn(
+          `⚠️ PostgreSQL database connection not established (${error.message || 'connection failed'}). Using resilient fallback state store for local development until live DATABASE_URL is configured.`
+        );
+        return false;
+      }
+    })();
+
+    return this.connectPromise;
+  }
+
+  /**
+   * Retries a Prisma operation once if Neon serverless closed an idle socket.
+   */
+  async withRetry<T>(operation: () => Promise<T>): Promise<T> {
     try {
-      await this.$connect();
-      this.isConnected = true;
-      this.logger.log('✅ Connected to PostgreSQL database via Prisma');
-    } catch (error: any) {
-      this.isConnected = false;
-      this.logger.warn(
-        `⚠️ PostgreSQL database connection not established (${error.message || 'connection failed'}). Using resilient fallback state store for local development until live DATABASE_URL is configured.`
-      );
+      return await operation();
+    } catch (err: any) {
+      const msg = String(err?.message || '');
+      if (
+        msg.includes('Closed') ||
+        msg.includes('P1017') ||
+        msg.includes('Server has closed the connection')
+      ) {
+        await this.$connect().catch(() => {});
+        return await operation();
+      }
+      throw err;
     }
+  }
+
+  async onModuleInit() {
+    await this.ensureConnected();
   }
 
   async onModuleDestroy() {
@@ -31,4 +65,3 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     }
   }
 }
-

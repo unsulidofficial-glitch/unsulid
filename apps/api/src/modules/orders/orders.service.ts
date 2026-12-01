@@ -6,6 +6,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { DbStoreService, OrderRecord, OrderItemRecord } from '@/database/db-store.service';
+import { PrismaService } from '@/database/prisma.service';
 import { CartService } from '@/modules/cart/cart.service';
 import { AddressService } from '@/modules/users/address.service';
 import { PaymentsService } from '@/modules/payments/payments.service';
@@ -19,14 +20,36 @@ export class OrdersService {
 
   constructor(
     private readonly store: DbStoreService,
+    private readonly prisma: PrismaService,
     private readonly cartService: CartService,
     private readonly addressService: AddressService,
     private readonly paymentsService: PaymentsService,
     private readonly shiprocketService: ShiprocketService
-  ) {}
+  ) { }
 
   async createOrder(userId: string, dto: CreateOrderDto) {
-    const user = this.store.users.find((u) => u.id === userId);
+    let user = this.store.users.find((u) => u.id === userId);
+    if (!user && this.prisma.isConnected) {
+      const dbUser = await this.prisma.user.findUnique({ where: { id: userId } });
+      if (dbUser) {
+        user = {
+          id: dbUser.id,
+          googleId: dbUser.googleId ?? undefined,
+          email: dbUser.email ?? undefined,
+          name: dbUser.name ?? undefined,
+          avatarUrl: dbUser.avatarUrl ?? undefined,
+          phone: dbUser.phone ?? undefined,
+          address: dbUser.address ?? undefined,
+          city: dbUser.city ?? undefined,
+          state: dbUser.state ?? undefined,
+          pinCode: dbUser.pinCode ?? undefined,
+          isBlocked: dbUser.isBlocked,
+          createdAt: dbUser.createdAt,
+          updatedAt: dbUser.updatedAt,
+        };
+        this.store.users.push(user);
+      }
+    }
     if (!user) {
       throw new NotFoundException('Customer account not found');
     }
@@ -120,7 +143,7 @@ export class OrdersService {
       paymentMethod: dto.paymentMethod,
       customerSnapshot: {
         name: user.name || addressSnapshot.fullName,
-        phone: user.phone,
+        phone: user.phone || addressSnapshot.phone,
         email: user.email,
       },
       addressSnapshot,
@@ -152,7 +175,7 @@ export class OrdersService {
           orderId,
           orderNumber,
           userId,
-          customerPhone: user.phone,
+          customerPhone: user.phone || addressSnapshot.phone,
         }
       );
       order.razorpayOrderId = razorpayOrderDetails.id;
@@ -160,6 +183,57 @@ export class OrdersService {
 
     // Save order in database store
     this.store.orders.unshift(order);
+
+    // Persist order in PostgreSQL via Prisma
+    if (this.prisma.isConnected) {
+      try {
+        await this.prisma.order.create({
+          data: {
+            id: order.id,
+            orderNumber: order.orderNumber,
+            userId: order.userId,
+            orderStatus: order.orderStatus,
+            paymentStatus: order.paymentStatus,
+            paymentMethod: order.paymentMethod,
+            razorpayOrderId: order.razorpayOrderId ?? null,
+            customerSnapshot: order.customerSnapshot,
+            addressSnapshot: order.addressSnapshot,
+            subtotal: order.subtotal,
+            discountTotal: order.discountTotal,
+            shippingFee: order.shippingFee,
+            codFee: order.codFee,
+            grandTotal: order.grandTotal,
+            couponCode: order.couponCode ?? null,
+            notes: order.notes ?? null,
+            items: {
+              create: order.items.map((item) => ({
+                productId: item.productId,
+                productNameSnapshot: item.productName,
+                productSkuSnapshot: item.productSku,
+                unitPriceSnapshot: item.unitPrice,
+                mrpSnapshot: item.mrp,
+                quantity: item.quantity,
+                subtotal: item.subtotal,
+              })),
+            },
+            ...(order.shipment
+              ? {
+                shipments: {
+                  create: {
+                    awbNumber: order.shipment.awbNumber ?? null,
+                    courierName: order.shipment.courierName ?? null,
+                    status: 'AWB_ASSIGNED',
+                    pickupLocation: order.shipment.pickupLocation,
+                  },
+                },
+              }
+              : {}),
+          },
+        });
+      } catch (err: any) {
+        this.logger.warn(`Order DB persist note: ${err.message}`);
+      }
+    }
 
     // Record coupon usage if applied
     if (dto.couponCode && calc.discountTotal > 0) {
@@ -247,6 +321,15 @@ export class OrdersService {
     order.orderStatus = 'CANCELLED';
     order.notes = `Customer Cancellation: ${reason}`;
     order.updatedAt = new Date();
+
+    if (this.prisma.isConnected) {
+      await this.prisma.order
+        .update({
+          where: { id: order.id },
+          data: { orderStatus: 'CANCELLED', notes: order.notes },
+        })
+        .catch(() => { });
+    }
 
     // Restore inventory stock
     for (const item of order.items) {

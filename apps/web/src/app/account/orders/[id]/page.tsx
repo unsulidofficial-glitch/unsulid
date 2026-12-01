@@ -26,7 +26,7 @@ import { api } from '@/lib/api';
 export default function OrderDetailPage() {
   const params = useParams();
   const id = params?.id as string;
-  const { isAuthenticated, isLoading, openOtpModal } = useAuth();
+  const { isAuthenticated, isLoading, openAuthModal } = useAuth();
   const [order, setOrder] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -53,12 +53,12 @@ export default function OrderDetailPage() {
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      openOtpModal(`/account/orders/${id}`);
+      openAuthModal(`/account/orders/${id}`);
     }
     if (isAuthenticated && id) {
       loadOrder(true);
     }
-  }, [id, isAuthenticated, isLoading, openOtpModal]);
+  }, [id, isAuthenticated, isLoading, openAuthModal]);
 
   const handleCancelOrder = async (e: React.FormEvent) => {
     e.preventDefault();

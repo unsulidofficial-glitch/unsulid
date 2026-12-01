@@ -9,13 +9,13 @@ import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
 
 export default function OrdersPage() {
-  const { isAuthenticated, isLoading, openOtpModal } = useAuth();
+  const { isAuthenticated, isLoading, openAuthModal } = useAuth();
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      openOtpModal('/account/orders');
+      openAuthModal('/account/orders');
     }
     if (isAuthenticated) {
       api.orders
@@ -25,7 +25,7 @@ export default function OrdersPage() {
         })
         .finally(() => setLoading(false));
     }
-  }, [isAuthenticated, isLoading, openOtpModal]);
+  }, [isAuthenticated, isLoading, openAuthModal]);
 
   if (!isAuthenticated) return null;
 
@@ -97,13 +97,12 @@ export default function OrdersPage() {
 
                   <div className="flex items-center gap-2">
                     <span
-                      className={`px-3 py-1 rounded-full text-[10px] font-sans font-bold uppercase ${
-                        ord.orderStatus === 'DELIVERED'
+                      className={`px-3 py-1 rounded-full text-[10px] font-sans font-bold uppercase ${ord.orderStatus === 'DELIVERED'
                           ? 'bg-emerald-100 text-emerald-800'
                           : ord.orderStatus === 'CANCELLED'
-                          ? 'bg-red-100 text-red-800'
-                          : 'bg-[#5B0F18] text-white'
-                      }`}
+                            ? 'bg-red-100 text-red-800'
+                            : 'bg-[#5B0F18] text-white'
+                        }`}
                     >
                       {ord.orderStatus}
                     </span>

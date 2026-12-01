@@ -20,11 +20,12 @@ import {
 import Container from '@/components/ui/Container';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
+import { GoogleLogo } from '@/components/auth/GoogleAuthModal';
 import { api } from '@/lib/api';
 
 export default function CheckoutPage() {
   const { items, clearCart, appliedCoupon, breakdown, refreshBreakdown } = useCart();
-  const { user, isAuthenticated, openOtpModal } = useAuth();
+  const { user, isAuthenticated, openAuthModal, signInWithGoogle } = useAuth();
   const router = useRouter();
 
   // Address State
@@ -50,7 +51,7 @@ export default function CheckoutPage() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [createdOrder, setCreatedOrder] = useState<any | null>(null);
 
-  // Fetch saved addresses if logged in
+  // Fetch saved addresses and prefill checkout form from saved profile
   useEffect(() => {
     if (isAuthenticated) {
       api.addresses
@@ -69,11 +70,21 @@ export default function CheckoutPage() {
           setUseNewAddress(true);
         });
 
-      if (user?.name && !addressForm.fullName) {
+      if (user) {
+        const rawAddr = (user.address || '').trim();
+        const commaIdx = rawAddr.indexOf(',');
+        const defaultHouse = commaIdx > -1 ? rawAddr.slice(0, commaIdx).trim() : rawAddr;
+        const defaultStreet = commaIdx > -1 ? rawAddr.slice(commaIdx + 1).trim() : '';
+
         setAddressForm((prev) => ({
           ...prev,
-          fullName: user.name || '',
-          phone: user.phone ? user.phone.replace('+91', '') : '',
+          fullName: prev.fullName || user.name || '',
+          phone: prev.phone || (user.phone ? user.phone.replace(/^\+91/, '') : ''),
+          houseBuilding: prev.houseBuilding || defaultHouse,
+          streetLocality: prev.streetLocality || defaultStreet,
+          city: prev.city || user.city || '',
+          state: prev.state || user.state || '',
+          pinCode: prev.pinCode || user.pinCode || '',
         }));
       }
     } else {
@@ -117,7 +128,7 @@ export default function CheckoutPage() {
 
     // 1. Must be authenticated
     if (!isAuthenticated) {
-      openOtpModal('/checkout');
+      openAuthModal('/checkout');
       return;
     }
 
@@ -287,20 +298,23 @@ export default function CheckoutPage() {
           </div>
         </div>
 
-        {/* Guest Mobile OTP Prompt Banner */}
+        {/* Guest Google Sign-In Prompt Banner */}
         {!isAuthenticated && (
           <div className="mb-8 p-5 rounded-2xl bg-[#5B0F18] text-[#F8F1E7] shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="font-serif text-lg font-medium">Already have an account?</h2>
               <p className="font-sans text-xs text-[#F8F1E7]/80 mt-0.5">
-                Sign in with your mobile OTP to use saved addresses and track this shipment.
+                Continue with Google to prefill your saved profile, delivery addresses, and track
+                this shipment.
               </p>
             </div>
             <button
-              onClick={() => openOtpModal('/checkout')}
-              className="px-6 py-2.5 rounded-full bg-[#F8F1E7] text-[#0B0B0B] font-sans text-xs font-bold hover:bg-white transition-colors shrink-0"
+              type="button"
+              onClick={() => signInWithGoogle('/checkout')}
+              className="px-6 py-2.5 rounded-full bg-white text-[#0B0B0B] font-sans text-xs font-bold hover:bg-[#FAF6F0] transition-colors shrink-0 inline-flex items-center gap-2 cursor-pointer shadow-sm"
             >
-              Sign In with Mobile OTP
+              <GoogleLogo className="w-4 h-4" />
+              <span>Continue with Google</span>
             </button>
           </div>
         )}

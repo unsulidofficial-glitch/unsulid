@@ -1,30 +1,46 @@
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') || 'http://localhost:3000';
+const SERVER_API_URL =
+  process.env.INTERNAL_BACKEND_URL?.replace(/\/$/, '') ||
+  process.env.BACKEND_URL?.replace(/\/$/, '') ||
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ||
+  'http://localhost:3000';
+
+function getCookie(name: string): string | null {
+  if (typeof document === 'undefined') return null;
+  const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return match ? decodeURIComponent(match[1]) : null;
+}
 
 async function request<T = any>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const url = `${API_URL}/api${path.startsWith('/') ? path : `/${path}`}`;
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  // In the browser, use same-origin /api/* (proxied via Next.js rewrites) so HTTP-only cookies work as first-party cookies
+  const url =
+    typeof window !== 'undefined'
+      ? `/api${normalizedPath}`
+      : `${SERVER_API_URL}/api${normalizedPath}`;
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(options.headers as Record<string, string>),
   };
 
-  // Attach auth tokens from localStorage for foolproof cross-origin compatibility
   if (typeof window !== 'undefined') {
-    if (path.startsWith('/admin')) {
+    if (normalizedPath.startsWith('/admin')) {
       const adminToken = localStorage.getItem('unsulid_admin_token');
       if (adminToken && !headers['Authorization']) {
         headers['Authorization'] = `Bearer ${adminToken}`;
         headers['x-admin-token'] = adminToken;
       }
     } else {
-      const userToken = localStorage.getItem('unsulid_session');
-      if (userToken && !headers['Authorization']) {
-        headers['Authorization'] = `Bearer ${userToken}`;
-        headers['x-session-token'] = userToken;
+      // Attach double-submit CSRF token for mutating customer requests
+      const method = (options.method || 'GET').toUpperCase();
+      if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+        const csrfToken = getCookie('unsulid_csrf');
+        if (csrfToken) {
+          headers['x-csrf-token'] = csrfToken;
+        }
       }
     }
   }
@@ -49,23 +65,25 @@ async function request<T = any>(
 
 export const api = {
   auth: {
-    sendOtp: (phone: string) =>
-      request('/auth/send-otp', {
-        method: 'POST',
-        body: JSON.stringify({ phone }),
-      }),
-    verifyOtp: async (phone: string, otp: string) => {
-      const res = await request('/auth/verify-otp', {
-        method: 'POST',
-        body: JSON.stringify({ phone, otp }),
-      });
-      if (res?.token && typeof window !== 'undefined') {
-        localStorage.setItem('unsulid_session', res.token);
-      }
-      return res;
+    config: () => request('/auth/config'),
+    getGoogleSignInUrl: (redirect?: string) => {
+      const target = redirect || '/account';
+      return `/api/auth/google?redirect=${encodeURIComponent(target)}`;
     },
+    verifyGoogleToken: (idToken: string) =>
+      request('/auth/google/token', {
+        method: 'POST',
+        body: JSON.stringify({ idToken }),
+      }),
     me: () => request('/auth/me'),
-    updateProfile: (data: { name?: string; email?: string }) =>
+    updateProfile: (data: {
+      name?: string;
+      phone?: string;
+      address?: string;
+      city?: string;
+      state?: string;
+      pinCode?: string;
+    }) =>
       request('/auth/profile', {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -182,7 +200,6 @@ export const api = {
       });
       if (res?.token && typeof window !== 'undefined') {
         localStorage.setItem('unsulid_admin_token', res.token);
-        // Set cookie on the storefront origin so Next.js middleware and SSR can inspect it immediately
         document.cookie = `unsulid_admin_token=${res.token}; path=/; max-age=604800; SameSite=Lax`;
       }
       return res;
@@ -273,4 +290,3 @@ export const api = {
     getAuditLogs: () => request('/admin/audit-logs'),
   },
 };
-

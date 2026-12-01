@@ -6,92 +6,162 @@ import { api } from '@/lib/api';
 
 export interface User {
   id: string;
-  phone: string;
-  name?: string;
-  email?: string;
+  email?: string | null;
+  name?: string | null;
+  avatarUrl?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  city?: string | null;
+  state?: string | null;
+  pinCode?: string | null;
   createdAt?: string;
+}
+
+export interface ProfileUpdateInput {
+  name?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  pinCode?: string;
 }
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  isOtpModalOpen: boolean;
+  isAuthModalOpen: boolean;
   destination: string | null;
-  openOtpModal: (dest?: string) => void;
-  closeOtpModal: () => void;
-  sendOtp: (phone: string) => Promise<{ success: boolean; message: string; devOtp?: string }>;
-  verifyOtp: (phone: string, otp: string) => Promise<boolean>;
-  updateProfile: (data: { name?: string; email?: string }) => Promise<void>;
+  authError: string | null;
+  authSuccess: string | null;
+  googleConfigured: boolean | null;
+  openAuthModal: (dest?: string) => void;
+  closeAuthModal: () => void;
+  clearAuthMessages: () => void;
+  signInWithGoogle: (dest?: string) => void;
+  refreshUser: () => Promise<void>;
+  updateProfile: (data: ProfileUpdateInput) => Promise<void>;
   logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const OAUTH_ERROR_MESSAGES: Record<string, string> = {
+  cancelled: 'Google sign-in was cancelled. You can try again whenever you are ready.',
+  invalid_state: 'Security check expired or did not match. Please try signing in with Google again.',
+  oauth_not_configured:
+    'Google Sign-In is not configured yet on the server. Please add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.',
+  account_restricted: 'This account has been restricted. Please contact UNSULID concierge.',
+  google_verification_failed: 'Unable to verify your Google sign-in. Please try again.',
+  oauth_failed: 'Google sign-in could not be completed. Please try again.',
+};
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [destination, setDestination] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authSuccess, setAuthSuccess] = useState<string | null>(null);
+  const [googleConfigured, setGoogleConfigured] = useState<boolean | null>(null);
   const router = useRouter();
 
-  // Check current session on mount
+  const refreshUser = useCallback(async () => {
+    try {
+      const res = await api.auth.me();
+      if (res?.authenticated && res?.user) {
+        setUser(res.user);
+      } else {
+        setUser(null);
+      }
+    } catch {
+      setUser(null);
+    }
+  }, []);
+
+  // Check current session and OAuth callback query parameters on mount
   useEffect(() => {
     let mounted = true;
-    api.auth
-      .me()
-      .then((res) => {
-        if (mounted && res?.user) {
-          setUser(res.user);
+
+    const init = async () => {
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        const authParam = url.searchParams.get('auth');
+        const errorParam = url.searchParams.get('auth_error');
+
+        if (authParam === 'success') {
+          setAuthSuccess('Signed in with Google successfully.');
+          setAuthError(null);
+          url.searchParams.delete('auth');
+          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+        } else if (errorParam) {
+          setAuthError(OAUTH_ERROR_MESSAGES[errorParam] || 'Google authentication failed.');
+          setAuthSuccess(null);
+          setIsAuthModalOpen(true);
+          url.searchParams.delete('auth_error');
+          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
         }
-      })
-      .catch(() => {
-        // Not authenticated
-      })
-      .finally(() => {
+      }
+
+      try {
+        const [meRes, cfgRes] = await Promise.allSettled([api.auth.me(), api.auth.config()]);
+        if (mounted) {
+          if (meRes.status === 'fulfilled' && meRes.value?.authenticated && meRes.value?.user) {
+            setUser(meRes.value.user);
+          } else {
+            setUser(null);
+          }
+          if (cfgRes.status === 'fulfilled' && typeof cfgRes.value?.googleConfigured === 'boolean') {
+            setGoogleConfigured(cfgRes.value.googleConfigured);
+          }
+        }
+      } finally {
         if (mounted) setIsLoading(false);
-      });
+      }
+    };
+
+    init();
 
     return () => {
       mounted = false;
     };
   }, []);
 
-  const openOtpModal = useCallback((dest?: string) => {
+  const openAuthModal = useCallback((dest?: string) => {
+    setAuthError(null);
     if (dest) setDestination(dest);
-    setIsOtpModalOpen(true);
+    setIsAuthModalOpen(true);
   }, []);
 
-  const closeOtpModal = useCallback(() => {
-    setIsOtpModalOpen(false);
+  const closeAuthModal = useCallback(() => {
+    setIsAuthModalOpen(false);
+    setAuthError(null);
   }, []);
 
-  const sendOtp = useCallback(async (phone: string) => {
-    const res = await api.auth.sendOtp(phone);
-    return res;
+  const clearAuthMessages = useCallback(() => {
+    setAuthError(null);
+    setAuthSuccess(null);
   }, []);
 
-  const verifyOtp = useCallback(
-    async (phone: string, otp: string): Promise<boolean> => {
-      const res = await api.auth.verifyOtp(phone, otp);
-      if (res?.user) {
-        setUser(res.user);
-        setIsOtpModalOpen(false);
-
-        // If there was an intended checkout or destination page, navigate there
-        if (destination) {
-          const dest = destination;
-          setDestination(null);
-          router.push(dest);
-        }
-        return true;
+  const signInWithGoogle = useCallback(
+    (dest?: string) => {
+      setAuthError(null);
+      setAuthSuccess(null);
+      const target =
+        dest ||
+        destination ||
+        (typeof window !== 'undefined' && window.location.pathname !== '/'
+          ? window.location.pathname
+          : '/account');
+      const authUrl = api.auth.getGoogleSignInUrl(target);
+      if (typeof window !== 'undefined') {
+        window.location.href = authUrl;
       }
-      return false;
     },
-    [destination, router]
+    [destination]
   );
 
-  const updateProfile = useCallback(async (data: { name?: string; email?: string }) => {
+  const updateProfile = useCallback(async (data: ProfileUpdateInput) => {
     const res = await api.auth.updateProfile(data);
     if (res?.user) {
       setUser((prev) => (prev ? { ...prev, ...res.user } : res.user));
@@ -103,6 +173,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       await api.auth.logout();
     } finally {
       setUser(null);
+      setAuthSuccess(null);
+      setAuthError(null);
       router.push('/');
     }
   }, [router]);
@@ -113,12 +185,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         user,
         isAuthenticated: !!user,
         isLoading,
-        isOtpModalOpen,
+        isAuthModalOpen,
         destination,
-        openOtpModal,
-        closeOtpModal,
-        sendOtp,
-        verifyOtp,
+        authError,
+        authSuccess,
+        googleConfigured,
+        openAuthModal,
+        closeAuthModal,
+        clearAuthMessages,
+        signInWithGoogle,
+        refreshUser,
         updateProfile,
         logout,
       }}
@@ -135,4 +211,3 @@ export const useAuth = () => {
   }
   return context;
 };
-

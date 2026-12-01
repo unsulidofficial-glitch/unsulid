@@ -35,43 +35,32 @@ Assert-Test ($hc.name -eq "HIGH CLASS" -and $hc.isPurchasable -eq $true) "HIGH C
 Assert-Test ($bl.name -eq "BLACK" -and $bl.isPurchasable -eq $true) "BLACK is purchasable at launch"
 
 # ------------------------------------------------------------------------------
-# TEST GROUP 2: MOBILE AUTHENTICATION & OTP
+# TEST GROUP 2: GOOGLE AUTHENTICATION & OTP REMOVAL
 # ------------------------------------------------------------------------------
-Write-Host "`n[GROUP 2] Customer Mobile OTP Authentication" -ForegroundColor Yellow
-$testPhone = "9876543210"
+Write-Host "`n[GROUP 2] Google Sign-In & Phone OTP Removal" -ForegroundColor Yellow
 
-# Send OTP
-$otpSend = Invoke-RestMethod -Uri "$baseUrl/auth/send-otp" -Method POST -ContentType "application/json" -Body "{`"phone`":`"$testPhone`"}"
-Assert-Test ($otpSend.success -eq $true) "OTP dispatched successfully"
-Assert-Test ($otpSend.devOtp -ne $null) "Dev OTP generated for verification"
-$devOtp = $otpSend.devOtp
-
-# Cooldown test: Immediate resend must be rejected with 400
+# Confirm obsolete OTP endpoints return 404
 try {
-    $resendReject = Invoke-RestMethod -Uri "$baseUrl/auth/send-otp" -Method POST -ContentType "application/json" -Body "{`"phone`":`"$testPhone`"}"
-    Assert-Test ($false) "Immediate resend was not rejected"
+    $null = Invoke-RestMethod -Uri "$baseUrl/auth/send-otp" -Method POST -ContentType "application/json" -Body '{"phone":"9876543210"}'
+    Assert-Test ($false) "Obsolete /auth/send-otp still reachable"
 } catch {
-    Assert-Test ($true) "OTP cooldown enforced (Immediate resend rejected)"
+    Assert-Test ($true) "Obsolete /auth/send-otp removed (404)"
 }
 
-# Invalid OTP test
 try {
-    $badVerify = Invoke-RestMethod -Uri "$baseUrl/auth/verify-otp" -Method POST -ContentType "application/json" -Body "{`"phone`":`"$testPhone`",`"otp`":`"000000`"}"
-    Assert-Test ($false) "Invalid OTP was accepted"
+    $null = Invoke-RestMethod -Uri "$baseUrl/auth/verify-otp" -Method POST -ContentType "application/json" -Body '{"phone":"9876543210","otp":"123456"}'
+    Assert-Test ($false) "Obsolete /auth/verify-otp still reachable"
 } catch {
-    Assert-Test ($true) "Invalid OTP rejected"
+    Assert-Test ($true) "Obsolete /auth/verify-otp removed (404)"
 }
 
-# Valid OTP test
-$verifyRes = Invoke-RestMethod -Uri "$baseUrl/auth/verify-otp" -Method POST -ContentType "application/json" -Body "{`"phone`":`"$testPhone`",`"otp`":`"$devOtp`"}"
-Assert-Test ($verifyRes.success -eq $true) "Valid OTP verified"
-Assert-Test ($verifyRes.token -ne $null) "Session token issued"
-$custToken = $verifyRes.token
-$custHeaders = @{ "Authorization" = "Bearer $custToken" }
+$authCfg = Invoke-RestMethod -Uri "$baseUrl/auth/config" -Method GET
+Assert-Test ($authCfg.success -eq $true) "GET /api/auth/config returns auth configuration"
 
-# Authenticated profile test
-$meRes = Invoke-RestMethod -Uri "$baseUrl/auth/me" -Method GET -Headers $custHeaders
-Assert-Test ($meRes.user.phone -eq "+91$testPhone") "Profile retrieves authenticated user"
+$meUnauth = Invoke-RestMethod -Uri "$baseUrl/auth/me" -Method GET
+Assert-Test ($meUnauth.authenticated -eq $false) "Unauthenticated /api/auth/me returns authenticated=false"
+
+Write-Host "  ℹ️  Run 'node scripts/test-google-auth.js' for full Google Sign-In, CSRF, Profile & Checkout E2E verification." -ForegroundColor Gray
 
 # ------------------------------------------------------------------------------
 # TEST GROUP 3: CUSTOMER ADDRESS MANAGEMENT

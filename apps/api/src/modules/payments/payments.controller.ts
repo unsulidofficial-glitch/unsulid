@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { PaymentsService } from './payments.service';
 import { DbStoreService } from '@/database/db-store.service';
+import { PrismaService } from '@/database/prisma.service';
 import { ShiprocketService } from '@/modules/shipping/shiprocket.service';
 import { AuthGuard } from '@/modules/auth/auth.guard';
 import { IsString, IsNotEmpty } from 'class-validator';
@@ -39,6 +40,7 @@ export class PaymentsController {
   constructor(
     private readonly paymentsService: PaymentsService,
     private readonly store: DbStoreService,
+    private readonly prisma: PrismaService,
     private readonly shiprocketService: ShiprocketService
   ) {}
 
@@ -79,6 +81,19 @@ export class PaymentsController {
     if (!order.shipment) {
       const shipment = await this.shiprocketService.createShipmentForOrder(order);
       order.shipment = shipment;
+    }
+
+    if (this.prisma.isConnected) {
+      await this.prisma.order
+        .update({
+          where: { id: order.id },
+          data: {
+            paymentStatus: 'PAID',
+            orderStatus: 'CONFIRMED',
+            razorpayPaymentId: dto.razorpayPaymentId,
+          },
+        })
+        .catch(() => {});
     }
 
     this.logger.log(

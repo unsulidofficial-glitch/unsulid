@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import { AuthProvider } from '@/context/AuthContext';
 import { CartProvider } from '@/context/CartContext';
 import CartToast from '@/components/cart/CartToast';
-import OtpModal from '@/components/auth/OtpModal';
+import GoogleAuthModal from '@/components/auth/GoogleAuthModal';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -76,7 +76,7 @@ export default function RootLayout({
           <CartProvider>
             {children}
             <CartToast />
-            <OtpModal />
+            <GoogleAuthModal />
           </CartProvider>
         </AuthProvider>
       </body>

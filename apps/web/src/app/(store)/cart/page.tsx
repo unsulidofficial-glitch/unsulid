@@ -30,7 +30,7 @@ export default function CartPage() {
     removeCoupon,
     breakdown,
   } = useCart();
-  const { isAuthenticated, openOtpModal } = useAuth();
+  const { isAuthenticated, openAuthModal } = useAuth();
   const router = useRouter();
 
   const [couponInput, setCouponInput] = useState('');
@@ -58,7 +58,7 @@ export default function CartPage() {
 
   const handleCheckoutClick = () => {
     if (!isAuthenticated) {
-      openOtpModal('/checkout');
+      openAuthModal('/checkout');
     } else {
       router.push('/checkout');
     }

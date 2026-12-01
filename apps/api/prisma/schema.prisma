@@ -64,20 +64,27 @@ enum ShipmentStatus {
 }
 
 model User {
-  id           String            @id @default(uuid())
-  phone        String            @unique
+  id           String        @id @default(uuid())
+  googleId     String?       @unique
+  email        String?       @unique
   name         String?
-  email        String?
-  isBlocked    Boolean           @default(false)
-  createdAt    DateTime          @default(now())
-  updatedAt    DateTime          @updatedAt
+  avatarUrl    String?
+  phone        String?
+  address      String?
+  city         String?
+  state        String?
+  pinCode      String?
+  isBlocked    Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
   addresses    Address[]
   sessions     UserSession[]
-  otps         OtpVerification[]
   orders       Order[]
   cart         Cart?
   couponUsages CouponUsage[]
 
+  @@index([googleId])
+  @@index([email])
   @@index([phone])
 }
 
@@ -94,21 +101,6 @@ model UserSession {
 
   @@index([token])
   @@index([userId])
-}
-
-model OtpVerification {
-  id         String   @id @default(uuid())
-  phone      String
-  hashedOtp  String
-  attempts   Int      @default(0)
-  isUsed     Boolean  @default(false)
-  expiresAt  DateTime
-  ipAddress  String?
-  createdAt  DateTime @default(now())
-  userId     String?
-  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
-
-  @@index([phone, isUsed, expiresAt])
 }
 
 model AdminUser {

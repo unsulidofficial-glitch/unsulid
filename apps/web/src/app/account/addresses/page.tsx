@@ -17,7 +17,7 @@ import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
 
 export default function AddressesPage() {
-  const { isAuthenticated, isLoading, openOtpModal } = useAuth();
+  const { user, isAuthenticated, isLoading, openAuthModal } = useAuth();
   const [addresses, setAddresses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -48,12 +48,22 @@ export default function AddressesPage() {
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      openOtpModal('/account/addresses');
+      openAuthModal('/account/addresses');
     }
     if (isAuthenticated) {
       loadAddresses();
+      if (user) {
+        setForm((prev) => ({
+          ...prev,
+          fullName: prev.fullName || user.name || '',
+          phone: prev.phone || (user.phone ? user.phone.replace(/^\+91/, '') : ''),
+          city: prev.city || user.city || '',
+          state: prev.state || user.state || '',
+          pinCode: prev.pinCode || user.pinCode || '',
+        }));
+      }
     }
-  }, [isAuthenticated, isLoading, openOtpModal]);
+  }, [isAuthenticated, isLoading, openAuthModal, user]);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -159,9 +169,8 @@ export default function AddressesPage() {
             {addresses.map((addr) => (
               <div
                 key={addr.id}
-                className={`p-5 rounded-2xl bg-white border transition-all relative flex flex-col justify-between ${
-                  addr.isDefault ? 'border-[#5B0F18] shadow-sm' : 'border-[#E6D9C9]'
-                }`}
+                className={`p-5 rounded-2xl bg-white border transition-all relative flex flex-col justify-between ${addr.isDefault ? 'border-[#5B0F18] shadow-sm' : 'border-[#E6D9C9]'
+                  }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">

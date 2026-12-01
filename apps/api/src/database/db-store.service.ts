@@ -24,9 +24,15 @@ export interface ProductRecord {
 
 export interface UserRecord {
   id: string;
-  phone: string;
-  name?: string;
+  googleId?: string;
   email?: string;
+  name?: string;
+  avatarUrl?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  pinCode?: string;
   isBlocked: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -206,16 +212,6 @@ export class DbStoreService implements OnModuleInit {
   public products: ProductRecord[] = [];
   public users: UserRecord[] = [];
   public sessions: { token: string; userId: string; expiresAt: Date }[] = [];
-  public otps: {
-    id: string;
-    phone: string;
-    hashedOtp: string;
-    devOtp?: string;
-    attempts: number;
-    isUsed: boolean;
-    expiresAt: Date;
-    createdAt: Date;
-  }[] = [];
   public addresses: AddressRecord[] = [];
   public carts: CartRecord[] = [];
   public orders: OrderRecord[] = [];
@@ -243,6 +239,188 @@ export class DbStoreService implements OnModuleInit {
 
   async onModuleInit() {
     await this.seedInitialData();
+    await this.prisma.ensureConnected();
+    await this.syncWithPostgreSQL();
+  }
+
+  private async syncWithPostgreSQL() {
+    if (!this.prisma.isConnected) return;
+
+    try {
+      // 1. Seed default products to PostgreSQL if empty
+      const dbProductCount = await this.prisma.product.count();
+      if (dbProductCount === 0) {
+        for (const p of this.products) {
+          await this.prisma.product.upsert({
+            where: { slug: p.slug },
+            update: {},
+            create: {
+              id: p.id,
+              name: p.name,
+              slug: p.slug,
+              description: p.description,
+              mrp: p.mrp,
+              sellingPrice: p.sellingPrice,
+              discountPrice: p.discountPrice ?? null,
+              status: p.status,
+              category: p.category,
+              occasion: p.occasion,
+              brandPersonality: p.brandPersonality,
+              bottleSize: p.bottleSize,
+              isPurchasable: p.isPurchasable,
+              images: {
+                create: p.images.map((img, i) => ({
+                  url: img.url,
+                  altText: img.altText,
+                  displayOrder: i,
+                  isPrimary: img.isPrimary,
+                })),
+              },
+              inventory: {
+                create: {
+                  quantity: p.stock,
+                },
+              },
+            },
+          });
+        }
+      }
+
+      // 2. Ensure default seed customer usr_rajesh exists in DB if not already present
+      await this.prisma.user.upsert({
+        where: { id: 'usr_rajesh' },
+        update: {},
+        create: {
+          id: 'usr_rajesh',
+          email: 'rajesh@unsulid.com',
+          name: 'Rajesh Kumar',
+          phone: '+919568845314',
+          address: 'Flat 402, Royal Palms Residency, Ring Road',
+          city: 'Surat',
+          state: 'Gujarat',
+          pinCode: '395007',
+        },
+      }).catch(() => {});
+
+      const dbUsers = await this.prisma.user.findMany({
+        orderBy: { createdAt: 'desc' },
+      });
+
+      this.users = dbUsers.map((u) => ({
+        id: u.id,
+        googleId: u.googleId ?? undefined,
+        email: u.email ?? undefined,
+        name: u.name ?? undefined,
+        avatarUrl: u.avatarUrl ?? undefined,
+        phone: u.phone ?? undefined,
+        address: u.address ?? undefined,
+        city: u.city ?? undefined,
+        state: u.state ?? undefined,
+        pinCode: u.pinCode ?? undefined,
+        isBlocked: u.isBlocked,
+        createdAt: u.createdAt,
+        updatedAt: u.updatedAt,
+      }));
+
+      // 3. Load persisted addresses from PostgreSQL
+      const dbAddresses = await this.prisma.address.findMany({
+        orderBy: { createdAt: 'desc' },
+      });
+      this.addresses = dbAddresses.map((a) => ({
+        id: a.id,
+        userId: a.userId,
+        fullName: a.fullName,
+        phone: a.phone,
+        houseBuilding: a.houseBuilding,
+        streetLocality: a.streetLocality,
+        city: a.city,
+        state: a.state,
+        pinCode: a.pinCode,
+        deliveryInstructions: a.deliveryInstructions ?? undefined,
+        isDefault: a.isDefault,
+        createdAt: a.createdAt,
+        updatedAt: a.updatedAt,
+      }));
+
+      // 4. Load persisted active sessions from PostgreSQL
+      const dbSessions = await this.prisma.userSession.findMany({
+        where: { expiresAt: { gt: new Date() } },
+      });
+      for (const s of dbSessions) {
+        if (!this.sessions.some((existing) => existing.token === s.token)) {
+          this.sessions.push({
+            token: s.token,
+            userId: s.userId,
+            expiresAt: s.expiresAt,
+          });
+        }
+      }
+
+      // 5. Load persisted orders from PostgreSQL (preserving seed order UNS-2026-1001)
+      const dbOrders = await this.prisma.order.findMany({
+        include: {
+          items: true,
+          shipments: { include: { trackingEvents: true } },
+        },
+        orderBy: { createdAt: 'desc' },
+      });
+
+      for (const o of dbOrders) {
+        if (!this.orders.some((existing) => existing.id === o.id || existing.orderNumber === o.orderNumber)) {
+          const ship = o.shipments?.[0];
+          this.orders.push({
+            id: o.id,
+            orderNumber: o.orderNumber,
+            userId: o.userId,
+            orderStatus: o.orderStatus as OrderRecord['orderStatus'],
+            paymentStatus: o.paymentStatus as OrderRecord['paymentStatus'],
+            paymentMethod: o.paymentMethod as OrderRecord['paymentMethod'],
+            razorpayOrderId: o.razorpayOrderId ?? undefined,
+            razorpayPaymentId: o.razorpayPaymentId ?? undefined,
+            customerSnapshot: (o.customerSnapshot as any) || {},
+            addressSnapshot: (o.addressSnapshot as any) || {},
+            items: o.items.map((item) => ({
+              productId: item.productId,
+              productName: item.productNameSnapshot,
+              productSku: item.productSkuSnapshot,
+              unitPrice: Number(item.unitPriceSnapshot),
+              mrp: Number(item.mrpSnapshot),
+              quantity: item.quantity,
+              subtotal: Number(item.subtotal),
+            })),
+            subtotal: Number(o.subtotal),
+            discountTotal: Number(o.discountTotal),
+            shippingFee: Number(o.shippingFee),
+            codFee: Number(o.codFee),
+            grandTotal: Number(o.grandTotal),
+            couponCode: o.couponCode ?? undefined,
+            notes: o.notes ?? undefined,
+            shipment: ship
+              ? {
+                  awbNumber: ship.awbNumber ?? undefined,
+                  courierName: ship.courierName ?? undefined,
+                  status: ship.status,
+                  pickupLocation: ship.pickupLocation,
+                  trackingEvents: ship.trackingEvents.map((ev) => ({
+                    status: ev.status,
+                    activity: ev.activity,
+                    location: ev.location ?? undefined,
+                    timestamp: ev.timestamp,
+                  })),
+                }
+              : undefined,
+            createdAt: o.createdAt,
+            updatedAt: o.updatedAt,
+          });
+        }
+      }
+
+      this.logger.log(
+        `✅ Synchronized PostgreSQL state: ${this.users.length} users, ${this.addresses.length} addresses, ${this.orders.length} orders`
+      );
+    } catch (err: any) {
+      this.logger.warn(`⚠️ PostgreSQL sync warning: ${err.message}`);
+    }
   }
 
   private async seedInitialData() {
@@ -397,7 +575,23 @@ export class DbStoreService implements OnModuleInit {
       },
     ];
 
-    // 4. Initial Seed Order (UNS-2026-1001) for Real-Time Tracking Demo
+    // 4. Initial Seed Order (UNS-2026-1001) & Sample Customer for Real-Time Tracking Demo
+    if (!this.users.some((u) => u.id === 'usr_rajesh')) {
+      this.users.push({
+        id: 'usr_rajesh',
+        email: 'rajesh@unsulid.com',
+        name: 'Rajesh Kumar',
+        phone: '+919568845314',
+        address: 'Flat 402, Royal Palms Residency, Ring Road',
+        city: 'Surat',
+        state: 'Gujarat',
+        pinCode: '395007',
+        isBlocked: false,
+        createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000),
+        updatedAt: new Date(),
+      });
+    }
+
     const orderCreatedAt = new Date(Date.now() - 20 * 60 * 60 * 1000);
     this.orders.push({
       id: 'ord_bfe31e2a-1e0a-4609-9ee0-8bdb3e88fc2c',
