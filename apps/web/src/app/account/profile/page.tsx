@@ -30,7 +30,9 @@ export default function ProfilePage() {
     logout,
     authSuccess,
     authError,
+    googleConfigured,
   } = useAuth();
+  const [signingIn, setSigningIn] = useState(false);
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -135,20 +137,27 @@ export default function ProfilePage() {
               information.
             </p>
 
-            {authError && (
-              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-sans flex items-start gap-2 text-left">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>{authError}</span>
+            {(authError || googleConfigured === false) && (
+              <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-sans flex items-start gap-2 text-left">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
+                <span>
+                  {authError || 'Google Sign-In is temporarily unavailable. Please try again later.'}
+                </span>
               </div>
             )}
 
             <button
               type="button"
-              onClick={() => signInWithGoogle('/account')}
-              className="w-full py-3.5 px-6 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] text-sm font-sans font-semibold hover:border-[#5B0F18] transition-all flex items-center justify-center gap-3 shadow-sm cursor-pointer"
+              disabled={signingIn || googleConfigured === false}
+              onClick={async () => {
+                setSigningIn(true);
+                const started = await signInWithGoogle('/account');
+                if (!started) setSigningIn(false);
+              }}
+              className="w-full py-3.5 px-6 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] text-sm font-sans font-semibold hover:border-[#5B0F18] transition-all flex items-center justify-center gap-3 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               <GoogleLogo className="w-5 h-5" />
-              <span>Continue with Google</span>
+              <span>{signingIn ? 'Connecting to Google...' : 'Continue with Google'}</span>
             </button>
           </div>
         </Container>

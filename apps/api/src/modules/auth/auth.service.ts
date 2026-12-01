@@ -22,12 +22,23 @@ interface OAuthStatePayload {
   state: string;
   nonce: string;
   redirect: string;
+  frontendOrigin: string;
   exp: number;
+}
+
+interface PendingSessionHandoff {
+  sessionToken: string;
+  frontendOrigin: string;
+  finalRedirect: string;
+  isSetup: boolean;
+  expiresAt: number;
 }
 
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
+  private readonly usedStates = new Map<string, number>();
+  private readonly pendingHandoffs = new Map<string, PendingSessionHandoff>();
 
   constructor(
     private readonly store: DbStoreService,
@@ -46,11 +57,32 @@ export class AuthService {
     return (process.env.GOOGLE_CLIENT_SECRET || '').trim();
   }
 
-  private getGoogleCallbackUrl(): string {
+  getGoogleCallbackUrl(): string {
     return (
       process.env.GOOGLE_CALLBACK_URL?.trim() ||
-      `${(process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '')}/api/auth/google/callback`
+      `${(process.env.BACKEND_URL || 'http://localhost:3000').replace(/\/$/, '')}/api/auth/google/callback`
     );
+  }
+
+  getGoogleCallbackOrigin(): string {
+    try {
+      return new URL(this.getGoogleCallbackUrl()).origin;
+    } catch {
+      return 'http://localhost:3000';
+    }
+  }
+
+  /**
+   * Returns the OAuth initiation endpoint on the exact same origin as GOOGLE_CALLBACK_URL
+   * so the unsulid_oauth_state cookie is guaranteed to be set and read on the same host.
+   */
+  getOAuthStartUrl(): string {
+    try {
+      const cb = new URL(this.getGoogleCallbackUrl());
+      return new URL('/api/auth/google', cb.origin).toString();
+    } catch {
+      return '/api/auth/google';
+    }
   }
 
   private getSigningSecret(): string {
@@ -134,20 +166,70 @@ export class AuthService {
     return 'http://localhost:3001';
   }
 
+  isAllowedFrontendOrigin(origin: string): boolean {
+    try {
+      const parsed = new URL(origin);
+      if (/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(parsed.host) && parsed.protocol === 'http:') {
+        return true;
+      }
+      if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.vercel.app')) {
+        return true;
+      }
+      const allowedList = (process.env.FRONTEND_URL || '')
+        .split(',')
+        .map((u) => u.trim().replace(/\/$/, ''))
+        .filter(Boolean);
+      for (const allowed of allowedList) {
+        try {
+          const allowedUrl = new URL(allowed);
+          if (allowedUrl.origin === parsed.origin) {
+            return true;
+          }
+        } catch {}
+      }
+    } catch {}
+    return false;
+  }
+
+  resolveFrontendOrigin(candidates: (string | undefined)[]): string {
+    for (const raw of candidates) {
+      if (!raw) continue;
+      try {
+        const parsed = new URL(raw);
+        if (this.isAllowedFrontendOrigin(parsed.origin)) {
+          return parsed.origin;
+        }
+      } catch {}
+    }
+    return this.getAllowedFrontendBaseUrl();
+  }
+
   /**
    * Generates a Google OAuth 2.0 consent URL with HMAC-signed CSRF state and nonce.
    */
-  getGoogleAuthorizationRequest(redirect?: string): {
+  getGoogleAuthorizationRequest(
+    redirect?: string,
+    frontendOrigin?: string
+  ): {
     url: string;
     signedStateCookie: string;
     safeRedirect: string;
   } {
     const safeRedirect = this.sanitizeRedirectPath(redirect);
+    const resolvedFrontendOrigin =
+      frontendOrigin && this.isAllowedFrontendOrigin(frontendOrigin)
+        ? frontendOrigin
+        : this.getAllowedFrontendBaseUrl();
 
     if (!this.isGoogleOAuthConfigured()) {
-      throw new ServiceUnavailableException(
-        'Google Sign-In is not configured yet. Please set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET on the server.'
+      this.logger.error(
+        'Google OAuth start failed: Google OAuth client credentials are missing or still set to placeholders.'
       );
+      throw new ServiceUnavailableException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_UNAVAILABLE',
+        message: 'Google Sign-In is temporarily unavailable. Please try again later.',
+      });
     }
 
     const state = crypto.randomBytes(32).toString('hex');
@@ -156,6 +238,7 @@ export class AuthService {
       state,
       nonce,
       redirect: safeRedirect,
+      frontendOrigin: resolvedFrontendOrigin,
       exp: Date.now() + 10 * 60 * 1000, // 10 minutes
     };
 
@@ -180,7 +263,8 @@ export class AuthService {
   }
 
   /**
-   * Verifies the HMAC-signed OAuth state cookie against the callback state query parameter.
+   * Verifies the HMAC-signed OAuth state cookie against the callback state query parameter
+   * and prevents replay of already-consumed states.
    */
   verifySignedOAuthState(
     cookieValue?: string,
@@ -218,11 +302,62 @@ export class AuthService {
         return null;
       }
 
+      // Prevent state replay
+      const now = Date.now();
+      for (const [k, exp] of this.usedStates.entries()) {
+        if (exp < now) this.usedStates.delete(k);
+      }
+      const stateDigest = crypto.createHash('sha256').update(payload.state).digest('hex');
+      if (this.usedStates.has(stateDigest)) {
+        return null;
+      }
+      this.usedStates.set(stateDigest, payload.exp);
+
       payload.redirect = this.sanitizeRedirectPath(payload.redirect);
+      if (!payload.frontendOrigin || !this.isAllowedFrontendOrigin(payload.frontendOrigin)) {
+        payload.frontendOrigin = this.getAllowedFrontendBaseUrl();
+      }
       return payload;
     } catch {
       return null;
     }
+  }
+
+  /**
+   * Creates a single-use, 60-second opaque code to transfer the authenticated session
+   * as a first-party HTTP-only cookie to the frontend origin after Render OAuth callback.
+   */
+  createSessionHandoff(
+    sessionToken: string,
+    frontendOrigin: string,
+    finalRedirect: string,
+    isSetup: boolean,
+  ): string {
+    const now = Date.now();
+    for (const [code, entry] of this.pendingHandoffs.entries()) {
+      if (entry.expiresAt < now) this.pendingHandoffs.delete(code);
+    }
+    const code = crypto.randomBytes(32).toString('hex');
+    this.pendingHandoffs.set(code, {
+      sessionToken,
+      frontendOrigin,
+      finalRedirect: this.sanitizeRedirectPath(finalRedirect),
+      isSetup,
+      expiresAt: now + 60 * 1000, // 60 seconds
+    });
+    return code;
+  }
+
+  async consumeSessionHandoff(code?: string): Promise<PendingSessionHandoff | null> {
+    if (!code) return null;
+    const entry = this.pendingHandoffs.get(code);
+    this.pendingHandoffs.delete(code); // single-use
+    if (!entry || entry.expiresAt < Date.now()) {
+      return null;
+    }
+    const user = await this.validateSession(entry.sessionToken);
+    if (!user) return null;
+    return entry;
   }
 
   /**
@@ -235,7 +370,14 @@ export class AuthService {
     ipAddress?: string
   ) {
     if (!this.isGoogleOAuthConfigured()) {
-      throw new ServiceUnavailableException('Google OAuth is not configured on the server.');
+      this.logger.error(
+        'Google OAuth callback aborted: Google OAuth client credentials are missing or placeholders.'
+      );
+      throw new ServiceUnavailableException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_UNAVAILABLE',
+        message: 'Google Sign-In is temporarily unavailable. Please try again later.',
+      });
     }
 
     const client = this.createOAuthClient();
@@ -244,12 +386,21 @@ export class AuthService {
       const { tokens } = await client.getToken(code);
       idToken = tokens.id_token;
     } catch (err: any) {
-      this.logger.warn(`Google token exchange failed: ${err?.message}`);
-      throw new UnauthorizedException('Failed to authenticate with Google. Please try again.');
+      this.logger.warn(`Google token exchange failed: ${err?.message || 'unknown error'}`);
+      throw new UnauthorizedException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_FAILED',
+        message: 'We could not sign you in with Google. Please try again.',
+      });
     }
 
     if (!idToken) {
-      throw new UnauthorizedException('Google did not return a valid ID token.');
+      this.logger.warn('Google token exchange returned no id_token.');
+      throw new UnauthorizedException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_FAILED',
+        message: 'We could not sign you in with Google. Please try again.',
+      });
     }
 
     const identity = await this.verifyGoogleIdToken(idToken, expectedNonce);
@@ -266,7 +417,14 @@ export class AuthService {
   ): Promise<VerifiedGoogleIdentity> {
     const clientId = this.getGoogleClientId();
     if (!this.isGoogleClientIdConfigured()) {
-      throw new ServiceUnavailableException('Google Client ID is not configured on the server.');
+      this.logger.error(
+        'Google ID token verification aborted: Google Client ID is missing or placeholder.'
+      );
+      throw new ServiceUnavailableException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_UNAVAILABLE',
+        message: 'Google Sign-In is temporarily unavailable. Please try again later.',
+      });
     }
 
     const client = new OAuth2Client(clientId);
@@ -279,25 +437,49 @@ export class AuthService {
       });
       payload = ticket.getPayload();
     } catch (err: any) {
-      this.logger.warn(`Invalid Google ID token: ${err?.message}`);
-      throw new UnauthorizedException('Invalid or expired Google sign-in token.');
+      this.logger.warn(`Invalid Google ID token: ${err?.message || 'verification failed'}`);
+      throw new UnauthorizedException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_FAILED',
+        message: 'We could not verify your Google sign-in. Please try again.',
+      });
     }
 
     if (!payload || !payload.sub || !payload.email) {
-      throw new UnauthorizedException('Google token is missing required account identity.');
+      this.logger.warn('Verified Google token payload missing required sub or email claims.');
+      throw new UnauthorizedException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_FAILED',
+        message: 'We could not verify your Google sign-in. Please try again.',
+      });
     }
 
     const validIssuers = ['accounts.google.com', 'https://accounts.google.com'];
     if (!payload.iss || !validIssuers.includes(payload.iss)) {
-      throw new UnauthorizedException('Invalid Google token issuer.');
+      this.logger.warn(`Google token rejected due to unexpected issuer: ${payload.iss}`);
+      throw new UnauthorizedException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_FAILED',
+        message: 'We could not verify your Google sign-in. Please try again.',
+      });
     }
 
     if (!payload.email_verified) {
-      throw new UnauthorizedException('Your Google email address must be verified to sign in.');
+      this.logger.warn('Google sign-in rejected because Google account email is not verified.');
+      throw new UnauthorizedException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_FAILED',
+        message: 'Please use a verified Google account to sign in.',
+      });
     }
 
     if (expectedNonce && payload.nonce !== expectedNonce) {
-      throw new UnauthorizedException('Google token nonce mismatch.');
+      this.logger.warn('Google ID token nonce mismatch detected.');
+      throw new UnauthorizedException({
+        success: false,
+        errorCode: 'GOOGLE_AUTH_EXPIRED',
+        message: 'Your sign-in session expired. Please try again.',
+      });
     }
 
     return {
@@ -351,9 +533,11 @@ export class AuthService {
 
       if (dbUser) {
         if (dbUser.isBlocked) {
-          throw new UnauthorizedException(
-            'This account has been restricted. Please contact concierge.'
-          );
+          throw new UnauthorizedException({
+            success: false,
+            errorCode: 'ACCOUNT_RESTRICTED',
+            message: 'This account has been restricted. Please contact UNSULID support.',
+          });
         }
 
         dbUser = await this.prisma.withRetry(() =>
@@ -396,9 +580,11 @@ export class AuthService {
 
       if (userRecord) {
         if (userRecord.isBlocked) {
-          throw new UnauthorizedException(
-            'This account has been restricted. Please contact concierge.'
-          );
+          throw new UnauthorizedException({
+            success: false,
+            errorCode: 'ACCOUNT_RESTRICTED',
+            message: 'This account has been restricted. Please contact UNSULID support.',
+          });
         }
         userRecord.googleId = identity.googleId;
         userRecord.email = identity.email;

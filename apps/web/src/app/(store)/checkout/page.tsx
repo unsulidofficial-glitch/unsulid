@@ -25,7 +25,8 @@ import { api } from '@/lib/api';
 
 export default function CheckoutPage() {
   const { items, clearCart, appliedCoupon, breakdown, refreshBreakdown } = useCart();
-  const { user, isAuthenticated, openAuthModal, signInWithGoogle } = useAuth();
+  const { user, isAuthenticated, openAuthModal, signInWithGoogle, authError, googleConfigured } =
+    useAuth();
   const router = useRouter();
 
   // Address State
@@ -304,14 +305,16 @@ export default function CheckoutPage() {
             <div>
               <h2 className="font-serif text-lg font-medium">Already have an account?</h2>
               <p className="font-sans text-xs text-[#F8F1E7]/80 mt-0.5">
-                Continue with Google to prefill your saved profile, delivery addresses, and track
-                this shipment.
+                {googleConfigured === false || authError
+                  ? authError || 'Google Sign-In is temporarily unavailable. Please try again later.'
+                  : 'Continue with Google to prefill your saved profile, delivery addresses, and track this shipment.'}
               </p>
             </div>
             <button
               type="button"
+              disabled={googleConfigured === false}
               onClick={() => signInWithGoogle('/checkout')}
-              className="px-6 py-2.5 rounded-full bg-white text-[#0B0B0B] font-sans text-xs font-bold hover:bg-[#FAF6F0] transition-colors shrink-0 inline-flex items-center gap-2 cursor-pointer shadow-sm"
+              className="px-6 py-2.5 rounded-full bg-white text-[#0B0B0B] font-sans text-xs font-bold hover:bg-[#FAF6F0] transition-colors shrink-0 inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm"
             >
               <GoogleLogo className="w-4 h-4" />
               <span>Continue with Google</span>

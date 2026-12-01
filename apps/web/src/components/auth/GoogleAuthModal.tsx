@@ -45,9 +45,14 @@ export const GoogleAuthModal: React.FC = () => {
 
   if (!isAuthModalOpen) return null;
 
-  const handleGoogleContinue = () => {
+  const isUnavailable = googleConfigured === false;
+
+  const handleGoogleContinue = async () => {
     setRedirecting(true);
-    signInWithGoogle(destination || undefined);
+    const started = await signInWithGoogle(destination || undefined);
+    if (!started) {
+      setRedirecting(false);
+    }
   };
 
   return (
@@ -86,30 +91,19 @@ export const GoogleAuthModal: React.FC = () => {
         </div>
 
         {/* Success Alert */}
-        {authSuccess && (
+        {authSuccess && !authError && (
           <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-sans flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{authSuccess}</span>
           </div>
         )}
 
-        {/* Error Alert */}
-        {authError && (
-          <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-sans flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{authError}</span>
-          </div>
-        )}
-
-        {/* Config Notice if not yet configured */}
-        {googleConfigured === false && !authError && (
+        {/* Friendly Error / Availability Alert */}
+        {(authError || isUnavailable) && (
           <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-sans flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
             <span>
-              Google OAuth credentials are not configured yet on the backend. Add{' '}
-              <code className="font-mono font-semibold">GOOGLE_CLIENT_ID</code> and{' '}
-              <code className="font-mono font-semibold">GOOGLE_CLIENT_SECRET</code> to enable live
-              Google sign-in.
+              {authError || 'Google Sign-In is temporarily unavailable. Please try again later.'}
             </span>
           </div>
         )}
@@ -119,8 +113,8 @@ export const GoogleAuthModal: React.FC = () => {
           <button
             type="button"
             onClick={handleGoogleContinue}
-            disabled={redirecting}
-            className="w-full py-3.5 px-4 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] font-sans font-semibold text-sm hover:border-[#5B0F18] hover:bg-white/90 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            disabled={redirecting || isUnavailable}
+            className="w-full py-3.5 px-4 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] font-sans font-semibold text-sm hover:border-[#5B0F18] hover:bg-white/90 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {redirecting ? (
               <>

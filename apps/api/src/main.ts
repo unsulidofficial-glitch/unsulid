@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import helmet from 'helmet';
@@ -6,7 +7,10 @@ import * as cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   const logger = new Logger('UNSULID_API');
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
+  // Trust Render / reverse proxy X-Forwarded-* headers for req.secure, req.protocol, and req.ip
+  app.set('trust proxy', 1);
 
   const port = process.env.PORT || 3000;
   const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';

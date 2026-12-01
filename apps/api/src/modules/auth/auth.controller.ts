@@ -10,6 +10,8 @@ import {
   UseGuards,
   HttpCode,
   HttpStatus,
+  HttpException,
+  Logger,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { GoogleTokenDto, UpdateProfileDto } from './auth.dto';
@@ -19,14 +21,21 @@ import * as crypto from 'crypto';
 
 @Controller('auth')
 export class AuthController {
+  private readonly logger = new Logger(AuthController.name);
+
   constructor(private readonly authService: AuthService) {}
 
   private isHttpsRequest(req: Request): boolean {
-    return Boolean(
-      req.secure ||
-        req.headers['x-forwarded-proto'] === 'https' ||
-        process.env.FRONTEND_URL?.startsWith('https://')
-    );
+    const forwardedProto = String(req.headers['x-forwarded-proto'] || '')
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+    return Boolean(req.secure || req.protocol === 'https' || forwardedProto === 'https');
+  }
+
+  private setNoStoreHeaders(res: Response) {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('Pragma', 'no-cache');
   }
 
   private setSessionCookies(req: Request, res: Response, token: string) {
@@ -59,10 +68,14 @@ export class AuthController {
   }
 
   @Get('config')
-  getAuthConfig() {
+  getAuthConfig(@Res({ passthrough: true }) res: Response) {
+    this.setNoStoreHeaders(res);
+    const googleConfigured = this.authService.isGoogleOAuthConfigured();
     return {
       success: true,
-      googleConfigured: this.authService.isGoogleOAuthConfigured(),
+      googleConfigured,
+      oauthStartUrl: this.authService.getOAuthStartUrl(),
+      ...(!googleConfigured ? { errorCode: 'GOOGLE_AUTH_UNAVAILABLE' } : {}),
     };
   }
 
@@ -72,12 +85,40 @@ export class AuthController {
     @Req() req: Request,
     @Res() res: Response
   ) {
+    this.setNoStoreHeaders(res);
     const reqHost = (req.headers['x-forwarded-host'] || req.headers.host) as string | undefined;
-    const frontendBase = this.authService.getAllowedFrontendBaseUrl(reqHost);
+    const frontendOrigin = this.authService.resolveFrontendOrigin([
+      req.headers.origin as string | undefined,
+      req.headers.referer as string | undefined,
+      reqHost ? `${this.isHttpsRequest(req) ? 'https' : 'http'}://${reqHost}` : undefined,
+    ]);
     const safeRedirect = this.authService.sanitizeRedirectPath(redirect);
+    const prefersJson = Boolean(
+      req.headers.accept?.includes('application/json') &&
+        !req.headers.accept?.includes('text/html')
+    );
+
+    if (!this.authService.isGoogleOAuthConfigured()) {
+      this.logger.error(
+        'Google OAuth start aborted: server OAuth credentials are missing or invalid.'
+      );
+      if (prefersJson) {
+        return res.status(HttpStatus.SERVICE_UNAVAILABLE).json({
+          success: false,
+          errorCode: 'GOOGLE_AUTH_UNAVAILABLE',
+          message: 'Google Sign-In is temporarily unavailable. Please try again later.',
+        });
+      }
+      const targetUrl = new URL(safeRedirect, frontendOrigin);
+      targetUrl.searchParams.set('auth_error', 'GOOGLE_AUTH_UNAVAILABLE');
+      return res.redirect(302, targetUrl.toString());
+    }
 
     try {
-      const { url, signedStateCookie } = this.authService.getGoogleAuthorizationRequest(redirect);
+      const { url, signedStateCookie } = this.authService.getGoogleAuthorizationRequest(
+        redirect,
+        frontendOrigin
+      );
       const isHttps = this.isHttpsRequest(req);
 
       res.cookie('unsulid_oauth_state', signedStateCookie, {
@@ -88,11 +129,22 @@ export class AuthController {
         path: '/',
       });
 
+      this.logger.log(
+        `Starting Google OAuth flow (callbackOrigin=${this.authService.getGoogleCallbackOrigin()}, frontendOrigin=${frontendOrigin}, secureCookie=${isHttps})`
+      );
+
       return res.redirect(302, url);
     } catch (err: any) {
-      console.error('[AuthController] Google OAuth init error:', err?.message || err);
-      const targetUrl = new URL(safeRedirect, frontendBase);
-      targetUrl.searchParams.set('auth_error', 'oauth_not_configured');
+      this.logger.error(`Google OAuth initiation failed: ${err?.message || 'unknown error'}`);
+      if (prefersJson) {
+        return res.status(HttpStatus.SERVICE_UNAVAILABLE).json({
+          success: false,
+          errorCode: 'GOOGLE_AUTH_UNAVAILABLE',
+          message: 'Google Sign-In is temporarily unavailable. Please try again later.',
+        });
+      }
+      const targetUrl = new URL(safeRedirect, frontendOrigin);
+      targetUrl.searchParams.set('auth_error', 'GOOGLE_AUTH_UNAVAILABLE');
       return res.redirect(302, targetUrl.toString());
     }
   }
@@ -105,26 +157,33 @@ export class AuthController {
     @Req() req: Request,
     @Res() res: Response
   ) {
+    this.setNoStoreHeaders(res);
     const reqHost = (req.headers['x-forwarded-host'] || req.headers.host) as string | undefined;
-    const frontendBase = this.authService.getAllowedFrontendBaseUrl(reqHost);
     const rawStateCookie = req.cookies?.unsulid_oauth_state;
     res.clearCookie('unsulid_oauth_state', { path: '/' });
 
     const verifiedState = this.authService.verifySignedOAuthState(rawStateCookie, state);
-    const safeRedirect = verifiedState?.redirect || '/account/profile';
+    const frontendBase =
+      verifiedState?.frontendOrigin ||
+      this.authService.getAllowedFrontendBaseUrl(reqHost);
+    const safeRedirect = verifiedState?.redirect || '/account';
 
     if (oauthError) {
+      this.logger.warn(`Google OAuth callback returned provider error: ${oauthError}`);
       const targetUrl = new URL(safeRedirect, frontendBase);
       targetUrl.searchParams.set(
         'auth_error',
-        oauthError === 'access_denied' ? 'cancelled' : 'oauth_failed'
+        oauthError === 'access_denied' ? 'GOOGLE_AUTH_CANCELLED' : 'GOOGLE_AUTH_FAILED'
       );
       return res.redirect(302, targetUrl.toString());
     }
 
     if (!verifiedState || !code) {
+      this.logger.warn(
+        `Google OAuth callback rejected (stateCookiePresent=${Boolean(rawStateCookie)}, queryStatePresent=${Boolean(state)}, codePresent=${Boolean(code)})`
+      );
       const targetUrl = new URL(safeRedirect, frontendBase);
-      targetUrl.searchParams.set('auth_error', 'invalid_state');
+      targetUrl.searchParams.set('auth_error', 'GOOGLE_AUTH_EXPIRED');
       return res.redirect(302, targetUrl.toString());
     }
 
@@ -165,6 +224,26 @@ export class AuthController {
         }
       }
 
+      // If frontend and backend callback are on different origins (e.g. Vercel <-> Render),
+      // redirect through the frontend's /api/auth/session-exchange proxy so the HTTP-only
+      // session cookie is also set as a first-party cookie on the frontend domain.
+      const callbackOrigin = this.authService.getGoogleCallbackOrigin();
+      if (new URL(frontendBase).origin !== callbackOrigin) {
+        const handoffCode = this.authService.createSessionHandoff(
+          result.token,
+          frontendBase,
+          finalRedirect,
+          isSetup,
+        );
+        const exchangeUrl = new URL('/api/auth/session-exchange', frontendBase);
+        exchangeUrl.searchParams.set('code', handoffCode);
+        exchangeUrl.searchParams.set('redirect', finalRedirect);
+        if (isSetup) {
+          exchangeUrl.searchParams.set('setup', '1');
+        }
+        return res.redirect(302, exchangeUrl.toString());
+      }
+
       const targetUrl = new URL(finalRedirect, frontendBase);
       targetUrl.searchParams.set('auth', 'success');
       if (isSetup) {
@@ -172,14 +251,49 @@ export class AuthController {
       }
       return res.redirect(302, targetUrl.toString());
     } catch (err: any) {
-      console.error('[AuthController] Google OAuth callback error:', err?.message || err);
+      this.logger.error(`Google OAuth callback processing failed: ${err?.message || 'unknown error'}`);
       const targetUrl = new URL(safeRedirect, frontendBase);
-      const codeParam = err?.message?.toLowerCase().includes('restricted')
-        ? 'account_restricted'
-        : 'google_verification_failed';
-      targetUrl.searchParams.set('auth_error', codeParam);
+      const errResp = err instanceof HttpException ? (err.getResponse() as any) : null;
+      const safeErrorCode =
+        errResp?.errorCode ||
+        (err?.status === 503 ? 'GOOGLE_AUTH_UNAVAILABLE' : 'GOOGLE_AUTH_FAILED');
+      targetUrl.searchParams.set('auth_error', safeErrorCode);
       return res.redirect(302, targetUrl.toString());
     }
+  }
+
+  /**
+   * Completes first-party session cookie placement on the frontend origin (Vercel)
+   * after the backend OAuth callback (Render) verifies Google sign-in.
+   */
+  @Get('session-exchange')
+  async exchangeSessionHandoff(
+    @Query('code') code: string | undefined,
+    @Query('redirect') redirect: string | undefined,
+    @Req() req: Request,
+    @Res() res: Response
+  ) {
+    this.setNoStoreHeaders(res);
+    const reqHost = (req.headers['x-forwarded-host'] || req.headers.host) as string | undefined;
+    const fallbackFrontendBase = this.authService.getAllowedFrontendBaseUrl(reqHost);
+    const safeRedirect = this.authService.sanitizeRedirectPath(redirect);
+
+    const handoff = await this.authService.consumeSessionHandoff(code);
+    if (!handoff) {
+      this.logger.warn('Session exchange rejected: missing, expired, or already-used handoff code.');
+      const failUrl = new URL(safeRedirect, fallbackFrontendBase);
+      failUrl.searchParams.set('auth_error', 'GOOGLE_AUTH_EXPIRED');
+      return res.redirect(302, failUrl.toString());
+    }
+
+    this.setSessionCookies(req, res, handoff.sessionToken);
+
+    const targetUrl = new URL(handoff.finalRedirect, handoff.frontendOrigin);
+    targetUrl.searchParams.set('auth', 'success');
+    if (handoff.isSetup) {
+      targetUrl.searchParams.set('setup', '1');
+    }
+    return res.redirect(302, targetUrl.toString());
   }
 
   /**
@@ -193,20 +307,35 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response
   ) {
-    const result = await this.authService.authenticateWithGoogleIdToken(
-      dto.idToken,
-      req.headers['user-agent'],
-      req.ip
-    );
+    try {
+      const result = await this.authService.authenticateWithGoogleIdToken(
+        dto.idToken,
+        req.headers['user-agent'],
+        req.ip
+      );
 
-    this.setSessionCookies(req, res, result.token);
+      this.setSessionCookies(req, res, result.token);
 
-    return {
-      success: true,
-      message: result.message,
-      isNewUser: result.isNewUser,
-      user: result.user,
-    };
+      return {
+        success: true,
+        message: result.message,
+        isNewUser: result.isNewUser,
+        user: result.user,
+      };
+    } catch (err: any) {
+      if (err instanceof HttpException) {
+        throw err;
+      }
+      this.logger.error(`Unexpected error in Google token sign-in: ${err?.message || 'unknown error'}`);
+      throw new HttpException(
+        {
+          success: false,
+          errorCode: 'GOOGLE_AUTH_UNAVAILABLE',
+          message: 'Google Sign-In is temporarily unavailable. Please try again later.',
+        },
+        HttpStatus.SERVICE_UNAVAILABLE
+      );
+    }
   }
 
   @Get('me')

@@ -38,7 +38,7 @@ interface AuthContextType {
   openAuthModal: (dest?: string) => void;
   closeAuthModal: () => void;
   clearAuthMessages: () => void;
-  signInWithGoogle: (dest?: string) => void;
+  signInWithGoogle: (dest?: string) => Promise<boolean>;
   refreshUser: () => Promise<void>;
   updateProfile: (data: ProfileUpdateInput) => Promise<void>;
   logout: () => Promise<void>;
@@ -46,14 +46,23 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const GOOGLE_UNAVAILABLE_MESSAGE =
+  'Google Sign-In is temporarily unavailable. Please try again later.';
+
 const OAUTH_ERROR_MESSAGES: Record<string, string> = {
+  GOOGLE_AUTH_UNAVAILABLE: GOOGLE_UNAVAILABLE_MESSAGE,
+  GOOGLE_AUTH_CANCELLED: 'Google sign-in was cancelled. You can try again whenever you are ready.',
+  GOOGLE_AUTH_EXPIRED: 'Your sign-in session expired. Please try again.',
+  GOOGLE_AUTH_FAILED: 'We could not complete Google Sign-In right now. Please try again.',
+  ACCOUNT_RESTRICTED: 'This account has been restricted. Please contact UNSULID support.',
+  NETWORK_ERROR: 'Unable to connect right now. Please check your connection and try again.',
+  // Safe aliases
   cancelled: 'Google sign-in was cancelled. You can try again whenever you are ready.',
-  invalid_state: 'Security check expired or did not match. Please try signing in with Google again.',
-  oauth_not_configured:
-    'Google Sign-In is not configured yet on the server. Please add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.',
-  account_restricted: 'This account has been restricted. Please contact UNSULID concierge.',
-  google_verification_failed: 'Unable to verify your Google sign-in. Please try again.',
-  oauth_failed: 'Google sign-in could not be completed. Please try again.',
+  invalid_state: 'Your sign-in session expired. Please try again.',
+  oauth_not_configured: GOOGLE_UNAVAILABLE_MESSAGE,
+  account_restricted: 'This account has been restricted. Please contact UNSULID support.',
+  google_verification_failed: 'We could not complete Google Sign-In right now. Please try again.',
+  oauth_failed: 'We could not complete Google Sign-In right now. Please try again.',
 };
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -84,21 +93,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     let mounted = true;
 
     const init = async () => {
+      let hasAuthSuccessParam = false;
+      let hasAuthErrorParam = false;
+
       if (typeof window !== 'undefined') {
         const url = new URL(window.location.href);
         const authParam = url.searchParams.get('auth');
         const errorParam = url.searchParams.get('auth_error');
 
-        if (authParam === 'success') {
-          setAuthSuccess('Signed in with Google successfully.');
-          setAuthError(null);
-          url.searchParams.delete('auth');
-          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-        } else if (errorParam) {
-          setAuthError(OAUTH_ERROR_MESSAGES[errorParam] || 'Google authentication failed.');
+        if (errorParam) {
+          hasAuthErrorParam = true;
+          setAuthError(OAUTH_ERROR_MESSAGES[errorParam] || OAUTH_ERROR_MESSAGES.GOOGLE_AUTH_FAILED);
           setAuthSuccess(null);
+          if (errorParam === 'GOOGLE_AUTH_UNAVAILABLE' || errorParam === 'oauth_not_configured') {
+            setGoogleConfigured(false);
+          }
           setIsAuthModalOpen(true);
           url.searchParams.delete('auth_error');
+          url.searchParams.delete('auth');
+          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+        } else if (authParam === 'success') {
+          hasAuthSuccessParam = true;
+          url.searchParams.delete('auth');
           window.history.replaceState({}, '', url.pathname + url.search + url.hash);
         }
       }
@@ -108,11 +124,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (mounted) {
           if (meRes.status === 'fulfilled' && meRes.value?.authenticated && meRes.value?.user) {
             setUser(meRes.value.user);
+            if (hasAuthSuccessParam && !hasAuthErrorParam) {
+              setAuthSuccess('Signed in with Google successfully.');
+              setAuthError(null);
+            }
           } else {
             setUser(null);
+            if (hasAuthSuccessParam && !hasAuthErrorParam) {
+              setAuthSuccess(null);
+              setAuthError(OAUTH_ERROR_MESSAGES.GOOGLE_AUTH_FAILED);
+            }
           }
           if (cfgRes.status === 'fulfilled' && typeof cfgRes.value?.googleConfigured === 'boolean') {
             setGoogleConfigured(cfgRes.value.googleConfigured);
+          } else if (cfgRes.status === 'rejected') {
+            setGoogleConfigured(false);
           }
         }
       } finally {
@@ -144,19 +170,39 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const signInWithGoogle = useCallback(
-    (dest?: string) => {
+    async (dest?: string): Promise<boolean> => {
       setAuthError(null);
       setAuthSuccess(null);
+
+      let oauthStartBase = '/api/auth/google';
+      try {
+        const cfg = await api.auth.config();
+        if (!cfg?.googleConfigured) {
+          setGoogleConfigured(false);
+          setAuthError(GOOGLE_UNAVAILABLE_MESSAGE);
+          return false;
+        }
+        setGoogleConfigured(true);
+        if (cfg.oauthStartUrl && typeof cfg.oauthStartUrl === 'string') {
+          oauthStartBase = cfg.oauthStartUrl;
+        }
+      } catch {
+        setAuthError(GOOGLE_UNAVAILABLE_MESSAGE);
+        return false;
+      }
+
       const target =
         dest ||
         destination ||
         (typeof window !== 'undefined' && window.location.pathname !== '/'
           ? window.location.pathname
           : '/account');
-      const authUrl = api.auth.getGoogleSignInUrl(target);
       if (typeof window !== 'undefined') {
-        window.location.href = authUrl;
+        const startUrl = new URL(oauthStartBase, window.location.origin);
+        startUrl.searchParams.set('redirect', target);
+        window.location.href = startUrl.toString();
       }
+      return true;
     },
     [destination]
   );
