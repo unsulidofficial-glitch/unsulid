@@ -1,14 +1,53 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ArrowLeft, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+const NAV_STACK_KEY = 'unsulid_nav_stack';
+const MAX_NAV_STACK = 25;
+
+function readNavStack(): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.sessionStorage.getItem(NAV_STACK_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((p): p is string => typeof p === 'string' && p.startsWith('/'))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeNavStack(stack: string[]) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(NAV_STACK_KEY, JSON.stringify(stack.slice(-MAX_NAV_STACK)));
+  } catch {
+    // Ignore storage quota / private-mode restrictions
+  }
+}
+
 export default function SideBackHomeNav() {
   const pathname = usePathname();
   const router = useRouter();
+
+  // Record only in-app storefront/account routes so external OAuth redirects (Google)
+  // never enter our back-button history.
+  useEffect(() => {
+    if (!pathname || pathname.startsWith('/admin') || pathname.startsWith('/api')) {
+      return;
+    }
+    const stack = readNavStack();
+    if (stack[stack.length - 1] !== pathname) {
+      stack.push(pathname);
+      writeNavStack(stack);
+    }
+  }, [pathname]);
 
   // Hide on Homepage and Admin Panel routes
   if (!pathname || pathname === '/' || pathname.startsWith('/admin')) {
@@ -19,8 +58,16 @@ export default function SideBackHomeNav() {
   const hasTopStoreHeader = pathname.startsWith('/product');
 
   const handleBack = () => {
-    if (typeof window !== 'undefined' && window.history.length > 1) {
-      router.back();
+    const stack = readNavStack();
+    // Pop current page (and any consecutive duplicates)
+    while (stack.length > 0 && stack[stack.length - 1] === pathname) {
+      stack.pop();
+    }
+    const previousInAppRoute = stack[stack.length - 1];
+    writeNavStack(stack);
+
+    if (previousInAppRoute && previousInAppRoute !== pathname) {
+      router.push(previousInAppRoute);
     } else {
       router.push('/');
     }
