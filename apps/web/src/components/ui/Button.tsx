@@ -28,17 +28,17 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary:
-      'bg-brand-burgundy text-brand-cream hover:bg-brand-burgundy-hover hover:text-white shadow-luxury hover:shadow-luxury-hover hover:-translate-y-0.5 active:translate-y-0',
+      'bg-neutral-950 text-white hover:bg-neutral-800 shadow-sm hover:-translate-y-0.5 active:translate-y-0 tracking-wider',
     secondary:
-      'bg-transparent text-brand-black border border-brand-border hover:border-brand-black hover:bg-brand-black/5 active:translate-y-0',
+      'bg-transparent text-neutral-900 border border-neutral-300 hover:border-black hover:bg-black/5 active:translate-y-0',
     outline:
-      'bg-transparent text-brand-cream border border-brand-cream/30 hover:border-brand-cream hover:bg-brand-cream/10 active:translate-y-0',
+      'bg-transparent text-neutral-900 border border-neutral-300 hover:border-black hover:bg-black/5 active:translate-y-0',
     ghost:
-      'bg-transparent text-brand-black hover:text-brand-burgundy hover:bg-brand-black/5',
+      'bg-transparent text-neutral-900 hover:text-black hover:bg-black/5',
     gold:
-      'bg-brand-gold text-brand-black hover:bg-brand-gold-hover shadow-luxury hover:-translate-y-0.5 active:translate-y-0 font-semibold',
+      'bg-neutral-900 text-white hover:bg-neutral-800 shadow-sm hover:-translate-y-0.5 active:translate-y-0 font-medium',
     cream:
-      'bg-brand-cream text-brand-black hover:bg-white shadow-luxury hover:-translate-y-0.5 active:translate-y-0',
+      'bg-white text-neutral-950 border border-neutral-200 hover:border-black shadow-sm hover:-translate-y-0.5 active:translate-y-0',
   };
 
   const sizeStyles = {

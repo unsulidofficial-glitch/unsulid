@@ -69,13 +69,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
       />
 
       {/* Drawer Content */}
-      <div className="relative w-full max-w-xs sm:max-w-sm h-full bg-brand-cream shadow-2xl flex flex-col z-10 overflow-y-auto">
+      <div className="relative w-full max-w-xs sm:max-w-sm h-full bg-white shadow-2xl flex flex-col z-10 overflow-y-auto">
         {/* Drawer Header */}
-        <div className="flex items-center justify-between p-5 border-b border-brand-border/60">
+        <div className="flex items-center justify-between p-5 border-b border-neutral-100">
           <Link
             href="/"
             onClick={onClose}
-            className="font-serif text-xl tracking-[0.25em] text-brand-black font-semibold uppercase"
+            className="font-serif text-xl tracking-[0.25em] text-neutral-950 font-medium uppercase"
           >
             UNSULID
           </Link>
@@ -83,7 +83,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="w-9 h-9 inline-flex items-center justify-center rounded-full text-brand-black hover:text-brand-burgundy hover:bg-black/5 transition-colors"
+            className="w-9 h-9 inline-flex items-center justify-center text-neutral-600 hover:text-black hover:bg-neutral-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -96,16 +96,16 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search perfumes (e.g. HIGH CLASS, BLACK)..."
+              placeholder="Search creations (e.g. HIGH CLASS, BLACK)..."
               aria-label="Search fragrances"
-              className="w-full bg-white border border-brand-border rounded-pill py-2.5 pl-10 pr-4 text-xs font-sans text-brand-black placeholder:text-brand-muted focus:outline-none focus:border-brand-burgundy"
+              className="w-full bg-neutral-50 border border-neutral-200 py-2.5 pl-10 pr-4 text-xs font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-black"
             />
-            <Search className="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           </form>
         </div>
 
         {/* Primary Navigation Links */}
-        <nav className="flex-1 px-5 py-2 divide-y divide-brand-border/40">
+        <nav className="flex-1 px-5 py-2 divide-y divide-neutral-100">
           <div className="py-2 flex flex-col gap-1">
             {navItems.map((item) => {
               const isActive =
@@ -119,15 +119,15 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                   href={item.href}
                   onClick={onClose}
                   className={cn(
-                    'flex items-center justify-between py-3 px-3 rounded-luxury text-sm font-sans uppercase tracking-[0.18em] transition-colors',
+                    'flex items-center justify-between py-3 px-3 text-xs font-sans uppercase tracking-[0.2em] transition-colors',
                     isActive
-                      ? 'bg-brand-burgundy text-brand-cream font-semibold'
-                      : 'text-brand-black hover:bg-black/5'
+                      ? 'bg-neutral-950 text-white font-medium'
+                      : 'text-neutral-700 hover:bg-neutral-50 hover:text-black'
                   )}
                 >
                   <span>{item.label}</span>
                   <ChevronRight
-                    className={cn('w-4 h-4', isActive ? 'text-brand-cream' : 'text-brand-muted')}
+                    className={cn('w-4 h-4', isActive ? 'text-white' : 'text-neutral-400')}
                   />
                 </Link>
               );

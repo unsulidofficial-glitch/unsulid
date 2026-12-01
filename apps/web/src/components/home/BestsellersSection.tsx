@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, ChevronLeft, ChevronRight, ArrowRight, ShoppingBag, Check } from 'lucide-react';
+import { ArrowRight, ShoppingBag, Check } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import { useCart } from '@/context/CartContext';
 import { cn } from '@/lib/utils';
@@ -12,15 +12,14 @@ export interface BestsellerProduct {
   id: string;
   slug: string;
   name: string;
-  category: string;
+  code: string;
+  subtitle: string;
+  notes: string;
   type: string;
-  badge?: string;
-  badgeVariant?: 'burgundy' | 'dark' | 'discount';
   image: string;
   href: string;
   price: number;
   originalPrice: number;
-  filterCategory: string;
 }
 
 const bestsellerProducts: BestsellerProduct[] = [
@@ -28,52 +27,41 @@ const bestsellerProducts: BestsellerProduct[] = [
     id: 'high-class',
     slug: 'high-class',
     name: 'HIGH CLASS',
-    category: 'Everyday Fragrance • Daily Wear',
-    type: 'Eau de Parfum • 50ml',
-    badge: 'Bestseller',
-    badgeVariant: 'burgundy',
-    image: '/images/products/high-class-front.jpg',
+    code: 'EXT-01',
+    subtitle: 'The Daylight Aura • Luminous Presence',
+    notes: 'Italian Bergamot, French Lavender, White Ambergris, Crisp Cedarwood',
+    type: 'Extrait de Parfum • 50ml / 1.7 FL. OZ.',
+    image: '/images/products/high-class-quiet-luxury.jpg',
     href: '/product/high-class',
     price: 1499,
     originalPrice: 1999,
-    filterCategory: 'Eau de Parfum',
   },
   {
     id: 'black',
     slug: 'black',
     name: 'BLACK',
-    category: 'Evening Fragrance • Party Wear',
-    type: 'Eau de Parfum • 50ml',
-    badge: 'New',
-    badgeVariant: 'dark',
-    image: '/images/products/black-front.jpg',
+    code: 'EXT-02',
+    subtitle: 'The Nocturnal Seduction • Dark Intensity',
+    notes: 'Smoked Bourbon Vanilla, Rare Oud, Black Truffle, Velvet Cedar',
+    type: 'Extrait de Parfum • 50ml / 1.7 FL. OZ.',
+    image: '/images/products/black-quiet-luxury.jpg',
     href: '/product/black',
     price: 1699,
     originalPrice: 2299,
-    filterCategory: 'Eau de Parfum',
   },
   {
     id: 'duo-set',
     slug: 'high-class',
-    name: 'THE INAUGURAL DUO',
-    category: 'Day to Night Fragrance Wardrobe',
-    type: 'Luxury Series • 2 x 50ml',
-    badge: '-20%',
-    badgeVariant: 'discount',
-    image: '/images/banners/hero-desktop-4k.jpg',
+    name: 'THE INAUGURAL DUET',
+    code: 'SET-01',
+    subtitle: 'The Day-to-Night Wardrobe Set',
+    notes: 'High Class (50ml) + Black (50ml) in Bespoke Presentation Coffret',
+    type: 'Coffret Prestige • 2 x 50ml Flacons',
+    image: '/images/products/inaugural-duet.jpg',
     href: '/product/high-class',
     price: 2599,
-    originalPrice: 3299,
-    filterCategory: 'Luxury Series',
+    originalPrice: 3499,
   },
-];
-
-const filterCategories = [
-  'All',
-  'Eau de Parfum',
-  'Eau de Toilette',
-  'Attar (Oil Based)',
-  'Luxury Series',
 ];
 
 export interface BestsellersSectionProps {
@@ -81,25 +69,14 @@ export interface BestsellersSectionProps {
 }
 
 export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ className }) => {
-  const [activeFilter, setActiveFilter] = useState('All');
+  const { addToCart } = useCart();
   const [addedSlug, setAddedSlug] = useState<string | null>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  const { isWishlisted, toggleWishlist, addToCart } = useCart();
-
-  const filteredProducts = useMemo(() => {
-    if (activeFilter === 'All') return bestsellerProducts;
-    return bestsellerProducts.filter((p) => p.filterCategory === activeFilter);
-  }, [activeFilter]);
-
-  const handleAddToCart = (e: React.MouseEvent, product: BestsellerProduct) => {
-    e.preventDefault();
-    e.stopPropagation();
-
+  const handleAddToCart = (product: BestsellerProduct) => {
     addToCart({
       slug: product.slug,
       name: product.name,
-      category: product.category,
+      category: product.subtitle,
       image: product.image,
       size: '50ml',
       quantity: 1,
@@ -107,225 +84,150 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
     });
 
     setAddedSlug(product.id);
-    setTimeout(() => setAddedSlug(null), 2500);
-  };
-
-  const scrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: -300, behavior: 'smooth' });
-    }
-  };
-
-  const scrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: 300, behavior: 'smooth' });
-    }
+    setTimeout(() => {
+      setAddedSlug(null);
+    }, 2000);
   };
 
   return (
     <section
-      aria-label="Bestseller Perfumes"
-      className={cn('w-full py-10 sm:py-16 bg-[#F8F1E7] border-t border-[#E6D9C9]', className)}
+      aria-label="The Inaugural Flacons"
+      className={cn('w-full py-16 sm:py-24 bg-[#FBFBFA] border-b border-[#EAEAEA]', className)}
     >
       <Container>
-        {/* Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div className="flex items-center justify-between w-full sm:w-auto">
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#0B0B0B] font-normal tracking-tight">
-              Best<span className="text-[#5B0F18]">sellers</span>
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div className="max-w-xl">
+            <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-2.5">
+              THE INAUGURAL ARCHIVES
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] text-neutral-950 font-normal tracking-tight">
+              The Signature Flacons.
             </h2>
-
-            {/* Mobile View All */}
-            <Link
-              href="/shop"
-              className="sm:hidden inline-flex items-center gap-1 text-xs font-sans font-medium text-[#5B0F18]"
-            >
-              <span>View All</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <div className="w-10 h-[1px] bg-neutral-300 mt-4 mb-3" />
+            <p className="font-sans text-xs sm:text-sm text-neutral-500 leading-relaxed">
+              Formulated in limited micro-batches at 30% concentration. Each flacon is individually numbered, hand-poured, and inspected.
+            </p>
           </div>
 
-          {/* Desktop Filter Pills & Pagination */}
-          <div className="hidden sm:flex items-center gap-4">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-              {filterCategories.map((cat) => {
-                const isActive = activeFilter === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setActiveFilter(cat)}
-                    className={cn(
-                      'px-4 py-1.5 rounded-full text-xs font-sans transition-all whitespace-nowrap',
-                      isActive
-                        ? 'bg-[#5B0F18] text-white font-medium shadow-sm'
-                        : 'bg-transparent text-[#7A6E64] hover:text-[#0B0B0B]'
-                    )}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Pagination Controls */}
-            <div className="flex items-center gap-2 pl-2">
-              <button
-                type="button"
-                onClick={scrollLeft}
-                aria-label="Previous product"
-                className="w-8 h-8 rounded-full border border-[#D5C7B7] flex items-center justify-center text-[#7A6E64] hover:border-[#0B0B0B] hover:text-[#0B0B0B] transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={scrollRight}
-                aria-label="Next product"
-                className="w-8 h-8 rounded-full border border-[#D5C7B7] flex items-center justify-center text-[#7A6E64] hover:border-[#0B0B0B] hover:text-[#0B0B0B] transition-colors"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.2em] font-medium text-neutral-900 hover:text-neutral-500 transition-colors shrink-0"
+          >
+            <span>View All Creations</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
-        {/* Product Cards Row (Mobile Horizontal Scroll / Desktop Grid) */}
-        <div
-          ref={scrollContainerRef}
-          className="w-full max-w-full overflow-x-auto pb-4 sm:pb-0 scrollbar-none min-w-0"
-        >
-          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-7">
-            {filteredProducts.map((product) => {
-              const isFav = isWishlisted(product.id);
-              const isAdded = addedSlug === product.id;
+        {/* 3-Column Architectural Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {bestsellerProducts.map((product) => {
+            const isAdded = addedSlug === product.id;
 
-              return (
-                <div
-                  key={product.id}
-                  className="group relative flex flex-col bg-white rounded-2xl border border-[#E6D9C9] overflow-hidden p-3.5 sm:p-5 shadow-sm hover:shadow-xl transition-all duration-300 w-[260px] sm:w-auto shrink-0 justify-between"
-                >
-                  <div>
-                    {/* Image Showcase Frame — Entirely Clickable */}
-                    <Link
-                      href={product.href}
-                      className="block relative w-full aspect-[4/5] rounded-xl bg-[#F4EDE2] overflow-hidden group/img cursor-pointer"
-                    >
-                      <Image
-                        src={product.image}
-                        alt={product.name}
-                        fill
-                        sizes="(max-width: 640px) 70vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-center transition-transform duration-700 ease-out group-hover/img:scale-105"
-                      />
+            return (
+              <div
+                key={product.id}
+                className="group flex flex-col bg-white border border-neutral-200/90 hover:border-neutral-950 transition-all duration-500 p-5 sm:p-6 justify-between shadow-[0_2px_15px_-4px_rgba(0,0,0,0.02)]"
+              >
+                <div>
+                  {/* Flacon Image Frame */}
+                  <Link
+                    href={product.href}
+                    className="block relative w-full aspect-[4/5] bg-[#F7F7F6] overflow-hidden group/img cursor-pointer mb-5"
+                  >
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-center transition-transform duration-700 ease-out group-hover/img:scale-103"
+                    />
 
-                      {/* Top Badges */}
-                      <div className="absolute top-2.5 left-2.5 z-10">
-                        {product.badge && (
-                          <span
-                            className={cn(
-                              'px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-sans font-semibold tracking-wider text-white shadow-sm',
-                              product.badgeVariant === 'burgundy' && 'bg-[#5B0F18]',
-                              product.badgeVariant === 'dark' && 'bg-[#0B0B0B]',
-                              product.badgeVariant === 'discount' && 'bg-[#7A1220]'
-                            )}
-                          >
-                            {product.badge}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Top Right Wishlist Heart Button */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          toggleWishlist(product.id);
-                        }}
-                        aria-label={`Add ${product.name} to wishlist`}
-                        className="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-[#0B0B0B] hover:text-[#5B0F18] transition-colors"
-                      >
-                        <Heart
-                          className={cn(
-                            'w-4 h-4',
-                            isFav && 'fill-[#5B0F18] text-[#5B0F18]'
-                          )}
-                        />
-                      </button>
-                    </Link>
-
-                    {/* Card Information */}
-                    <div className="flex flex-col pt-3 sm:pt-4">
-                      <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-[#5B0F18] mb-0.5 font-sans">
-                        {product.category}
-                      </span>
-
-                      <h3 className="font-serif text-lg sm:text-2xl text-[#0B0B0B] font-medium tracking-tight group-hover:text-[#5B0F18] transition-colors">
-                        <Link href={product.href} className="block">
-                          {product.name}
-                        </Link>
-                      </h3>
-
-                      <span className="text-[11px] sm:text-xs text-[#7A6E64] font-sans mt-0.5">
-                        {product.type}
+                    {/* Flacon Code Badge */}
+                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 border border-neutral-150">
+                      <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-neutral-600 font-semibold">
+                        {product.code}
                       </span>
                     </div>
-                  </div>
+                  </Link>
 
-                  {/* Pricing and Action Row */}
-                  <div className="mt-4 pt-3 border-t border-[#E6D9C9] flex flex-col gap-3">
-                    <div className="flex items-baseline justify-between">
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-serif text-xl sm:text-2xl font-semibold text-[#0B0B0B]">
-                          ₹{product.price.toLocaleString('en-IN')}
-                        </span>
-                        <span className="text-xs text-[#7A6E64] font-sans line-through">
-                          ₹{product.originalPrice.toLocaleString('en-IN')}
-                        </span>
-                      </div>
-                      <span className="text-[10px] text-emerald-800 font-semibold font-sans">
-                        Free Express Ship
+                  {/* Product Details */}
+                  <div className="flex flex-col">
+                    <span className="text-[9px] uppercase tracking-[0.26em] font-medium text-neutral-400 font-sans mb-1">
+                      {product.subtitle}
+                    </span>
+
+                    <h3 className="font-serif text-xl sm:text-2xl text-neutral-950 font-normal tracking-tight group-hover:text-neutral-800 transition-colors">
+                      <Link href={product.href}>{product.name}</Link>
+                    </h3>
+
+                    <span className="text-[11px] text-neutral-400 font-sans mt-0.5 mb-3">
+                      {product.type}
+                    </span>
+
+                    {/* Olfactory Notes Capsule */}
+                    <div className="py-2.5 border-t border-b border-neutral-100 mb-4">
+                      <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-neutral-400 block mb-1">
+                        ACCORDS
                       </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <Link
-                        href={product.href}
-                        className="w-full py-2.5 rounded-full border border-[#0B0B0B] text-center text-xs font-sans font-semibold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-white transition-colors"
-                      >
-                        Details
-                      </Link>
-
-                      <button
-                        type="button"
-                        onClick={(e) => handleAddToCart(e, product)}
-                        disabled={isAdded}
-                        className={cn(
-                          'w-full py-2.5 rounded-full text-xs font-sans font-semibold transition-all shadow-sm flex items-center justify-center gap-1.5',
-                          isAdded
-                            ? 'bg-emerald-700 text-white'
-                            : 'bg-[#5B0F18] text-[#F8F1E7] hover:bg-[#741522]'
-                        )}
-                      >
-                        {isAdded ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                            <span>Added!</span>
-                          </>
-                        ) : (
-                          <>
-                            <ShoppingBag className="w-3.5 h-3.5" />
-                            <span>Add to Cart</span>
-                          </>
-                        )}
-                      </button>
+                      <p className="text-[11px] font-sans text-neutral-600 leading-snug line-clamp-2">
+                        {product.notes}
+                      </p>
                     </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Pricing & Add To Bag */}
+                <div className="pt-2 flex flex-col gap-3">
+                  <div className="flex items-baseline justify-between">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-serif text-xl sm:text-2xl font-normal text-neutral-950">
+                        ₹{product.price.toLocaleString('en-IN')}
+                      </span>
+                      <span className="text-xs text-neutral-400 font-sans line-through">
+                        ₹{product.originalPrice.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-sans uppercase tracking-[0.16em] text-neutral-500 font-medium">
+                      Complimentary Courier
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 mt-1">
+                    <Link
+                      href={product.href}
+                      className="w-full py-3 border border-neutral-300 text-center text-[11px] font-sans uppercase tracking-[0.18em] font-medium text-neutral-900 hover:border-black transition-colors"
+                    >
+                      Inspect Flacon
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => handleAddToCart(product)}
+                      className={cn(
+                        'w-full py-3 text-center text-[11px] font-sans uppercase tracking-[0.18em] font-medium text-white transition-all flex items-center justify-center gap-1.5',
+                        isAdded
+                          ? 'bg-neutral-800'
+                          : 'bg-neutral-950 hover:bg-neutral-800'
+                      )}
+                    >
+                      {isAdded ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" />
+                          <span>Reserved</span>
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingBag className="w-3.5 h-3.5" />
+                          <span>Add to Bag</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </Container>
     </section>

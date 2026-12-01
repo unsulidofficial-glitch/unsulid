@@ -103,34 +103,34 @@ export const productsData: Record<'high-class' | 'black', ProductDetailData> = {
     },
     gallery: [
       {
-        src: '/images/products/high-class-front.jpg',
-        alt: 'UNSULID HIGH CLASS 50ml Eau de Parfum Front View',
+        src: '/images/products/high-class-quiet-luxury.jpg',
+        alt: 'UNSULID HIGH CLASS 50ml Extrait de Parfum Front View',
         label: 'Front View',
       },
       {
-        src: '/images/products/high-class-side.jpg',
+        src: '/images/products/high-class-quiet-luxury.jpg',
         alt: 'UNSULID HIGH CLASS Architectural Glass Bevel and Facet Profile',
         label: 'Profile',
       },
       {
-        src: '/images/products/high-class-closeup.jpg',
-        alt: 'UNSULID HIGH CLASS Macro Close-up of Gold Cap and Label',
-        label: 'Cap Detail',
+        src: '/images/banners/hero-quiet-luxury.jpg',
+        alt: 'UNSULID HIGH CLASS and BLACK Duo on Travertine',
+        label: 'The Duet',
       },
       {
-        src: '/images/products/high-class-lifestyle.jpg',
-        alt: 'UNSULID HIGH CLASS Daytime Presentation with Jasmine Flower on Nero Marquina Plinth',
-        label: 'Ritual Scene',
+        src: '/images/products/inaugural-duet.jpg',
+        alt: 'UNSULID Coffret Presentation',
+        label: 'Coffret Box',
       },
     ],
     counterpart: {
       slug: 'black',
       name: 'BLACK',
       relation: 'The Evening Counterpart',
-      category: 'Evening Fragrance • Party Wear',
+      category: 'Evening Fragrance • Nocturnal Extrait',
       description:
         'A bold fragrance identity for evenings, celebrations, and unforgettable moments.',
-      image: '/images/products/black-front.jpg',
+      image: '/images/products/black-quiet-luxury.jpg',
     },
     story: {
       eyebrow: 'DAYTIME SOPHISTICATION',
@@ -227,34 +227,34 @@ export const productsData: Record<'high-class' | 'black', ProductDetailData> = {
     },
     gallery: [
       {
-        src: '/images/products/black-front.jpg',
-        alt: 'UNSULID BLACK 50ml Eau de Parfum Front View',
+        src: '/images/products/black-quiet-luxury.jpg',
+        alt: 'UNSULID BLACK 50ml Extrait de Parfum Front View',
         label: 'Front View',
       },
       {
-        src: '/images/products/black-side.jpg',
+        src: '/images/products/black-quiet-luxury.jpg',
         alt: 'UNSULID BLACK Lacquered Obsidian Silhouette and Profile',
         label: 'Profile',
       },
       {
-        src: '/images/products/black-closeup.jpg',
-        alt: 'UNSULID BLACK Macro Close-up of Gold Cap and Gold Inscription',
-        label: 'Cap Detail',
+        src: '/images/banners/hero-quiet-luxury.jpg',
+        alt: 'UNSULID HIGH CLASS and BLACK Duo on Travertine',
+        label: 'The Duet',
       },
       {
-        src: '/images/products/black-lifestyle.jpg',
-        alt: 'UNSULID BLACK Nocturnal Presentation with Oud Wood on Nero Marquina Plinth',
-        label: 'Ritual Scene',
+        src: '/images/products/inaugural-duet.jpg',
+        alt: 'UNSULID Coffret Presentation',
+        label: 'Coffret Box',
       },
     ],
     counterpart: {
       slug: 'high-class',
       name: 'HIGH CLASS',
       relation: 'The Daytime Counterpart',
-      category: 'Everyday Fragrance • Daily Wear',
+      category: 'Daylight Fragrance • Luminous Extrait',
       description:
         'An expression of effortless sophistication, designed for your everyday moments.',
-      image: '/images/products/high-class-front.jpg',
+      image: '/images/products/high-class-quiet-luxury.jpg',
     },
     story: {
       eyebrow: 'NOCTURNAL STATEMENT',

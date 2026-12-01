@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Search, User, ShoppingCart, ChevronDown, X } from 'lucide-react';
+import { Menu, Search, User, ShoppingBag, ChevronDown, X } from 'lucide-react';
 import MobileMenu from './MobileMenu';
 import { useCart } from '@/context/CartContext';
 import { cn } from '@/lib/utils';
@@ -44,26 +44,26 @@ export const Header: React.FC<HeaderProps> = ({
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const shopSubmenu = [
-    { label: 'All Fragrances', href: '/shop', desc: 'Browse the entire UNSULID fragrance catalog' },
-    { label: 'HIGH CLASS', href: '/product/high-class', desc: 'Everyday Fragrance • Daily Elegance • ₹1,499' },
-    { label: 'BLACK', href: '/product/black', desc: 'Evening Fragrance • Bold Presence • ₹1,699' },
-    { label: 'The Inaugural Duo', href: '/product/high-class', desc: 'Day to Night Wardrobe Set • ₹2,599' },
+    { label: 'All Creations', href: '/shop', desc: 'Browse the complete UNSULID olfactory archives' },
+    { label: 'HIGH CLASS', href: '/product/high-class', desc: 'The Daylight Signature • Bergamot & Ambergris • 30% Extrait' },
+    { label: 'BLACK', href: '/product/black', desc: 'The Nocturnal Statement • Smoked Vanilla & Rare Oud • 30% Extrait' },
+    { label: 'The Inaugural Duet', href: '/product/high-class', desc: 'Day-to-Night Fragrance Wardrobe • 2 x 50ml' },
   ];
 
   const collectionsSubmenu = [
-    { label: 'All Collections', href: '/collections', desc: 'Explore all curated olfactory worlds' },
+    { label: 'All Collections', href: '/collections', desc: 'Explore curated olfactory worlds' },
     { label: "Men's Collection", href: '/collections/mens', desc: 'Refined woods, spices, and amber accords' },
     { label: "Women's Collection", href: '/collections/womens', desc: 'Sensual florals and luminous gourmands' },
-    { label: 'Unisex Collection', href: '/collections/unisex', desc: 'Genderless minimalist signature blends' },
-    { label: 'New Arrivals', href: '/collections/new', desc: 'Latest releases and inaugural launches' },
+    { label: 'Unisex Extraits', href: '/collections/unisex', desc: 'Genderless architectural signature blends' },
+    { label: 'New Releases', href: '/collections/new', desc: 'Latest small-batch inaugural launches' },
   ];
 
   const navLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'Shop', href: '/shop', hasDropdown: true, dropdownKey: 'shop', items: shopSubmenu },
+    { label: 'Maison', href: '/' },
+    { label: 'Creations', href: '/shop', hasDropdown: true, dropdownKey: 'shop', items: shopSubmenu },
     { label: 'Collections', href: '/collections', hasDropdown: true, dropdownKey: 'collections', items: collectionsSubmenu },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Philosophy', href: '/about' },
+    { label: 'Concierge', href: '/contact' },
   ];
 
   return (
@@ -71,58 +71,39 @@ export const Header: React.FC<HeaderProps> = ({
       <header
         role="banner"
         className={cn(
-          'sticky top-0 z-40 w-full max-w-full overflow-hidden transition-all duration-300 bg-[#460910] text-white border-b border-white/10 shadow-md',
-          isScrolled && 'bg-[#3A070D]/95 backdrop-blur-md shadow-lg',
+          'sticky top-0 z-40 w-full max-w-full transition-all duration-300 bg-[#FFFFFF]/95 backdrop-blur-md text-[#0A0A0A] border-b border-[#EAEAEA]',
+          isScrolled && 'bg-[#FFFFFF]/98 shadow-[0_2px_20px_rgba(0,0,0,0.04)] border-[#DFDFDF]',
           className
         )}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
           {/* Mobile Left: Menu Toggle Button */}
           <div className="flex items-center md:hidden shrink-0">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="p-1 text-white/90 hover:text-white transition-colors"
+              className="p-1.5 text-neutral-800 hover:text-black transition-colors"
             >
-              <Menu className="w-5 h-5 stroke-[1.75]" />
+              <Menu className="w-5 h-5 stroke-[1.5]" />
             </button>
           </div>
 
-          {/* Logo with Perfume Flacon Icon (Matches Reference Mockup) */}
+          {/* Logo with Minimalist Editorial Typography */}
           <Link
             href="/"
-            className="flex items-center gap-2 sm:gap-3 select-none group min-w-0"
-            aria-label="UNSULID Fine Fragrances"
+            className="flex items-center gap-3 select-none group min-w-0"
+            aria-label="UNSULID Haute Parfumerie"
           >
-            {/* Minimalist Perfume Flacon Line Icon */}
-            <div className="w-7 h-7 sm:w-10 sm:h-10 relative flex items-center justify-center shrink-0">
-              <svg
-                viewBox="0 0 40 40"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-full h-full text-white/95"
-              >
-                {/* Sprayer cap */}
-                <rect x="15" y="6" width="10" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-                <rect x="17" y="11" width="6" height="3" stroke="currentColor" strokeWidth="1.2" />
-                {/* Flacon body */}
-                <rect x="9" y="14" width="22" height="20" rx="3" stroke="currentColor" strokeWidth="1.5" />
-                {/* Label rectangle */}
-                <rect x="13" y="18" width="14" height="12" rx="1.5" stroke="currentColor" strokeWidth="1" strokeDasharray="1 1" opacity="0.6" />
-              </svg>
-            </div>
-
-            {/* Brand Typography */}
-            <div className="flex flex-col">
-              <div className="flex items-center gap-0.5">
-                <span className="font-serif text-xl sm:text-3xl font-medium tracking-[0.12em] text-white">
+            <div className="flex flex-col items-center sm:items-start">
+              <div className="flex items-center gap-1">
+                <span className="font-serif text-2xl sm:text-[1.85rem] font-normal tracking-[0.24em] text-neutral-950 uppercase">
                   UNSULID
                 </span>
-                <span className="text-[9px] text-white/80 font-sans -mt-1.5">®</span>
+                <span className="text-[9px] text-neutral-400 font-sans -mt-2">®</span>
               </div>
-              <span className="text-[7.5px] sm:text-[9px] tracking-[0.25em] font-sans text-brand-gold font-medium uppercase -mt-0.5">
-                FINE FRAGRANCES
+              <span className="text-[7.5px] sm:text-[8.5px] tracking-[0.38em] font-sans text-neutral-400 font-medium uppercase -mt-0.5">
+                HAUTE PARFUMERIE
               </span>
             </div>
           </Link>
@@ -130,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Desktop Center: Navigation Links */}
           <nav
             aria-label="Desktop Navigation"
-            className="hidden md:flex items-center gap-7 lg:gap-9"
+            className="hidden md:flex items-center gap-8 lg:gap-11"
           >
             {navLinks.map((item) => {
               const isActive =
@@ -151,17 +132,17 @@ export const Header: React.FC<HeaderProps> = ({
                     <Link
                       href={item.href}
                       className={cn(
-                        'relative py-2 flex items-center gap-1 text-[13px] lg:text-sm font-sans font-medium transition-colors select-none tracking-normal',
+                        'relative py-2 flex items-center gap-1.5 text-[11px] lg:text-xs font-sans tracking-[0.18em] uppercase font-medium transition-colors select-none',
                         isActive
-                          ? 'text-white'
-                          : 'text-white/80 hover:text-white'
+                          ? 'text-neutral-950 font-semibold'
+                          : 'text-neutral-600 hover:text-neutral-950'
                       )}
                     >
                       <span>{item.label}</span>
                       <ChevronDown
                         className={cn(
-                          'w-3.5 h-3.5 opacity-70 transition-transform duration-200',
-                          isOpen && 'rotate-180'
+                          'w-3 h-3 text-neutral-400 transition-transform duration-200',
+                          isOpen && 'rotate-180 text-black'
                         )}
                       />
 
@@ -169,27 +150,26 @@ export const Header: React.FC<HeaderProps> = ({
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C63A48] rounded-full"
+                          className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-neutral-950"
                         />
                       )}
                     </Link>
 
-                    {/* Luxury Dropdown Menu */}
+                    {/* Mega / Dropdown Menu */}
                     {isOpen && (
-                      <div className="absolute top-full left-0 w-72 bg-[#2D050B] border border-[#C6A15B]/30 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in-50 zoom-in-95">
-                        <div className="flex flex-col gap-1">
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 w-72">
+                        <div className="bg-white border border-neutral-150 shadow-[0_15px_40px_rgba(0,0,0,0.08)] py-3 px-3">
                           {item.items.map((sub) => (
                             <Link
-                              key={sub.href}
+                              key={sub.label}
                               href={sub.href}
-                              onClick={() => setOpenDropdown(null)}
-                              className="px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition-colors block group/sub"
+                              className="block py-2.5 px-3 hover:bg-neutral-50 transition-colors group/sub"
                             >
-                              <div className="text-xs font-semibold text-white group-hover/sub:text-[#C6A15B] transition-colors">
-                                {sub.label}
+                              <div className="text-xs font-sans font-medium tracking-wide text-neutral-900 group-hover/sub:text-neutral-950 flex items-center justify-between">
+                                <span>{sub.label}</span>
                               </div>
                               {sub.desc && (
-                                <div className="text-[10px] text-white/50 font-sans mt-0.5 line-clamp-1">
+                                <div className="text-[10px] text-neutral-400 font-sans mt-0.5 line-clamp-1">
                                   {sub.desc}
                                 </div>
                               )}
@@ -207,10 +187,10 @@ export const Header: React.FC<HeaderProps> = ({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'relative py-2 flex items-center gap-1 text-[13px] lg:text-sm font-sans font-medium transition-colors select-none tracking-normal',
+                    'relative py-2 flex items-center gap-1 text-[11px] lg:text-xs font-sans tracking-[0.18em] uppercase font-medium transition-colors select-none',
                     isActive
-                      ? 'text-white'
-                      : 'text-white/80 hover:text-white'
+                      ? 'text-neutral-950 font-semibold'
+                      : 'text-neutral-600 hover:text-neutral-950'
                   )}
                 >
                   <span>{item.label}</span>
@@ -219,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C63A48] rounded-full"
+                      className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-neutral-950"
                     />
                   )}
                 </Link>
@@ -227,63 +207,65 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </nav>
 
-          {/* Right Action Icons (Search, User, Shopping Cart) */}
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          {/* Right Action Icons (Search, User, Shopping Bag) */}
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
             {/* Search Icon */}
             <button
               type="button"
               onClick={() => setIsSearchOpen((prev) => !prev)}
               aria-label="Search perfumes"
-              className="p-1 sm:p-1.5 text-white/90 hover:text-white transition-colors"
+              className="p-1.5 text-neutral-700 hover:text-black transition-colors"
             >
-              <Search className="w-5 h-5 stroke-[1.75]" />
+              <Search className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
             </button>
 
-            {/* Account Icon (Matches Reference Image 1 & 2) */}
+            {/* Account Icon */}
             <Link
               href="/account"
-              aria-label="User Account"
-              className="inline-flex p-1 sm:p-1.5 text-white/90 hover:text-white transition-colors"
+              aria-label="Client Account"
+              className="inline-flex p-1.5 text-neutral-700 hover:text-black transition-colors"
             >
-              <User className="w-5 h-5 stroke-[1.75]" />
+              <User className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
             </Link>
 
-            {/* Shopping Cart Icon with Red Badge */}
+            {/* Shopping Bag Icon with Minimalist Black Badge */}
             <Link
               href="/cart"
-              aria-label={`Shopping Cart with ${effectiveCartCount} items`}
-              className="relative p-1 sm:p-1.5 text-white/90 hover:text-white transition-colors"
+              aria-label={`Shopping Bag with ${effectiveCartCount} items`}
+              className="relative p-1.5 text-neutral-700 hover:text-black transition-colors"
             >
-              <ShoppingCart className="w-5 h-5 stroke-[1.75]" />
-              <span
-                aria-hidden="true"
-                className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 bg-[#D91B24] text-white text-[10px] font-sans font-bold flex items-center justify-center rounded-full transition-transform"
-              >
-                {effectiveCartCount}
-              </span>
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
+              {effectiveCartCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 bg-[#0A0A0A] text-white text-[9px] font-sans font-semibold flex items-center justify-center rounded-full"
+                >
+                  {effectiveCartCount}
+                </span>
+              )}
             </Link>
           </div>
         </div>
 
         {/* Expandable Search Drawer */}
         {isSearchOpen && (
-          <div className="w-full bg-[#3A070D] border-t border-white/10 py-3 px-4 sm:px-6 transition-all duration-300">
+          <div className="w-full bg-neutral-50/95 backdrop-blur-md border-t border-neutral-200/80 py-4 px-4 sm:px-6 transition-all duration-300">
             <div className="max-w-2xl mx-auto">
               <form onSubmit={handleSearchSubmit} className="relative flex items-center">
-                <Search className="w-4 h-4 text-white/60 absolute left-4" />
+                <Search className="w-4 h-4 text-neutral-400 absolute left-4" />
                 <input
                   type="search"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search fragrances by name or mood (e.g. HIGH CLASS, BLACK)..."
-                  className="w-full bg-black/40 border border-white/20 rounded-pill py-2.5 pl-11 pr-10 text-xs sm:text-sm font-sans text-white placeholder:text-white/50 focus:outline-none focus:border-brand-gold"
+                  placeholder="Search olfactory creations (e.g. HIGH CLASS, BLACK)..."
+                  className="w-full bg-white border border-neutral-200 py-3 pl-11 pr-10 text-xs sm:text-sm font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
                 />
                 <button
                   type="button"
                   onClick={() => setIsSearchOpen(false)}
                   aria-label="Close search"
-                  className="absolute right-3 text-white/60 hover:text-white"
+                  className="absolute right-3.5 text-neutral-400 hover:text-black"
                 >
                   <X className="w-4 h-4" />
                 </button>

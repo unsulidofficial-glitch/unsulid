@@ -37,7 +37,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     const parts = title.split(new RegExp(`(${highlightWord})`, 'gi'));
     return parts.map((part, index) =>
       part.toLowerCase() === highlightWord.toLowerCase() ? (
-        <span key={index} className="font-serif italic font-normal text-brand-burgundy dark:text-brand-gold">
+        <span key={index} className="font-serif italic font-normal text-neutral-700">
           {part}
         </span>
       ) : (
@@ -59,8 +59,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           {eyebrow && (
             <span
               className={cn(
-                'text-luxury mb-3',
-                isDark ? 'text-brand-gold' : 'text-brand-burgundy'
+                'text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.3em] font-medium mb-3',
+                isDark ? 'text-neutral-400' : 'text-neutral-400'
               )}
             >
               {eyebrow}
@@ -70,7 +70,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           <h2
             className={cn(
               'font-serif text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.15]',
-              isDark ? 'text-white' : 'text-brand-black'
+              isDark ? 'text-white' : 'text-neutral-950 font-normal'
             )}
           >
             {renderTitle()}
@@ -79,8 +79,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           {description && (
             <p
               className={cn(
-                'mt-4 font-sans text-sm sm:text-base max-w-2xl leading-relaxed',
-                isDark ? 'text-brand-cream/80' : 'text-brand-muted',
+                'mt-4 font-sans text-xs sm:text-sm max-w-xl leading-relaxed text-neutral-500',
                 align === 'center' ? 'mx-auto' : ''
               )}
             >
@@ -93,14 +92,14 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           <Link
             href={actionHref}
             className={cn(
-              'group inline-flex items-center gap-1.5 text-xs sm:text-sm font-sans font-medium tracking-wide transition-colors duration-200 shrink-0 self-start md:self-end',
+              'group inline-flex items-center gap-1.5 text-xs font-sans uppercase tracking-[0.2em] font-medium transition-colors duration-200 shrink-0 self-start md:self-end',
               isDark
-                ? 'text-brand-gold hover:text-white'
-                : 'text-brand-burgundy hover:text-brand-burgundy-hover'
+                ? 'text-neutral-300 hover:text-white'
+                : 'text-neutral-900 hover:text-neutral-500'
             )}
           >
             <span>{actionLabel}</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         )}
       </div>

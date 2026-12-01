@@ -13,11 +13,11 @@ export const ProductBadge: React.FC<ProductBadgeProps> = ({
   className,
 }) => {
   const variantStyles = {
-    burgundy: 'bg-brand-burgundy text-brand-cream border-transparent',
-    gold: 'bg-brand-gold text-brand-black border-transparent font-medium',
-    dark: 'bg-brand-black text-brand-cream border-brand-border-dark',
-    cream: 'bg-brand-cream text-brand-burgundy border-brand-border',
-    subtle: 'bg-brand-cream-dark/60 text-brand-muted border-transparent',
+    burgundy: 'bg-neutral-950 text-white border-transparent font-medium',
+    gold: 'bg-neutral-900 text-neutral-100 border-transparent font-medium',
+    dark: 'bg-neutral-950 text-white border-neutral-800 font-medium',
+    cream: 'bg-white text-neutral-900 border-neutral-200 font-medium',
+    subtle: 'bg-neutral-100 text-neutral-600 border-neutral-200',
   };
 
   return (

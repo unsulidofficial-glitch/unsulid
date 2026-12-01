@@ -1,43 +1,60 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import { cn } from '@/lib/utils';
 
-export interface CollectionCardData {
+export interface CollectionRealm {
   id: string;
+  numeral: string;
+  family: string;
   title: string;
-  image: string;
+  accords: string;
+  signature: string;
   href: string;
-  badge?: string;
+  bgTone: string;
 }
 
-const collectionCards: CollectionCardData[] = [
+const olfactoryRealms: CollectionRealm[] = [
   {
-    id: 'mens',
-    title: "Men's Collection",
-    image: '/images/collections/col-mens.jpg',
+    id: 'woody',
+    numeral: 'I',
+    family: 'FAMILLE BOISÉE',
+    title: 'Woody & Resinous',
+    accords: 'Atlas Cedar • Smoked Birch • Dry Vetiver • Aged Patchouli',
+    signature: 'Featured in: BLACK',
     href: '/collections/mens',
+    bgTone: 'bg-[#F6F5F3]',
   },
   {
-    id: 'womens',
-    title: "Women's Collection",
-    image: '/images/collections/col-womens.jpg',
+    id: 'floral',
+    numeral: 'II',
+    family: 'FAMILLE FLORALE',
+    title: 'Luminous Aromatics',
+    accords: 'French Lavender • Italian Bergamot • Pink Pepper • Clary Sage',
+    signature: 'Featured in: HIGH CLASS',
     href: '/collections/womens',
+    bgTone: 'bg-[#F9F8F6]',
   },
   {
-    id: 'unisex',
-    title: 'Unisex Collection',
-    image: '/images/collections/col-unisex.jpg',
+    id: 'amber',
+    numeral: 'III',
+    family: 'FAMILLE AMBRÉE',
+    title: 'Warm Ambers & Spices',
+    accords: 'White Ambergris • Bourbon Vanilla • Golden Benzoin • Truffle',
+    signature: 'Featured in: THE DUET',
     href: '/collections/unisex',
+    bgTone: 'bg-[#F5F4F1]',
   },
   {
-    id: 'new-arrivals',
-    title: 'New Arrivals',
-    image: '/images/collections/col-new.jpg',
+    id: 'extraits',
+    numeral: 'IV',
+    family: 'HAUTE CONCENTRATION',
+    title: 'The 30% Extraits',
+    accords: 'Micro-Batch Maceration • Pure Perfume Oils • French Atomizers',
+    signature: 'The Inaugural Release',
     href: '/collections/new',
-    badge: 'NEW',
+    bgTone: 'bg-[#F2F1EE]',
   },
 ];
 
@@ -48,51 +65,66 @@ export interface CollectionsSectionProps {
 export const CollectionsSection: React.FC<CollectionsSectionProps> = ({ className }) => {
   return (
     <section
-      aria-label="Explore Fragrance Collections"
-      className={cn('w-full py-10 sm:py-14 bg-[#F8F1E7]', className)}
+      aria-label="Explore Olfactory Families"
+      className={cn('w-full py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#EAEAEA]', className)}
     >
       <Container>
-        {/* Section header — matches reference exactly */}
-        <div className="flex items-center justify-between mb-5 sm:mb-7">
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#0B0B0B] font-normal tracking-tight">
-            Explore Our{' '}
-            <span className="text-[#5B0F18] font-normal">Collections</span>
-          </h2>
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
+          <div>
+            <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-2.5">
+              THE OLFACTORY FAMILIES
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal tracking-tight">
+              Curated Fragrance Families.
+            </h2>
+          </div>
 
           <Link
             href="/collections"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-sans font-medium text-[#5B0F18] hover:text-[#741522] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-sans uppercase tracking-[0.2em] font-medium text-neutral-900 hover:text-neutral-500 transition-colors"
           >
-            <span>View All</span>
+            <span>Explore All Archives</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Cards grid:
-            - Mobile: 3 cards (last card hidden)
-            - Desktop: 4 cards
-            The collection JPGs already have text + arrow baked in — use as pure image cards */}
-        <div className="grid grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 w-full">
-          {collectionCards.map((card, idx) => (
+        {/* 4 Architectural Accord Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+          {olfactoryRealms.map((realm) => (
             <Link
-              key={card.id}
-              href={card.href}
-              aria-label={card.title}
+              key={realm.id}
+              href={realm.href}
               className={cn(
-                'group relative block w-full overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300',
-                'aspect-[3/2] sm:aspect-[16/10] lg:aspect-[3/2]',
-                idx === 3 && 'hidden lg:block'
+                'group relative p-7 sm:p-8 flex flex-col justify-between border border-neutral-200/80 hover:border-neutral-950 transition-all duration-500 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.02)]',
+                realm.bgTone
               )}
             >
-              <Image
-                src={card.image}
-                alt={card.title}
-                fill
-                sizes="(max-width: 640px) 33vw, (max-width: 1024px) 33vw, 25vw"
-                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-              />
-              {/* Hover brightness overlay */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 rounded-2xl" />
+              <div>
+                <div className="flex items-center justify-between mb-8">
+                  <span className="font-serif text-2xl text-neutral-400 font-light group-hover:text-neutral-900 transition-colors">
+                    {realm.numeral}
+                  </span>
+                  <span className="text-[8.5px] font-sans uppercase tracking-[0.24em] text-neutral-400 font-semibold">
+                    {realm.family}
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-xl sm:text-2xl text-neutral-950 font-normal tracking-tight mb-3 group-hover:text-black transition-colors">
+                  {realm.title}
+                </h3>
+
+                <p className="font-sans text-[11px] text-neutral-600 leading-relaxed mb-6">
+                  {realm.accords}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-neutral-200/60 flex items-center justify-between">
+                <span className="text-[9.5px] font-sans uppercase tracking-[0.18em] text-neutral-500 font-medium">
+                  {realm.signature}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black group-hover:translate-x-1 transition-all" />
+              </div>
             </Link>
           ))}
         </div>

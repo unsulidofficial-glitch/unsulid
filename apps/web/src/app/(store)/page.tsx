@@ -14,44 +14,44 @@ import ComingSoonSection from '@/components/home/ComingSoonSection';
 import NewsletterSection from '@/components/home/NewsletterSection';
 
 export const metadata: Metadata = {
-  title: 'UNSULID® Fine Fragrances | Luxury Perfumes',
+  title: 'UNSULID® | Haute Parfumerie & Extrait de Parfum',
   description:
-    'Experience UNSULID®: Affordable premium luxury fragrances. Discover our inaugural perfumes HIGH CLASS and BLACK, crafted for everyday presence and evening celebration.',
+    'Experience the quiet luxury of UNSULID®. Architectural, long-wearing perfume extraits crafted with 30% fine fragrance oil.',
 };
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#F8F1E7] text-[#0B0B0B] selection:bg-[#5B0F18] selection:text-[#F8F1E7] w-full max-w-full overflow-x-hidden">
+    <div className="relative min-h-screen flex flex-col bg-[#FBFBFA] text-[#0A0A0A] selection:bg-[#0A0A0A] selection:text-[#FFFFFF] w-full max-w-full overflow-x-hidden font-sans">
       {/* SECTION 1: TOP ANNOUNCEMENT BAR */}
-      <AnnouncementBar message="Free Shipping on Orders Above ₹999 | 100% Authentic Fragrances" />
+      <AnnouncementBar message="COMPLIMENTARY NATIONWIDE EXPRESS COURIER • THE INAUGURAL FLACONS: HIGH CLASS & BLACK • 30% EXTRAIT" />
 
-      {/* SECTION 2: BURGUNDY LUXURY HEADER */}
+      {/* SECTION 2: MINIMALIST QUIET LUXURY HEADER */}
       <Header />
 
       {/* MAIN VIEWPORT FLOW */}
       <main id="main-content" className="flex-1 flex flex-col w-full max-w-full min-w-0 overflow-x-hidden">
-        {/* SECTION 3: HERO CAMPAIGN (Scents That Define Your Presence.) */}
+        {/* 1. FULL-WIDTH CINEMATIC TOP HERO BANNER */}
         <HeroSection />
 
-        {/* SECTION 4: VALUE PROPOSITION (5 Benefit Guarantees) */}
-        <ValueProposition />
-
-        {/* SECTION 5: EXPLORE OUR COLLECTIONS (Men's, Women's, Unisex, New Arrivals) */}
-        <CollectionsSection />
-
-        {/* SECTION 6: BESTSELLERS SHOWCASE (HIGH CLASS & BLACK Launch Edition with Category Pills) */}
+        {/* 2. THE SIGNATURE FLACONS (HIGH CLASS & BLACK SHOWCASE) */}
         <BestsellersSection />
 
-        {/* SECTION 7: SHOP BY OCCASION (Find Your Moment - Everyday & Party/Evening) */}
+        {/* 3. THE CHRONO-OLFACTORY DUET (DAYLIGHT VS NOCTURNAL RITUAL) */}
         <ShopByOccasion />
 
-        {/* SECTION 8: BRAND STORY (More Than a Fragrance. An Identity.) */}
+        {/* 4. ATELIER CRAFTSMANSHIP (THE THREE PILLARS OF HAUTE PARFUMERIE) */}
+        <ValueProposition />
+
+        {/* 5. CURATED OLFACTORY FAMILIES (WOODS, FLORALS, AMBERS, EXTRAITS) */}
+        <CollectionsSection />
+
+        {/* 6. MAISON STORY & ATELIER MANIFESTO */}
         <BrandStorySection />
 
-        {/* SECTION 9: COMING SOON (THE PRIVATE VAULT) */}
+        {/* 7. THE PRIVATE VAULT (ARCHIVAL RELEASES) */}
         <ComingSoonSection />
 
-        {/* SECTION 10: NEWSLETTER (The Privileged Circle) */}
+        {/* 8. CLIENT PRIVILEGE REGISTRY (NEWSLETTER) */}
         <NewsletterSection />
       </main>
 

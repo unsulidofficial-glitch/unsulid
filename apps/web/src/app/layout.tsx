@@ -25,30 +25,30 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#5B0F18',
+  themeColor: '#0A0A0A',
 };
 
 export const metadata: Metadata = {
   title: {
-    default: 'UNSULID | Affordable Premium Luxury Fragrances',
-    template: '%s | UNSULID',
+    default: 'UNSULID® | Haute Parfumerie & Fine Fragrances',
+    template: '%s | UNSULID®',
   },
   description:
-    'UNSULID is a direct-to-consumer luxury fragrance house crafting accessible premium perfumes for modern self-expression. Discover our debut collection: HIGH CLASS and BLACK.',
+    'UNSULID® is an independent fragrance maison crafting pure, architectural extraits with 30% oil concentration. Discover HIGH CLASS and BLACK.',
   keywords: [
     'UNSULID',
-    'Luxury Perfumes India',
-    'HIGH CLASS Perfume',
-    'BLACK Perfume',
-    'Affordable Premium Fragrance',
-    'D2C Perfume',
+    'Haute Parfumerie',
+    'Luxury Perfumes',
+    'HIGH CLASS Fragrance',
+    'BLACK Extrait de Parfum',
+    'Fine Fragrance Maison',
   ],
   authors: [{ name: 'UNSULID' }],
   metadataBase: new URL('https://unsulid.com'),
   openGraph: {
-    title: 'UNSULID | Affordable Premium Luxury Fragrances',
+    title: 'UNSULID® | Haute Parfumerie & Fine Fragrances',
     description:
-      'Accessible luxury perfumes crafted for modern self-expression. Discover our debut collection: HIGH CLASS and BLACK.',
+      'Architectural olfactory extraits crafted with 30% pure perfume concentration. Discover HIGH CLASS and BLACK.',
     url: 'https://unsulid.com',
     siteName: 'UNSULID',
     locale: 'en_IN',
@@ -56,9 +56,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UNSULID | Luxury Fragrances',
+    title: 'UNSULID® | Fine Fragrances',
     description:
-      'Accessible luxury perfumes crafted for modern self-expression. Discover HIGH CLASS and BLACK.',
+      'Architectural olfactory extraits crafted with 30% pure perfume concentration. Discover HIGH CLASS and BLACK.',
   },
   icons: {
     icon: '/favicon.ico',
@@ -72,7 +72,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
-      <body className="font-sans bg-brand-cream text-brand-black antialiased selection:bg-brand-burgundy selection:text-brand-cream">
+      <body className="font-sans bg-[#FBFBFA] text-[#0A0A0A] antialiased selection:bg-[#0A0A0A] selection:text-[#FFFFFF]">
         <AuthProvider>
           <CartProvider>
             <SideBackHomeNav />

@@ -31,7 +31,7 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
       slug: product.slug,
       name: product.name,
       category: product.category,
-      image: product.gallery[0]?.src || '/images/products/high-class-front.jpg',
+      image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
       size: product.availableSizes[0] || '50 ml Eau de Parfum',
       quantity: 1,
       pricePlaceholder: product.pricePlaceholder,
@@ -52,7 +52,7 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="relative w-10 h-12 rounded-md overflow-hidden bg-black shrink-0 border border-black/10">
             <Image
-              src={product.gallery[0]?.src || '/images/products/high-class-front.jpg'}
+              src={product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg'}
               alt={product.name}
               fill
               className="object-cover"

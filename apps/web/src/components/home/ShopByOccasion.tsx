@@ -1,44 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Sparkles, Moon } from 'lucide-react';
+import { ArrowRight, Sun, Moon } from 'lucide-react';
 import Container from '@/components/ui/Container';
-import SectionHeading from '@/components/ui/SectionHeading';
 import { cn } from '@/lib/utils';
-
-export interface OccasionCardItem {
-  id: string;
-  tag: string;
-  title: string;
-  description: string;
-  ctaText: string;
-  href: string;
-  image: string;
-  accent: 'burgundy' | 'dark';
-}
-
-const occasionCards: OccasionCardItem[] = [
-  {
-    id: 'everyday-occasion',
-    tag: 'DAY RITUAL',
-    title: 'EVERYDAY FRAGRANCES',
-    description: 'Your signature for everyday confidence.',
-    ctaText: 'Explore HIGH CLASS',
-    href: '/product/high-class',
-    image: '/images/collections/everyday.svg',
-    accent: 'burgundy',
-  },
-  {
-    id: 'party-occasion',
-    tag: 'NOCTURNAL STATEMENT',
-    title: 'PARTY & EVENING',
-    description: 'Make every entrance unforgettable.',
-    ctaText: 'Explore BLACK',
-    href: '/product/black',
-    image: '/images/collections/party.svg',
-    accent: 'dark',
-  },
-];
 
 export interface ShopByOccasionProps {
   className?: string;
@@ -47,86 +12,97 @@ export interface ShopByOccasionProps {
 export const ShopByOccasion: React.FC<ShopByOccasionProps> = ({ className }) => {
   return (
     <section
-      aria-label="Shop Fragrance By Occasion"
-      className={cn('w-full section-padding bg-brand-cream border-t border-brand-border/40', className)}
+      aria-label="The Olfactory Duet"
+      className={cn('w-full py-16 sm:py-24 bg-[#FBFBFA] border-b border-[#EAEAEA]', className)}
     >
       <Container>
-        <SectionHeading
-          eyebrow="TAILORED OCCASIONS"
-          title="Find Your Moment"
-          highlightWord="Moment"
-          description="Curated for the rhythms of modern life—from morning composure in academic and professional spaces to magnetic evening celebration."
-          className="mb-10 sm:mb-14"
-        />
+        {/* Section Header */}
+        <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
+          <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-3">
+            THE CHRONO-OLFACTORY WARDROBE
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal tracking-tight mb-4">
+            Daylight Composure. Midnight Aura.
+          </h2>
+          <div className="w-10 h-[1px] bg-neutral-300 mx-auto mb-4" />
+          <p className="font-sans text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-lg mx-auto">
+            A deliberate fragrance duality crafted to escort you seamlessly across the diurnal spectrum.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
-          {occasionCards.map((card) => {
-            const isDark = card.accent === 'dark';
+        {/* 2-Card Architectural Juxtaposition */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+          {/* Card 1: Daylight / High Class */}
+          <div className="group relative bg-white border border-neutral-200/90 p-8 sm:p-10 flex flex-col justify-between hover:border-black transition-all duration-500 shadow-[0_4px_20px_-6px_rgba(0,0,0,0.03)]">
+            <div>
+              <div className="flex items-center justify-between mb-8">
+                <span className="text-[10px] font-sans uppercase tracking-[0.28em] text-neutral-400 font-medium">
+                  RITUAL I • DAYLIGHT
+                </span>
+                <Sun className="w-4 h-4 text-neutral-400" />
+              </div>
 
-            return (
-              <Link
-                key={card.id}
-                href={card.href}
-                className={cn(
-                  'group relative overflow-hidden rounded-luxury border transition-all duration-500 ease-out flex flex-col justify-end p-6 sm:p-8 min-h-[380px] sm:min-h-[440px] shadow-sm hover:shadow-luxury-hover block cursor-pointer',
-                  isDark
-                    ? 'border-brand-border-dark bg-brand-black'
-                    : 'border-brand-border bg-gradient-to-br from-brand-burgundy to-brand-burgundy-dark'
-                )}
-              >
-                {/* Background Image Container */}
-                <Image
-                  src={card.image}
-                  alt={card.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 opacity-80"
-                />
+              <h3 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal tracking-tight mb-3">
+                HIGH CLASS
+              </h3>
+              <p className="font-sans text-xs sm:text-[13px] text-neutral-600 leading-relaxed mb-6">
+                Engineered for daytime presence, executive clarity, and effortless allure. Uplifting Italian citrus and French aromatics resting upon a crystalline white amber bed.
+              </p>
 
-                {/* Atmospheric Dark Gradient Overlay */}
-                <div
-                  className={cn(
-                    'absolute inset-0 transition-opacity duration-300',
-                    isDark
-                      ? 'bg-gradient-to-t from-brand-black via-brand-black/60 to-transparent'
-                      : 'bg-gradient-to-t from-brand-burgundy-dark via-brand-burgundy/60 to-transparent'
-                  )}
-                />
+              <div className="py-3 border-t border-neutral-100 mb-8">
+                <span className="text-[9px] font-sans uppercase tracking-[0.24em] text-neutral-400 block mb-1">
+                  CHARACTER
+                </span>
+                <span className="text-xs font-sans text-neutral-800 font-medium">
+                  Luminous • Architectural • Clean Elegance
+                </span>
+              </div>
+            </div>
 
-                {/* Top Tag */}
-                <div className="absolute top-5 left-5 z-10 flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-[10px] font-sans font-semibold tracking-widest text-brand-gold uppercase">
-                  {isDark ? (
-                    <Moon className="w-3 h-3 text-brand-gold" />
-                  ) : (
-                    <Sparkles className="w-3 h-3 text-brand-gold" />
-                  )}
-                  <span>{card.tag}</span>
-                </div>
+            <Link
+              href="/product/high-class"
+              className="inline-flex items-center justify-center gap-2 w-full py-3.5 bg-neutral-950 text-white font-sans text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-800 transition-colors"
+            >
+              <span>Explore High Class</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-                {/* Bottom Content Body */}
-                <div className="relative z-10 flex flex-col items-start text-left">
-                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight leading-tight">
-                    {card.title}
-                  </h3>
+          {/* Card 2: Nocturnal / Black */}
+          <div className="group relative bg-[#0C0C0C] text-white border border-neutral-800 p-8 sm:p-10 flex flex-col justify-between hover:border-neutral-600 transition-all duration-500 shadow-xl">
+            <div>
+              <div className="flex items-center justify-between mb-8">
+                <span className="text-[10px] font-sans uppercase tracking-[0.28em] text-neutral-400 font-medium">
+                  RITUAL II • NOCTURNAL
+                </span>
+                <Moon className="w-4 h-4 text-neutral-400" />
+              </div>
 
-                  <p className="font-sans text-xs sm:text-sm text-brand-cream/80 mt-2 max-w-sm leading-relaxed">
-                    {card.description}
-                  </p>
+              <h3 className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-tight mb-3">
+                BLACK
+              </h3>
+              <p className="font-sans text-xs sm:text-[13px] text-neutral-300 leading-relaxed mb-6">
+                Formulated for evening mystery, intimate dinners, and celebratory twilight. An addictive, smoky confection of dark vanilla, rare woods, and earthy truffle.
+              </p>
 
-                  <div className="mt-6 pt-4 border-t border-white/15 w-full flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-sans font-semibold tracking-wider text-white group-hover:text-brand-gold uppercase transition-colors">
-                      <span>{card.ctaText}</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-                    </span>
+              <div className="py-3 border-t border-neutral-800 mb-8">
+                <span className="text-[9px] font-sans uppercase tracking-[0.24em] text-neutral-500 block mb-1">
+                  CHARACTER
+                </span>
+                <span className="text-xs font-sans text-neutral-200 font-medium">
+                  Hypnotic • Seductive • Magnetic Shadow
+                </span>
+              </div>
+            </div>
 
-                    <span className="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center group-hover:bg-brand-gold group-hover:text-brand-black transition-all">
-                      <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+            <Link
+              href="/product/black"
+              className="inline-flex items-center justify-center gap-2 w-full py-3.5 bg-white text-neutral-950 font-sans text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-200 transition-colors"
+            >
+              <span>Explore Black</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </Container>
     </section>
@@ -134,4 +110,3 @@ export const ShopByOccasion: React.FC<ShopByOccasionProps> = ({ className }) => 
 };
 
 export default ShopByOccasion;
-

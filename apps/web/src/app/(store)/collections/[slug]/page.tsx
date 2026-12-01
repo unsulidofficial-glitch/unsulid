@@ -22,28 +22,28 @@ const collectionDatabase: Record<string, CollectionMeta> = {
     tagline: 'Precision • Magnetism • Refinement',
     description:
       'Curated fragrances for the contemporary man. Balanced with crisp Mediterranean bergamot, Virginia cedar, smoky woods, and rich leather notes that hold their character across all hours.',
-    bannerImage: '/images/collections/col-mens.jpg',
+    bannerImage: '/images/banners/hero-quiet-luxury.jpg',
   },
   womens: {
     title: "Women's Collection",
     tagline: 'Elegance • Luminosity • Seduction',
     description:
       'A master study in floral-amber sophistication. Blended with Grasse jasmine, velvety Damascus rose, and creamy warm vanilla amber for day-to-evening presence.',
-    bannerImage: '/images/collections/col-womens.jpg',
+    bannerImage: '/images/banners/coffret-luxury.jpg',
   },
   unisex: {
     title: 'Unisex Collection',
     tagline: 'Artisanal • Transcendent • Niche',
     description:
       'Olfactory compositions engineered without gender restrictions. Harmonizing bright citrus, sparkling spices, and hypnotic balsamic resins for the confident individual.',
-    bannerImage: '/images/collections/col-unisex.jpg',
+    bannerImage: '/images/banners/hero-quiet-luxury.jpg',
   },
   new: {
     title: 'New Arrivals & Launch Series',
     tagline: 'Inaugural Debut • 2026 Edition',
     description:
-      'Discover UNSULID’s premiere launch duo: HIGH CLASS and BLACK. Handcrafted with 18% oil concentration (Eau de Parfum) for unparalleled longevity in the Indian climate.',
-    bannerImage: '/images/collections/col-new.jpg',
+      'Discover UNSULID’s premiere launch duo: HIGH CLASS and BLACK. Handcrafted with 30% oil concentration (Extrait de Parfum) for unparalleled longevity.',
+    bannerImage: '/images/banners/coffret-luxury.jpg',
   },
 };
 
@@ -51,8 +51,8 @@ const defaultCollection: CollectionMeta = {
   title: 'Fragrance Collection',
   tagline: 'Signature Scents for Every Mood',
   description:
-    'Experience our luxury perfume line-up crafted in Surat, India with world-class IFRA-compliant fragrance oils.',
-  bannerImage: '/images/banners/hero-desktop-4k.jpg',
+    'Experience our luxury perfume line-up crafted with world-class IFRA-compliant fragrance oils.',
+  bannerImage: '/images/banners/hero-quiet-luxury.jpg',
 };
 
 // The 2 Real Launch Products
@@ -62,15 +62,15 @@ const launchProducts = [
     slug: 'high-class',
     name: 'HIGH CLASS',
     subtitle: 'Everyday Fragrance • Daily Ritual',
-    concentration: 'Eau de Parfum • 50ml',
+    concentration: 'Extrait de Parfum • 50ml',
     price: 1499,
     originalPrice: 1999,
     badge: 'Bestseller',
     badgeVariant: 'burgundy' as const,
-    image: '/images/products/high-class-front.jpg',
-    hoverImage: '/images/products/high-class-lifestyle.jpg',
+    image: '/images/products/high-class-quiet-luxury.jpg',
+    hoverImage: '/images/banners/hero-quiet-luxury.jpg',
     notes: 'Italian Bergamot • Iris • Cedarwood • White Musk',
-    longevity: '10–12 Hours',
+    longevity: '14+ Hours',
     description:
       'An invigorating daytime signature with crisp citrus opening and warm woody trail, ideal for office, college, and daytime events.',
   },
@@ -79,13 +79,13 @@ const launchProducts = [
     slug: 'black',
     name: 'BLACK',
     subtitle: 'Evening Fragrance • Party & Night Out',
-    concentration: 'Eau de Parfum • 50ml',
+    concentration: 'Extrait de Parfum • 50ml',
     price: 1699,
     originalPrice: 2299,
     badge: 'Trending',
     badgeVariant: 'dark' as const,
-    image: '/images/products/black-front.jpg',
-    hoverImage: '/images/products/black-lifestyle.jpg',
+    image: '/images/products/black-quiet-luxury.jpg',
+    hoverImage: '/images/banners/coffret-luxury.jpg',
     notes: 'Black Pepper • Smoky Incense • Amber Resin • Leather',
     longevity: '14+ Hours',
     description:

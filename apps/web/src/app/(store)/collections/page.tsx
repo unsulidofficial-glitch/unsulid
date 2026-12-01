@@ -18,7 +18,7 @@ const collections = [
     subtitle: 'Commanding • Structured • Magnetic',
     description:
       'Fragrances designed with crisp bergamot, cedarwood, smoky amber, and leather accords for the assertive gentleman.',
-    image: '/images/collections/col-mens.jpg',
+    image: '/images/products/black-quiet-luxury.jpg',
     featuredPerfumes: ['HIGH CLASS', 'BLACK'],
     tag: 'Active Release',
   },
@@ -28,7 +28,7 @@ const collections = [
     subtitle: 'Luminous • Elegant • Enveloping',
     description:
       'Luminous floral bouquets, velvet rose, white jasmine, and creamy vanilla musk tailored for sophisticated daily wear and gala evenings.',
-    image: '/images/collections/col-womens.jpg',
+    image: '/images/products/high-class-quiet-luxury.jpg',
     featuredPerfumes: ['HIGH CLASS (Allure Edition)', 'VELVET ROSE (Vault)'],
     tag: 'Trending',
   },
@@ -38,7 +38,7 @@ const collections = [
     subtitle: 'Genderless • Boundary-Breaking • Niche',
     description:
       'Artisanal formulations that transcend traditional boundaries. Balanced between citrus freshness and dark resinous depth.',
-    image: '/images/collections/col-unisex.jpg',
+    image: '/images/banners/hero-quiet-luxury.jpg',
     featuredPerfumes: ['HIGH CLASS', 'BLACK', 'ROYAL OUD'],
     tag: 'Signature Choice',
   },
@@ -48,7 +48,7 @@ const collections = [
     subtitle: 'Debut Launches • Limited Edition',
     description:
       'Our inaugural launch perfumes HIGH CLASS and BLACK, alongside confidential previews from The Private Vault.',
-    image: '/images/collections/col-new.jpg',
+    image: '/images/banners/coffret-luxury.jpg',
     featuredPerfumes: ['HIGH CLASS (50ml)', 'BLACK (50ml)'],
     tag: 'NEW LAUNCH',
   },
@@ -56,7 +56,7 @@ const collections = [
 
 export default function CollectionsPage() {
   return (
-    <div className="w-full bg-[#F8F1E7] text-[#0B0B0B] py-12 sm:py-16">
+    <div className="w-full bg-[#FBFBFA] text-[#0A0A0A] py-12 sm:py-16">
       <Container>
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">

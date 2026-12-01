@@ -43,7 +43,7 @@ export function generateMetadata({ params }: ProductPageProps): Metadata {
   const title = `${product.name} Eau de Parfum 50ml | UNSULID® Fine Fragrances`;
   const description = `${product.description} ${product.brandPositioning}`;
   const url = `https://unsulid.com/product/${product.slug}`;
-  const ogImage = product.gallery[0]?.src || '/images/banners/hero-desktop-4k.jpg';
+  const ogImage = product.gallery[0]?.src || '/images/banners/hero-quiet-luxury.jpg';
 
   return {
     title,
