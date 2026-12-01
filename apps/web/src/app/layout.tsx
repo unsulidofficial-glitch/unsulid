@@ -4,6 +4,7 @@ import { AuthProvider } from '@/context/AuthContext';
 import { CartProvider } from '@/context/CartContext';
 import CartToast from '@/components/cart/CartToast';
 import GoogleAuthModal from '@/components/auth/GoogleAuthModal';
+import SideBackHomeNav from '@/components/layout/SideBackHomeNav';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -74,6 +75,7 @@ export default function RootLayout({
       <body className="font-sans bg-brand-cream text-brand-black antialiased selection:bg-brand-burgundy selection:text-brand-cream">
         <AuthProvider>
           <CartProvider>
+            <SideBackHomeNav />
             {children}
             <CartToast />
             <GoogleAuthModal />
