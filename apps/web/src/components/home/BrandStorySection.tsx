@@ -21,7 +21,7 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({ className 
           <div className="lg:col-span-5 relative">
             <div className="relative w-full aspect-[4/5] bg-neutral-100 overflow-hidden border border-neutral-200 shadow-[0_15px_40px_-10px_rgba(0,0,0,0.06)] group">
               <Image
-                src="/images/banners/coffret-luxury.jpg"
+                src="/images/banners/hero-quiet-luxury.jpg"
                 alt="UNSULID Haute Parfumerie Flacon Craftsmanship"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"

@@ -158,7 +158,7 @@ export default function CartPage() {
                   <div className="flex items-center gap-4">
                     <div className="relative w-20 h-24 sm:w-24 sm:h-28 rounded-xl bg-[#FAF6F0] overflow-hidden shrink-0 border border-[#E6D9C9]/60">
                       <Image
-                        src={item.image || `/images/products/${item.slug}-front.jpg`}
+                        src={item.image || `/images/products/${item.slug}-quiet-luxury.jpg`}
                         alt={item.name}
                         fill
                         className="object-cover object-center"

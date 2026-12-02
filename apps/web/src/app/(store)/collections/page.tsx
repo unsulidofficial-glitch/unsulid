@@ -48,7 +48,7 @@ const collections = [
     subtitle: 'Debut Launches • Limited Edition',
     description:
       'Our inaugural launch perfumes HIGH CLASS and BLACK, alongside confidential previews from The Private Vault.',
-    image: '/images/banners/coffret-luxury.jpg',
+    image: '/images/products/inaugural-duet.jpg',
     featuredPerfumes: ['HIGH CLASS (50ml)', 'BLACK (50ml)'],
     tag: 'NEW LAUNCH',
   },

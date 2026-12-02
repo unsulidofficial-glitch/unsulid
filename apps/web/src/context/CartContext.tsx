@@ -186,6 +186,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     setLastAddedItem({ ...newItem, id: itemId });
+    setIsCartDrawerOpen(true);
     setTimeout(() => {
       setLastAddedItem((current) => (current?.id === itemId ? null : current));
     }, 4000);

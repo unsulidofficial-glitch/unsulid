@@ -44,26 +44,21 @@ export const ProductPresentationSection: React.FC<ProductPresentationSectionProp
       className={cn(
         'w-full py-16 sm:py-20 border-t',
         isBlack
-          ? 'bg-[#121212] text-[#F8F1E7] border-white/10'
-          : 'bg-[#F8F1E7] text-[#0B0B0B] border-[#E6D9C9]',
+          ? 'bg-[#121212] text-white border-neutral-800'
+          : 'bg-[#FBFBFA] text-neutral-950 border-neutral-200',
         className
       )}
     >
       <Container>
         <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-14">
-          <span
-            className={cn(
-              'text-xs font-sans uppercase tracking-[0.25em] font-semibold block mb-2.5',
-              isBlack ? 'text-[#C6A15B]' : 'text-[#5B0F18]'
-            )}
-          >
+          <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-2.5">
             TACTILE LUXURY
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl text-inherit font-normal tracking-tight">
+          <h2 className={cn('font-serif text-3xl sm:text-4xl font-normal tracking-tight', isBlack ? 'text-white' : 'text-neutral-950')}>
             The Packaging &amp; Presentation
           </h2>
-          <p className="mt-2.5 text-xs sm:text-sm opacity-80 font-sans max-w-lg mx-auto leading-relaxed">
-            Every bottle of {product.name} is treated as an enduring aesthetic object, from unboxing through the final ceremonial mist.
+          <p className={cn('mt-2.5 text-xs sm:text-sm font-sans max-w-lg mx-auto leading-relaxed', isBlack ? 'text-neutral-400' : 'text-neutral-500')}>
+            Every flacon of {product.name} is treated as an enduring architectural object, from unboxing through the final mist.
           </p>
         </div>
 
@@ -74,28 +69,28 @@ export const ProductPresentationSection: React.FC<ProductPresentationSectionProp
               <div
                 key={idx}
                 className={cn(
-                  'p-6 rounded-2xl border transition-all duration-300 flex flex-col text-left group',
+                  'p-6 border transition-all duration-300 flex flex-col text-left group',
                   isBlack
-                    ? 'bg-white/5 border-white/10 hover:border-[#C6A15B]/50'
-                    : 'bg-white border-[#E6D9C9] hover:border-[#5B0F18]/50 shadow-sm'
+                    ? 'bg-neutral-900/60 border-neutral-800 hover:border-neutral-600'
+                    : 'bg-white border-neutral-200 hover:border-neutral-950'
                 )}
               >
                 <div
                   className={cn(
-                    'w-10 h-10 rounded-xl flex items-center justify-center mb-4 transition-transform group-hover:scale-105',
+                    'w-10 h-10 flex items-center justify-center mb-5 border',
                     isBlack
-                      ? 'bg-white/10 text-[#C6A15B]'
-                      : 'bg-[#FAF5EE] text-[#5B0F18]'
+                      ? 'bg-neutral-800 border-neutral-700 text-neutral-200'
+                      : 'bg-[#FBFBFA] border-neutral-200 text-neutral-900'
                   )}
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-4 h-4 stroke-[1.5]" />
                 </div>
 
-                <h3 className="font-serif text-lg font-medium mb-2 text-inherit">
+                <h3 className={cn('font-serif text-lg font-normal mb-2', isBlack ? 'text-white' : 'text-neutral-950')}>
                   {item.title}
                 </h3>
 
-                <p className="font-sans text-xs opacity-75 leading-relaxed mt-auto">
+                <p className={cn('font-sans text-xs leading-relaxed mt-auto', isBlack ? 'text-neutral-400' : 'text-neutral-500')}>
                   {item.desc}
                 </p>
               </div>
@@ -108,4 +103,3 @@ export const ProductPresentationSection: React.FC<ProductPresentationSectionProp
 };
 
 export default ProductPresentationSection;
-

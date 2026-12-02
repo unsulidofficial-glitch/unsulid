@@ -29,7 +29,7 @@ const collectionDatabase: Record<string, CollectionMeta> = {
     tagline: 'Elegance • Luminosity • Seduction',
     description:
       'A master study in floral-amber sophistication. Blended with Grasse jasmine, velvety Damascus rose, and creamy warm vanilla amber for day-to-evening presence.',
-    bannerImage: '/images/banners/coffret-luxury.jpg',
+    bannerImage: '/images/products/high-class-quiet-luxury.jpg',
   },
   unisex: {
     title: 'Unisex Collection',
@@ -43,7 +43,7 @@ const collectionDatabase: Record<string, CollectionMeta> = {
     tagline: 'Inaugural Debut • 2026 Edition',
     description:
       'Discover UNSULID’s premiere launch duo: HIGH CLASS and BLACK. Handcrafted with 30% oil concentration (Extrait de Parfum) for unparalleled longevity.',
-    bannerImage: '/images/banners/coffret-luxury.jpg',
+    bannerImage: '/images/products/inaugural-duet.jpg',
   },
 };
 
@@ -85,7 +85,7 @@ const launchProducts = [
     badge: 'Trending',
     badgeVariant: 'dark' as const,
     image: '/images/products/black-quiet-luxury.jpg',
-    hoverImage: '/images/banners/coffret-luxury.jpg',
+    hoverImage: '/images/banners/hero-quiet-luxury.jpg',
     notes: 'Black Pepper • Smoky Incense • Amber Resin • Leather',
     longevity: '14+ Hours',
     description:
@@ -102,7 +102,7 @@ const upcomingFragrances = [
     badge: 'Coming Soon',
     notes: 'Cambodian Agarwood • Damask Rose • Smoked Birch',
     launchWindow: 'Winter 2026',
-    image: '/images/collections/col-unisex.jpg',
+    image: '/images/products/black-quiet-luxury.jpg',
   },
   {
     id: 'vault-velvet-rose',
@@ -111,7 +111,7 @@ const upcomingFragrances = [
     badge: 'Coming Soon',
     notes: 'French Rose • Red Currant • Ambergris',
     launchWindow: 'Winter 2026',
-    image: '/images/collections/col-womens.jpg',
+    image: '/images/products/high-class-quiet-luxury.jpg',
   },
 ];
 

@@ -4,14 +4,14 @@
 
 @layer base {
   :root {
-    --color-burgundy: #5B0F18;
-    --color-burgundy-hover: #741522;
-    --color-cream: #F8F1E7;
-    --color-black: #0B0B0B;
-    --color-gold: #C6A15B;
+    --color-burgundy: #0A0A0A;
+    --color-burgundy-hover: #262626;
+    --color-cream: #FBFBFA;
+    --color-black: #0A0A0A;
+    --color-gold: #A38E6B;
     --color-white: #FFFFFF;
-    --color-muted: #8B8178;
-    --color-border: #E6D9C9;
+    --color-muted: #737373;
+    --color-border: #EAEAEA;
     --color-border-dark: #262626;
 
     --font-heading: var(--font-cormorant), 'Cormorant Garamond', 'Playfair Display', serif;
@@ -46,13 +46,13 @@
 
   /* Custom Selection styling */
   ::selection {
-    background-color: var(--color-burgundy);
-    color: var(--color-cream);
+    background-color: var(--color-black);
+    color: var(--color-white);
   }
 
   /* Accessible focus outlines */
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 1.5px solid var(--color-black);
     outline-offset: 2px;
   }
 

@@ -8,6 +8,7 @@ import HeroSection from '@/components/home/HeroSection';
 import ValueProposition from '@/components/home/ValueProposition';
 import CollectionsSection from '@/components/home/CollectionsSection';
 import BestsellersSection from '@/components/home/BestsellersSection';
+import OlfactoryArchitectureSection from '@/components/home/OlfactoryArchitectureSection';
 import ShopByOccasion from '@/components/home/ShopByOccasion';
 import BrandStorySection from '@/components/home/BrandStorySection';
 import ComingSoonSection from '@/components/home/ComingSoonSection';
@@ -36,7 +37,10 @@ export default function HomePage() {
         {/* 2. THE SIGNATURE FLACONS (HIGH CLASS & BLACK SHOWCASE) */}
         <BestsellersSection />
 
-        {/* 3. THE CHRONO-OLFACTORY DUET (DAYLIGHT VS NOCTURNAL RITUAL) */}
+        {/* 3. INTERACTIVE OLFACTORY PYRAMID & PERFORMANCE */}
+        <OlfactoryArchitectureSection />
+
+        {/* 4. THE CHRONO-OLFACTORY DUET (DAYLIGHT VS NOCTURNAL RITUAL) */}
         <ShopByOccasion />
 
         {/* 4. ATELIER CRAFTSMANSHIP (THE THREE PILLARS OF HAUTE PARFUMERIE) */}

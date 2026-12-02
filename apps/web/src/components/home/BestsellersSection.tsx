@@ -17,6 +17,7 @@ export interface BestsellerProduct {
   notes: string;
   type: string;
   image: string;
+  hoverImage: string;
   href: string;
   price: number;
   originalPrice: number;
@@ -32,6 +33,7 @@ const bestsellerProducts: BestsellerProduct[] = [
     notes: 'Italian Bergamot, French Lavender, White Ambergris, Crisp Cedarwood',
     type: 'Extrait de Parfum • 50ml / 1.7 FL. OZ.',
     image: '/images/products/high-class-quiet-luxury.jpg',
+    hoverImage: '/images/banners/hero-quiet-luxury.jpg',
     href: '/product/high-class',
     price: 1499,
     originalPrice: 1999,
@@ -45,6 +47,7 @@ const bestsellerProducts: BestsellerProduct[] = [
     notes: 'Smoked Bourbon Vanilla, Rare Oud, Black Truffle, Velvet Cedar',
     type: 'Extrait de Parfum • 50ml / 1.7 FL. OZ.',
     image: '/images/products/black-quiet-luxury.jpg',
+    hoverImage: '/images/banners/hero-quiet-luxury.jpg',
     href: '/product/black',
     price: 1699,
     originalPrice: 2299,
@@ -58,6 +61,7 @@ const bestsellerProducts: BestsellerProduct[] = [
     notes: 'High Class (50ml) + Black (50ml) in Bespoke Presentation Coffret',
     type: 'Coffret Prestige • 2 x 50ml Flacons',
     image: '/images/products/inaugural-duet.jpg',
+    hoverImage: '/images/banners/hero-quiet-luxury.jpg',
     href: '/product/high-class',
     price: 2599,
     originalPrice: 3499,
@@ -130,7 +134,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                 className="group flex flex-col bg-white border border-neutral-200/90 hover:border-neutral-950 transition-all duration-500 p-5 sm:p-6 justify-between shadow-[0_2px_15px_-4px_rgba(0,0,0,0.02)]"
               >
                 <div>
-                  {/* Flacon Image Frame */}
+                  {/* Flacon Image Frame with Secondary Editorial Hover Reveal */}
                   <Link
                     href={product.href}
                     className="block relative w-full aspect-[4/5] bg-[#F7F7F6] overflow-hidden group/img cursor-pointer mb-5"
@@ -140,13 +144,25 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                       alt={product.name}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover/img:scale-103"
+                      className="object-cover object-center transition-all duration-700 ease-out group-hover/img:opacity-0 group-hover/img:scale-103"
+                    />
+                    <Image
+                      src={product.hoverImage}
+                      alt={`${product.name} presentation`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-center opacity-0 transition-all duration-700 ease-out group-hover/img:opacity-100 group-hover/img:scale-103"
                     />
 
                     {/* Flacon Code Badge */}
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 border border-neutral-150">
-                      <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-neutral-600 font-semibold">
+                    <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 border border-neutral-200 z-10">
+                      <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-neutral-700 font-semibold">
                         {product.code}
+                      </span>
+                    </div>
+                    <div className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 border border-neutral-200 z-10">
+                      <span className="text-[9px] font-sans uppercase tracking-[0.18em] text-neutral-700 font-medium">
+                        30% EXTRAIT
                       </span>
                     </div>
                   </Link>

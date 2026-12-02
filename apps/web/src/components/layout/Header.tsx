@@ -17,7 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
   cartCount: propCartCount,
   className,
 }) => {
-  const { cartCount: liveCount } = useCart();
+  const { cartCount: liveCount, openCartDrawer } = useCart();
   const effectiveCartCount = propCartCount !== undefined ? propCartCount : liveCount;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -228,11 +228,12 @@ export const Header: React.FC<HeaderProps> = ({
               <User className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
             </Link>
 
-            {/* Shopping Bag Icon with Minimalist Black Badge */}
-            <Link
-              href="/cart"
+            {/* Shopping Bag Button opening Slide-Over Luxury Bag Drawer */}
+            <button
+              type="button"
+              onClick={openCartDrawer}
               aria-label={`Shopping Bag with ${effectiveCartCount} items`}
-              className="relative p-1.5 text-neutral-700 hover:text-black transition-colors"
+              className="relative p-1.5 text-neutral-700 hover:text-black transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
               {effectiveCartCount > 0 && (
@@ -243,7 +244,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {effectiveCartCount}
                 </span>
               )}
-            </Link>
+            </button>
           </div>
         </div>
 

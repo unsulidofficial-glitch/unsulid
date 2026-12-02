@@ -21,11 +21,11 @@ import {
 import { api } from '@/lib/api';
 
 const PRESET_FLACONS = [
-  { label: 'HIGH CLASS (Burgundy)', url: '/images/products/high-class-front.jpg' },
-  { label: 'BLACK (Obsidian)', url: '/images/products/black-front.jpg' },
-  { label: 'ROYAL OUD (Amber Noir)', url: '/images/collections/col-unisex.jpg' },
-  { label: 'FLORAL ESSENCE (Ivory)', url: '/images/collections/col-women.jpg' },
-  { label: 'DUO SET (Signature Vault)', url: '/images/banners/hero-desktop-4k.jpg' },
+  { label: 'HIGH CLASS (Frosted Studio)', url: '/images/products/high-class-quiet-luxury.jpg' },
+  { label: 'BLACK (Smoked Obsidian)', url: '/images/products/black-quiet-luxury.jpg' },
+  { label: 'ROYAL OUD (Amber Noir)', url: '/images/products/black-quiet-luxury.jpg' },
+  { label: 'FLORAL ESSENCE (Ivory)', url: '/images/products/high-class-quiet-luxury.jpg' },
+  { label: 'DUO SET (Inaugural Campaign)', url: '/images/banners/hero-quiet-luxury.jpg' },
 ];
 
 export default function AdminProductsClient() {
@@ -52,7 +52,7 @@ export default function AdminProductsClient() {
     occasion: 'Daily Wear, Special Occasions',
     brandPersonality: 'Sophisticated, Long Lasting, Regal',
     description: '',
-    imageUrl: '/images/products/high-class-front.jpg',
+    imageUrl: '/images/products/high-class-quiet-luxury.jpg',
   });
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -153,7 +153,7 @@ export default function AdminProductsClient() {
           occasion: 'Daily Wear, Special Occasions',
           brandPersonality: 'Sophisticated, Long Lasting, Regal',
           description: '',
-          imageUrl: '/images/products/high-class-front.jpg',
+          imageUrl: '/images/products/high-class-quiet-luxury.jpg',
         });
         loadProducts();
       }
@@ -291,7 +291,7 @@ export default function AdminProductsClient() {
               <div className="flex items-start gap-4 mb-4">
                 <div className="relative w-20 h-24 rounded-xl bg-black/60 overflow-hidden shrink-0 border border-white/10">
                   <Image
-                    src={prod.images?.[0]?.url || `/images/products/${prod.slug}-front.jpg`}
+                    src={prod.images?.[0]?.url || `/images/products/${prod.slug}-quiet-luxury.jpg`}
                     alt={prod.name}
                     fill
                     unoptimized={prod.images?.[0]?.url?.startsWith('data:')}

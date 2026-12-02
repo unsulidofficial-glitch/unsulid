@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import Container from '@/components/ui/Container';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ProductDetailData } from '@/data/products';
 import { cn } from '@/lib/utils';
 
@@ -24,98 +24,84 @@ export const RelatedFragranceSection: React.FC<RelatedFragranceSectionProps> = (
       className={cn(
         'w-full py-16 sm:py-24 border-t',
         isDark
-          ? 'bg-[#0B0B0B] text-[#F8F1E7] border-white/10'
-          : 'bg-[#F4ECE1] text-[#0B0B0B] border-[#E6D9C9]',
+          ? 'bg-[#0C0C0C] text-white border-neutral-800'
+          : 'bg-[#FFFFFF] text-neutral-950 border-neutral-200',
         className
       )}
     >
       <Container>
         <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
-          <span
-            className={cn(
-              'text-xs font-sans uppercase tracking-[0.25em] font-semibold block mb-2.5',
-              isDark ? 'text-[#C6A15B]' : 'text-[#5B0F18]'
-            )}
-          >
+          <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-2.5">
             COMPLETE YOUR SCENT WARDROBE
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight">
+          <h2 className={cn('font-serif text-3xl sm:text-4xl font-normal tracking-tight', isDark ? 'text-white' : 'text-neutral-950')}>
             {counterpart.relation}
           </h2>
-          <p className="mt-2 text-xs sm:text-sm opacity-75 font-sans max-w-md mx-auto leading-relaxed">
+          <p className={cn('mt-2.5 text-xs sm:text-sm font-sans max-w-md mx-auto leading-relaxed', isDark ? 'text-neutral-400' : 'text-neutral-500')}>
             UNSULID is architected as a dual olfactory wardrobe—crafted for seamless transition between daily composure and nocturnal magnetism.
           </p>
         </div>
 
-        {/* Counterpart Showcase Card */}
         <div
           className={cn(
-            'max-w-4xl mx-auto rounded-3xl border overflow-hidden p-6 sm:p-10 shadow-lg grid grid-cols-1 md:grid-cols-12 gap-8 items-center',
+            'max-w-4xl mx-auto border overflow-hidden p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center',
             isDark
-              ? 'bg-[#181818] border-white/10'
-              : 'bg-white border-[#E6D9C9]'
+              ? 'bg-neutral-900/60 border-neutral-800'
+              : 'bg-[#FBFBFA] border-neutral-200'
           )}
         >
-          {/* Counterpart Image */}
           <div className="md:col-span-5 relative">
             <Link
               href={`/product/${counterpart.slug}`}
-              className="block relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-black/50 group"
+              className="block relative w-full aspect-[4/5] overflow-hidden bg-neutral-100 group"
             >
               <Image
                 src={counterpart.image}
                 alt={counterpart.name}
                 fill
                 sizes="(max-width: 768px) 100vw, 400px"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-103"
               />
-              <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-sans font-bold tracking-widest uppercase bg-[#C6A15B] text-[#0B0B0B]">
-                {counterpart.slug === 'black' ? 'NIGHT WEAR' : 'DAY RITUAL'}
+              <div className="absolute top-3 left-3 px-2.5 py-1 text-[9px] font-sans font-semibold tracking-[0.22em] uppercase bg-white/95 text-neutral-900 border border-neutral-200">
+                {counterpart.slug === 'black' ? 'NOCTURNAL' : 'DAYLIGHT'}
               </div>
             </Link>
           </div>
 
-          {/* Counterpart Information */}
           <div className="md:col-span-7 flex flex-col text-left">
-            <span
-              className={cn(
-                'text-[11px] uppercase tracking-widest font-semibold font-sans mb-1',
-                isDark ? 'text-[#C6A15B]' : 'text-[#5B0F18]'
-              )}
-            >
+            <span className="text-[10px] uppercase tracking-[0.24em] font-medium text-neutral-400 font-sans mb-1.5">
               {counterpart.category}
             </span>
 
-            <h3 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight mb-3">
+            <h3 className={cn('font-serif text-3xl sm:text-4xl font-normal tracking-tight mb-3', isDark ? 'text-white' : 'text-neutral-950')}>
               <Link
                 href={`/product/${counterpart.slug}`}
-                className="hover:text-[#C6A15B] transition-colors"
+                className="hover:opacity-75 transition-opacity"
               >
                 {counterpart.name}
               </Link>
             </h3>
 
-            <p className="font-sans text-xs sm:text-sm opacity-80 leading-relaxed mb-6">
+            <p className={cn('font-sans text-xs sm:text-sm leading-relaxed mb-6', isDark ? 'text-neutral-300' : 'text-neutral-600')}>
               {counterpart.description}
             </p>
 
-            <div className="flex items-center gap-2 text-xs font-sans opacity-70 mb-8">
-              <Sparkles className="w-3.5 h-3.5 text-[#C6A15B]" />
-              <span>50ml Eau de Parfum • Inaugural Batch 01</span>
+            <div className="text-[10px] font-sans uppercase tracking-[0.2em] text-neutral-400 mb-8">
+              50ml • 30% Extrait de Parfum • Inaugural Batch 01
             </div>
 
             <div>
               <Link
                 href={`/product/${counterpart.slug}`}
                 className={cn(
-                  'inline-flex items-center gap-2 px-7 py-3.5 rounded-pill text-xs sm:text-sm font-sans font-semibold tracking-wider uppercase transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5',
+                  'inline-flex items-center gap-2 px-7 py-3.5 text-[11px] font-sans font-medium tracking-[0.2em] uppercase transition-all',
                   isDark
-                    ? 'bg-[#C6A15B] text-[#0B0B0B] hover:bg-white'
-                    : 'bg-[#5B0F18] text-[#F8F1E7] hover:bg-[#741522]'
+                    ? 'bg-white text-neutral-950 hover:bg-neutral-200'
+                    : 'bg-neutral-950 text-white hover:bg-neutral-800'
                 )}
               >
                 <span>Discover {counterpart.name}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
@@ -126,4 +112,3 @@ export const RelatedFragranceSection: React.FC<RelatedFragranceSectionProps> = (
 };
 
 export default RelatedFragranceSection;
-

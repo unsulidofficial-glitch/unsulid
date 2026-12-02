@@ -119,7 +119,7 @@ export default function OrdersPage() {
                       <div className="flex items-center gap-3">
                         <div className="relative w-12 h-14 rounded-lg bg-[#FAF6F0] overflow-hidden shrink-0 border border-[#E6D9C9]">
                           <Image
-                            src={item.image || `/images/products/high-class-front.jpg`}
+                            src={item.image || `/images/products/high-class-quiet-luxury.jpg`}
                             alt={item.productName}
                             fill
                             className="object-cover"

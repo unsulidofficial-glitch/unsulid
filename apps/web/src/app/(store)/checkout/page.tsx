@@ -637,7 +637,7 @@ export default function CheckoutPage() {
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="relative w-12 h-14 rounded-lg bg-[#FAF6F0] overflow-hidden shrink-0 border border-[#E6D9C9]">
                             <Image
-                              src={item.image || `/images/products/${item.slug}-front.jpg`}
+                              src={item.image || `/images/products/${item.slug}-quiet-luxury.jpg`}
                               alt={item.name}
                               fill
                               className="object-cover"

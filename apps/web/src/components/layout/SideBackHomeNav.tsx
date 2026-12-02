@@ -79,8 +79,8 @@ export default function SideBackHomeNav() {
       <nav
         aria-label="Quick side navigation"
         className={cn(
-          'hidden md:flex flex-col items-center gap-1.5 p-1.5 rounded-full fixed left-4 lg:left-6 z-40',
-          'bg-white/95 backdrop-blur-md border border-[#E6D9C9] shadow-[0_8px_24px_rgba(91,15,24,0.12)]',
+          'hidden md:flex flex-col items-center gap-1.5 p-1.5 fixed left-4 lg:left-6 z-40',
+          'bg-white/95 backdrop-blur-md border border-neutral-200 shadow-[0_8px_24px_rgba(0,0,0,0.06)]',
           hasTopStoreHeader ? 'top-32' : 'top-6'
         )}
       >
@@ -89,25 +89,25 @@ export default function SideBackHomeNav() {
           onClick={handleBack}
           aria-label="Go back"
           title="Go Back"
-          className="group relative w-10 h-10 rounded-full flex items-center justify-center text-[#5B0F18] hover:bg-[#5B0F18] hover:text-[#F8F1E7] active:scale-95 transition-all cursor-pointer"
+          className="group relative w-9 h-9 flex items-center justify-center text-neutral-700 hover:bg-neutral-950 hover:text-white active:scale-95 transition-all cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 stroke-[2]" />
-          <span className="pointer-events-none opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all absolute left-full ml-3 px-2.5 py-1 rounded-full bg-[#24060A] text-[#F8F1E7] text-[11px] font-sans font-medium whitespace-nowrap shadow-md">
+          <ArrowLeft className="w-4 h-4 stroke-[1.75]" />
+          <span className="pointer-events-none opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all absolute left-full ml-3 px-2.5 py-1 bg-neutral-950 text-white text-[10px] font-sans uppercase tracking-[0.18em] whitespace-nowrap shadow-md">
             Back
           </span>
         </button>
 
-        <div className="w-6 h-px bg-[#E6D9C9]" aria-hidden="true" />
+        <div className="w-5 h-px bg-neutral-200" aria-hidden="true" />
 
         <Link
           href="/"
           aria-label="Go to Home"
-          title="Home"
-          className="group relative w-10 h-10 rounded-full flex items-center justify-center text-[#5B0F18] hover:bg-[#5B0F18] hover:text-[#F8F1E7] active:scale-95 transition-all"
+          title="Maison Home"
+          className="group relative w-9 h-9 flex items-center justify-center text-neutral-700 hover:bg-neutral-950 hover:text-white active:scale-95 transition-all"
         >
-          <Home className="w-4 h-4 stroke-[2]" />
-          <span className="pointer-events-none opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all absolute left-full ml-3 px-2.5 py-1 rounded-full bg-[#24060A] text-[#F8F1E7] text-[11px] font-sans font-medium whitespace-nowrap shadow-md">
-            Home
+          <Home className="w-4 h-4 stroke-[1.75]" />
+          <span className="pointer-events-none opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all absolute left-full ml-3 px-2.5 py-1 bg-neutral-950 text-white text-[10px] font-sans uppercase tracking-[0.18em] whitespace-nowrap shadow-md">
+            Maison
           </span>
         </Link>
       </nav>
@@ -116,14 +116,14 @@ export default function SideBackHomeNav() {
       {!hasTopStoreHeader && (
         <nav
           aria-label="Mobile back and home navigation"
-          className="md:hidden sticky top-0 z-40 w-full bg-[#F8F1E7]/95 backdrop-blur-md border-b border-[#E6D9C9]/80 px-3 py-2.5 flex items-center justify-between gap-2"
+          className="md:hidden sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-neutral-200 px-3 py-2.5 flex items-center justify-between gap-2"
         >
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleBack}
               aria-label="Go back"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6D9C9] text-xs font-sans font-medium text-[#5B0F18] hover:bg-[#5B0F18] hover:text-[#F8F1E7] active:scale-95 transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-neutral-200 text-[11px] font-sans uppercase tracking-[0.14em] font-medium text-neutral-800 hover:bg-neutral-950 hover:text-white active:scale-95 transition-all"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back</span>
@@ -132,16 +132,16 @@ export default function SideBackHomeNav() {
             <Link
               href="/"
               aria-label="Go to Home"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E6D9C9] text-xs font-sans font-medium text-[#5B0F18] hover:bg-[#5B0F18] hover:text-[#F8F1E7] active:scale-95 transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-neutral-200 text-[11px] font-sans uppercase tracking-[0.14em] font-medium text-neutral-800 hover:bg-neutral-950 hover:text-white active:scale-95 transition-all"
             >
               <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
+              <span>Maison</span>
             </Link>
           </div>
 
           <Link
             href="/"
-            className="font-serif text-sm tracking-[0.14em] text-[#5B0F18] font-medium pr-1"
+            className="font-serif text-sm tracking-[0.2em] text-neutral-950 font-medium pr-1 uppercase"
           >
             UNSULID<span className="text-[9px] align-top">®</span>
           </Link>

@@ -46,11 +46,11 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
   return (
     <div
       aria-label="Quick purchase bar"
-      className="lg:hidden fixed bottom-16 left-0 right-0 z-40 bg-[#FAF5EE] border-t border-[#E6D9C9] px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] animate-in slide-in-from-bottom-2 duration-200"
+      className="lg:hidden fixed bottom-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-4 py-2.5 shadow-[0_-4px_15px_rgba(0,0,0,0.06)] animate-in slide-in-from-bottom-2 duration-200"
     >
       <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="relative w-10 h-12 rounded-md overflow-hidden bg-black shrink-0 border border-black/10">
+          <div className="relative w-10 h-12 overflow-hidden bg-neutral-100 shrink-0 border border-neutral-200">
             <Image
               src={product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg'}
               alt={product.name}
@@ -59,11 +59,11 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
             />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="font-serif text-sm font-semibold text-[#0B0B0B] truncate">
+            <span className="font-serif text-sm font-normal text-neutral-950 truncate">
               {product.name}
             </span>
-            <span className="text-[10px] text-[#7A6E64] font-sans">
-              {product.pricePlaceholder} • 50ml
+            <span className="text-[10px] text-neutral-500 font-sans">
+              {product.pricePlaceholder} • 50ml Extrait
             </span>
           </div>
         </div>
@@ -72,10 +72,10 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
           type="button"
           onClick={handleAdd}
           className={cn(
-            'py-2.5 px-5 rounded-pill text-xs font-sans font-semibold tracking-wider uppercase transition-colors flex items-center gap-1.5 shadow-sm shrink-0 select-none',
+            'py-2.5 px-5 text-[10px] font-sans font-medium tracking-[0.2em] uppercase transition-colors flex items-center gap-1.5 shrink-0 select-none',
             isAdded
-              ? 'bg-[#1D6F42] text-white'
-              : 'bg-[#5B0F18] text-[#F8F1E7] hover:bg-[#741522]'
+              ? 'bg-neutral-800 text-white'
+              : 'bg-neutral-950 text-white hover:bg-neutral-800'
           )}
         >
           {isAdded ? (
