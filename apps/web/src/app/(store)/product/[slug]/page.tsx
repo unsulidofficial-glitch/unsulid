@@ -105,7 +105,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#FBFBFA] text-[#0A0A0A] selection:bg-[#0A0A0A] selection:text-[#FFFFFF] w-full max-w-full overflow-x-hidden">
+    <div className="relative min-h-screen flex flex-col bg-[#FAF8F3] text-[#0A0A0A] selection:bg-[#0A0A0A] selection:text-[#FFFFFF] w-full max-w-full overflow-x-hidden">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -140,7 +140,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         </div>
 
         {/* PRIMARY PRODUCT SHOWCASE (2-Column Desktop Grid / Stacked Mobile) */}
-        <section aria-label="Product Showcase" className="w-full py-10 sm:py-16 bg-[#FBFBFA]">
+        <section aria-label="Product Showcase" className="w-full py-10 sm:py-16 bg-[#FAF8F3]">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start max-w-7xl mx-auto">
               {/* Left Column: Interactive Product Gallery (7 cols on lg) */}

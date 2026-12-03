@@ -80,24 +80,24 @@ export default function OrderDetailPage() {
 
   if (loading) {
     return (
-      <div className="py-20 bg-[#FAF6F0] min-h-[60vh] flex items-center justify-center">
-        <RefreshCw className="w-8 h-8 animate-spin text-[#5B0F18]" />
+      <div className="py-20 bg-[#FAF8F3] min-h-[60vh] flex items-center justify-center">
+        <RefreshCw className="w-8 h-8 animate-spin text-[#08090B]" />
       </div>
     );
   }
 
   if (error || !order) {
     return (
-      <div className="py-20 bg-[#FAF6F0] min-h-[60vh] flex items-center justify-center">
+      <div className="py-20 bg-[#FAF8F3] min-h-[60vh] flex items-center justify-center">
         <Container className="text-center max-w-md mx-auto">
           <AlertCircle className="w-12 h-12 text-red-600 mx-auto mb-3" />
           <h1 className="font-serif text-2xl text-[#0B0B0B] mb-2">Order Not Found</h1>
-          <p className="text-xs text-[#8B8178] font-sans mb-6">
+          <p className="text-xs text-[#52545B] font-sans mb-6">
             {error || 'Unable to retrieve order details.'}
           </p>
           <Link
             href="/account/orders"
-            className="px-6 py-2.5 rounded-full bg-[#5B0F18] text-white text-xs font-semibold"
+            className="px-6 py-2.5 rounded-full bg-[#08090B] text-white text-xs font-semibold"
           >
             Back to Orders
           </Link>
@@ -158,12 +158,12 @@ export default function OrderDetailPage() {
   const isShippedOrTransit = ['SHIPPED', 'IN_TRANSIT'].includes(order.orderStatus);
 
   return (
-    <div className="py-10 lg:py-16 bg-[#FAF6F0] min-h-screen text-[#0B0B0B]">
+    <div className="py-10 lg:py-16 bg-[#FAF8F3] min-h-screen text-[#0B0B0B]">
       <Container className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <Link
             href="/account/orders"
-            className="inline-flex items-center gap-1.5 text-xs font-sans text-[#8B8178] hover:text-[#5B0F18] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-sans text-[#52545B] hover:text-[#08090B] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to All Orders</span>
@@ -172,7 +172,7 @@ export default function OrderDetailPage() {
           <button
             onClick={() => loadOrder(false)}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E6D9C9] text-xs font-sans text-[#5B0F18] hover:bg-[#FAF6F0] transition-colors shadow-sm disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E2D9] text-xs font-sans text-[#08090B] hover:bg-[#FAF8F3] transition-colors shadow-sm disabled:opacity-50"
             title="Fetch real-time updates from logistics network"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
@@ -181,7 +181,7 @@ export default function OrderDetailPage() {
         </div>
 
         {/* Order Header */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E2D9] shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
               <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B0B0B]">
@@ -195,13 +195,13 @@ export default function OrderDetailPage() {
                     ? 'bg-emerald-600 text-white animate-pulse'
                     : order.orderStatus === 'CANCELLED'
                     ? 'bg-red-100 text-red-800'
-                    : 'bg-[#5B0F18] text-white'
+                    : 'bg-[#08090B] text-white'
                 }`}
               >
                 {order.orderStatus.replace(/_/g, ' ')}
               </span>
             </div>
-            <p className="text-xs text-[#8B8178] font-sans mt-1">
+            <p className="text-xs text-[#52545B] font-sans mt-1">
               Placed on{' '}
               {new Date(order.createdAt).toLocaleDateString('en-IN', {
                 day: 'numeric',
@@ -225,11 +225,11 @@ export default function OrderDetailPage() {
 
         {/* Amazon / Flipkart Style Real-Time Tracking Center */}
         {order.shipment && (
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm mb-6">
+          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E2D9] shadow-sm mb-6">
             {/* Header / AWB Meta */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#E6D9C9] mb-8 gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#E5E2D9] mb-8 gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#5B0F18]/10 text-[#5B0F18] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[#08090B]/10 text-[#08090B] flex items-center justify-center shrink-0">
                   <Truck className="w-5 h-5" />
                 </div>
                 <div>
@@ -245,9 +245,9 @@ export default function OrderDetailPage() {
                       REAL-TIME ACTIVE
                     </span>
                   </div>
-                  <p className="text-xs text-[#8B8178] font-sans mt-0.5">
+                  <p className="text-xs text-[#52545B] font-sans mt-0.5">
                     Courier: <strong>{order.shipment.courierName}</strong> • AWB:{' '}
-                    <strong className="font-mono text-[#5B0F18]">
+                    <strong className="font-mono text-[#08090B]">
                       {order.shipment.awbNumber}
                     </strong>
                   </p>
@@ -255,7 +255,7 @@ export default function OrderDetailPage() {
               </div>
 
               <div className="text-left sm:text-right">
-                <span className="text-[10px] font-mono text-[#8B8178] uppercase tracking-wider block">
+                <span className="text-[10px] font-mono text-[#52545B] uppercase tracking-wider block">
                   Origin Fulfillment Facility
                 </span>
                 <span className="text-xs font-semibold text-[#0B0B0B]">
@@ -345,14 +345,14 @@ export default function OrderDetailPage() {
             )}
 
             {isShippedOrTransit && (
-              <div className="bg-gradient-to-br from-[#1C140E] via-[#241A12] to-[#120E0A] border border-[#C6A15B]/40 rounded-3xl p-6 sm:p-7 text-white shadow-xl relative overflow-hidden mb-8 animate-fade-in">
+              <div className="bg-gradient-to-br from-[#1C140E] via-[#241A12] to-[#120E0A] border border-[#08090B]/40 rounded-3xl p-6 sm:p-7 text-white shadow-xl relative overflow-hidden mb-8 animate-fade-in">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#C6A15B]/20 text-[#C6A15B] border border-[#C6A15B]/40 flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-[#08090B]/20 text-[#08090B] border border-[#08090B]/40 flex items-center justify-center shrink-0">
                     <Package className="w-6 h-6 animate-pulse" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#C6A15B]/20 text-[#C6A15B] border border-[#C6A15B]/30 uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#08090B]/20 text-[#08090B] border border-[#08090B]/30 uppercase tracking-wider">
                         Package In Transit
                       </span>
                       <span className="text-xs text-white/70 font-sans">
@@ -400,10 +400,10 @@ export default function OrderDetailPage() {
             <div className="mb-10 px-2 sm:px-6">
               <div className="relative">
                 {/* Background Connecting Line */}
-                <div className="absolute top-5 left-6 right-6 h-1 bg-[#E6D9C9] -translate-y-1/2 z-0 hidden sm:block" />
+                <div className="absolute top-5 left-6 right-6 h-1 bg-[#E5E2D9] -translate-y-1/2 z-0 hidden sm:block" />
                 {/* Active Colored Progress Line */}
                 <div
-                  className="absolute top-5 left-6 h-1 bg-gradient-to-r from-[#5B0F18] via-[#C6A15B] to-emerald-600 -translate-y-1/2 z-0 hidden sm:block transition-all duration-700"
+                  className="absolute top-5 left-6 h-1 bg-gradient-to-r from-[#08090B] via-[#08090B] to-emerald-600 -translate-y-1/2 z-0 hidden sm:block transition-all duration-700"
                   style={{
                     width: `${
                       currentStepIndex === 0
@@ -429,14 +429,14 @@ export default function OrderDetailPage() {
                         <div
                           className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-500 ${
                             isDone
-                              ? 'bg-[#5B0F18] border-[#5B0F18] text-white shadow-md'
+                              ? 'bg-[#08090B] border-[#08090B] text-white shadow-md'
                               : isCurrent
                               ? 'bg-emerald-600 border-emerald-500 text-white shadow-lg ring-4 ring-emerald-100 animate-pulse'
-                              : 'bg-white border-[#D5C7B7] text-[#8B8178]'
+                              : 'bg-white border-[#D5C7B7] text-[#52545B]'
                           }`}
                         >
                           {isDone ? (
-                            <CheckCircle2 className="w-5 h-5 text-[#C6A15B]" />
+                            <CheckCircle2 className="w-5 h-5 text-[#08090B]" />
                           ) : (
                             <Icon className="w-5 h-5" />
                           )}
@@ -448,12 +448,12 @@ export default function OrderDetailPage() {
                                 ? 'text-emerald-700'
                                 : isDone
                                 ? 'text-[#0B0B0B]'
-                                : 'text-[#8B8178]'
+                                : 'text-[#52545B]'
                             }`}
                           >
                             {m.label}
                           </span>
-                          <span className="text-[10px] text-[#8B8178] font-sans hidden sm:block mt-0.5">
+                          <span className="text-[10px] text-[#52545B] font-sans hidden sm:block mt-0.5">
                             {m.description}
                           </span>
                         </div>
@@ -466,16 +466,16 @@ export default function OrderDetailPage() {
 
             {/* Detailed Real-Time Checkpoint History Feed (Flipkart / Delhivery Style) */}
             <div>
-              <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#E6D9C9]">
+              <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#E5E2D9]">
                 <h3 className="font-serif text-base font-semibold text-[#0B0B0B]">
                   Detailed Shipment Activity Log
                 </h3>
-                <span className="text-[11px] font-sans text-[#8B8178]">
+                <span className="text-[11px] font-sans text-[#52545B]">
                   {trackingEvents.length} Verified Checkpoints
                 </span>
               </div>
 
-              <div className="space-y-4 relative pl-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E6D9C9]">
+              <div className="space-y-4 relative pl-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E5E2D9]">
                 {trackingEvents.map((ev: any, idx: number) => {
                   const isLatest = idx === 0;
 
@@ -485,14 +485,14 @@ export default function OrderDetailPage() {
                       className={`relative text-xs font-sans p-3 rounded-2xl transition-colors ${
                         isLatest
                           ? 'bg-emerald-50/80 border border-emerald-200'
-                          : 'hover:bg-[#FAF6F0]'
+                          : 'hover:bg-[#FAF8F3]'
                       }`}
                     >
                       <div
                         className={`absolute -left-6 top-4 w-3.5 h-3.5 rounded-full ring-4 ring-white ${
                           isLatest
                             ? 'bg-emerald-600 animate-pulse ring-emerald-100'
-                            : 'bg-[#5B0F18]'
+                            : 'bg-[#08090B]'
                         }`}
                       />
 
@@ -512,7 +512,7 @@ export default function OrderDetailPage() {
                           )}
                         </div>
 
-                        <span className="text-[#8B8178] text-[11px] shrink-0 font-mono">
+                        <span className="text-[#52545B] text-[11px] shrink-0 font-mono">
                           {new Date(ev.timestamp).toLocaleDateString('en-IN', {
                             day: 'numeric',
                             month: 'short',
@@ -526,8 +526,8 @@ export default function OrderDetailPage() {
                       </div>
 
                       {ev.location && (
-                        <p className="text-[#7A6E64] text-[11px] mt-1 flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-[#C6A15B] shrink-0" />
+                        <p className="text-[#52545B] text-[11px] mt-1 flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-[#08090B] shrink-0" />
                           <span>{ev.location}</span>
                         </p>
                       )}
@@ -541,16 +541,16 @@ export default function OrderDetailPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           {/* Delivery Address Snapshot */}
-          <div className="p-6 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm">
-            <h2 className="font-serif text-lg font-medium text-[#0B0B0B] mb-3 pb-2 border-b border-[#E6D9C9] flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#5B0F18]" />
+          <div className="p-6 rounded-3xl bg-white border border-[#E5E2D9] shadow-sm">
+            <h2 className="font-serif text-lg font-medium text-[#0B0B0B] mb-3 pb-2 border-b border-[#E5E2D9] flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-[#08090B]" />
               Shipping Address
             </h2>
-            <div className="text-xs font-sans text-[#7A6E64] leading-relaxed space-y-1">
+            <div className="text-xs font-sans text-[#52545B] leading-relaxed space-y-1">
               <strong className="text-[#0B0B0B] block text-sm">
                 {order.addressSnapshot?.fullName}
               </strong>
-              <p className="font-mono text-[#5B0F18] font-medium">
+              <p className="font-mono text-[#08090B] font-medium">
                 +91 {order.addressSnapshot?.phone}
               </p>
               <p>
@@ -561,7 +561,7 @@ export default function OrderDetailPage() {
                 <strong>{order.addressSnapshot?.pinCode}</strong>
               </p>
               {order.addressSnapshot?.deliveryInstructions && (
-                <p className="italic text-[#8B8178] mt-2">
+                <p className="italic text-[#52545B] mt-2">
                   Instructions: {order.addressSnapshot?.deliveryInstructions}
                 </p>
               )}
@@ -569,11 +569,11 @@ export default function OrderDetailPage() {
           </div>
 
           {/* Payment Snapshot */}
-          <div className="p-6 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm">
-            <h2 className="font-serif text-lg font-medium text-[#0B0B0B] mb-3 pb-2 border-b border-[#E6D9C9]">
+          <div className="p-6 rounded-3xl bg-white border border-[#E5E2D9] shadow-sm">
+            <h2 className="font-serif text-lg font-medium text-[#0B0B0B] mb-3 pb-2 border-b border-[#E5E2D9]">
               Payment Information
             </h2>
-            <div className="text-xs font-sans text-[#7A6E64] space-y-2">
+            <div className="text-xs font-sans text-[#52545B] space-y-2">
               <div className="flex justify-between">
                 <span>Method:</span>
                 <strong className="text-[#0B0B0B] uppercase">{order.paymentMethod}</strong>
@@ -599,8 +599,8 @@ export default function OrderDetailPage() {
         </div>
 
         {/* Order Items & Breakdown */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm mb-6">
-          <h2 className="font-serif text-xl font-medium text-[#0B0B0B] mb-4 pb-3 border-b border-[#E6D9C9]">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E2D9] shadow-sm mb-6">
+          <h2 className="font-serif text-xl font-medium text-[#0B0B0B] mb-4 pb-3 border-b border-[#E5E2D9]">
             Order Items
           </h2>
 
@@ -608,10 +608,10 @@ export default function OrderDetailPage() {
             {order.items?.map((item: any, idx: number) => (
               <div
                 key={idx}
-                className="flex items-center justify-between text-xs font-sans pb-3 border-b border-[#E6D9C9]/50"
+                className="flex items-center justify-between text-xs font-sans pb-3 border-b border-[#E5E2D9]/50"
               >
                 <div className="flex items-center gap-4">
-                  <div className="relative w-14 h-16 rounded-xl bg-[#FAF6F0] overflow-hidden shrink-0 border border-[#E6D9C9]">
+                  <div className="relative w-14 h-16 rounded-xl bg-[#FAF8F3] overflow-hidden shrink-0 border border-[#E5E2D9]">
                     <Image
                       src={item.image || `/images/products/high-class-quiet-luxury.jpg`}
                       alt={item.productName}
@@ -623,10 +623,10 @@ export default function OrderDetailPage() {
                     <strong className="text-base font-serif text-[#0B0B0B] block">
                       {item.productName}
                     </strong>
-                    <span className="text-[#8B8178]">
+                    <span className="text-[#52545B]">
                       SKU: {item.productSku} • Qty: {item.quantity}
                     </span>
-                    <div className="text-[#5B0F18] font-semibold mt-0.5">
+                    <div className="text-[#08090B] font-semibold mt-0.5">
                       ₹{item.unitPrice.toLocaleString('en-IN')} each
                     </div>
                   </div>
@@ -639,7 +639,7 @@ export default function OrderDetailPage() {
           </div>
 
           {/* Totals */}
-          <div className="max-w-xs ml-auto space-y-2 text-xs font-sans text-[#7A6E64]">
+          <div className="max-w-xs ml-auto space-y-2 text-xs font-sans text-[#52545B]">
             <div className="flex justify-between">
               <span>Subtotal:</span>
               <span className="font-semibold text-[#0B0B0B]">
@@ -664,9 +664,9 @@ export default function OrderDetailPage() {
                 <span>+₹{order.codFee}</span>
               </div>
             )}
-            <div className="pt-3 border-t border-[#E6D9C9] flex justify-between items-baseline">
+            <div className="pt-3 border-t border-[#E5E2D9] flex justify-between items-baseline">
               <span className="font-serif text-base font-bold text-[#0B0B0B]">Grand Total:</span>
-              <span className="font-serif text-2xl font-bold text-[#5B0F18]">
+              <span className="font-serif text-2xl font-bold text-[#08090B]">
                 ₹{order.grandTotal.toLocaleString('en-IN')}
               </span>
             </div>
@@ -676,9 +676,9 @@ export default function OrderDetailPage() {
         {/* Cancel Modal */}
         {cancelModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <div className="w-full max-w-md bg-white rounded-3xl border border-[#E6D9C9] p-6 shadow-2xl">
+            <div className="w-full max-w-md bg-white rounded-3xl border border-[#E5E2D9] p-6 shadow-2xl">
               <h2 className="font-serif text-xl font-medium text-[#0B0B0B] mb-2">Cancel Order</h2>
-              <p className="text-xs text-[#8B8178] font-sans mb-4">
+              <p className="text-xs text-[#52545B] font-sans mb-4">
                 Please provide a reason for cancelling order {order.orderNumber}. Restored items
                 will return to inventory immediately.
               </p>
@@ -689,13 +689,13 @@ export default function OrderDetailPage() {
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
                   placeholder="e.g. Ordered by mistake / Need to update address..."
-                  className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl p-3 text-xs font-sans text-[#0B0B0B] focus:outline-none focus:border-[#5B0F18]"
+                  className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl p-3 text-xs font-sans text-[#0B0B0B] focus:outline-none focus:border-[#08090B]"
                 />
                 <div className="flex gap-3">
                   <button
                     type="button"
                     onClick={() => setCancelModalOpen(false)}
-                    className="flex-1 py-2.5 rounded-xl border border-[#D5C7B7] text-xs font-sans font-semibold text-[#8B8178]"
+                    className="flex-1 py-2.5 rounded-xl border border-[#D5C7B7] text-xs font-sans font-semibold text-[#52545B]"
                   >
                     Keep Order
                   </button>

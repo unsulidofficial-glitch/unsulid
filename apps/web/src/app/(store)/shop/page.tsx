@@ -226,7 +226,7 @@ function ShopContent() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by flacon or note (e.g. Bergamot, Oud)..."
-              className="w-full bg-[#FBFBFA] border border-neutral-200 py-2.5 pl-10 pr-10 text-xs sm:text-sm font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-950 focus:bg-white transition-all"
+              className="w-full bg-[#FAF8F3] border border-neutral-200 py-2.5 pl-10 pr-10 text-xs sm:text-sm font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-950 focus:bg-white transition-all"
             />
             <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             {searchQuery && (
@@ -246,7 +246,7 @@ function ShopContent() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-[#FBFBFA] border border-neutral-200 px-3.5 py-2 text-xs font-sans text-neutral-900 focus:outline-none focus:border-neutral-950"
+              className="bg-[#FAF8F3] border border-neutral-200 px-3.5 py-2 text-xs font-sans text-neutral-900 focus:outline-none focus:border-neutral-950"
             >
               <option value="featured">Curated Order</option>
               <option value="price-asc">Price: Low to High</option>
@@ -345,7 +345,7 @@ function ShopContent() {
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="text-[9.5px] font-sans font-medium uppercase tracking-[0.22em] px-2.5 py-1 bg-[#FBFBFA] border border-neutral-200 text-neutral-700">
+                        <span className="text-[9.5px] font-sans font-medium uppercase tracking-[0.22em] px-2.5 py-1 bg-[#FAF8F3] border border-neutral-200 text-neutral-700">
                           {prod.code} • {prod.badge}
                         </span>
                         <button
@@ -388,7 +388,7 @@ function ShopContent() {
                         {prod.concentration}
                       </span>
 
-                      <div className="p-4 bg-[#FBFBFA] border border-neutral-200/80 text-xs font-sans text-neutral-700 mb-6">
+                      <div className="p-4 bg-[#FAF8F3] border border-neutral-200/80 text-xs font-sans text-neutral-700 mb-6">
                         <span className="text-[9px] uppercase tracking-[0.22em] text-neutral-400 font-semibold block mb-1">
                           KEY OLFACTORY ACCORDS
                         </span>
@@ -524,7 +524,7 @@ export default function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="w-full min-h-[60vh] flex items-center justify-center bg-[#FBFBFA]">
+        <div className="w-full min-h-[60vh] flex items-center justify-center bg-[#FAF8F3]">
           <div className="w-7 h-7 border border-neutral-950 border-t-transparent rounded-full animate-spin" />
         </div>
       }

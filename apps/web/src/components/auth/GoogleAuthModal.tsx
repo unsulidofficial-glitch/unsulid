@@ -61,13 +61,13 @@ export const GoogleAuthModal: React.FC = () => {
       onClick={closeAuthModal}
     >
       <div
-        className="relative w-full max-w-md bg-[#FAF6F0] rounded-2xl border border-[#E6D9C9] shadow-2xl p-6 sm:p-8 overflow-hidden text-[#0B0B0B]"
+        className="relative w-full max-w-md bg-[#FAF8F3] rounded-3xl border border-[#08090B]/15 shadow-2xl p-6 sm:p-8 overflow-hidden text-[#08090B]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={closeAuthModal}
-          className="absolute top-4 right-4 p-2 text-[#8B8178] hover:text-[#5B0F18] transition-colors rounded-full hover:bg-black/5"
+          className="absolute top-4 right-4 p-2 text-[#08090B]/50 hover:text-[#08090B] transition-colors rounded-full hover:bg-black/5"
           aria-label="Close"
         >
           <X className="w-5 h-5" />
@@ -75,16 +75,16 @@ export const GoogleAuthModal: React.FC = () => {
 
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#5B0F18] text-[#C6A15B] mb-3 shadow-md">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#08090B] text-[#CDF22B] mb-3 shadow-md">
             <ShieldCheck className="w-6 h-6 stroke-[1.5]" />
           </div>
-          <span className="block text-[10px] uppercase font-sans tracking-[0.25em] text-[#C6A15B] font-semibold">
+          <span className="block text-[10px] uppercase font-mono tracking-[0.25em] text-[#08090B]/60 font-semibold">
             UNSULID® FINE FRAGRANCES
           </span>
-          <h2 className="font-serif text-2xl text-[#0B0B0B] font-normal mt-1">
+          <h2 className="font-serif text-2xl text-[#08090B] font-semibold mt-1">
             Sign In / Register
           </h2>
-          <p className="font-sans text-xs text-[#8B8178] mt-1.5 max-w-xs mx-auto leading-relaxed">
+          <p className="font-sans text-xs text-[#08090B]/65 mt-1.5 max-w-xs mx-auto leading-relaxed">
             Continue with your Google account to access your profile, saved delivery addresses, and
             order history.
           </p>
@@ -114,23 +114,24 @@ export const GoogleAuthModal: React.FC = () => {
             type="button"
             onClick={handleGoogleContinue}
             disabled={redirecting || isUnavailable}
-            className="w-full py-3.5 px-4 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] font-sans font-semibold text-sm hover:border-[#5B0F18] hover:bg-white/90 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full py-3.5 px-4 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono font-semibold text-xs uppercase tracking-[0.14em] hover:bg-[#17191E] transition-all flex items-center justify-center gap-3 shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {redirecting ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin text-[#5B0F18]" />
+                <RefreshCw className="w-4 h-4 animate-spin text-[#CDF22B]" />
                 <span>Connecting to Google...</span>
               </>
             ) : (
               <>
                 <GoogleLogo className="w-5 h-5 shrink-0" />
                 <span>Continue with Google</span>
+                <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
               </>
             )}
           </button>
 
-          <div className="flex items-center justify-center gap-2 text-[11px] font-sans text-[#8B8178] pt-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#5B0F18]" />
+          <div className="flex items-center justify-center gap-2 text-[11px] font-sans text-[#08090B]/60 pt-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#08090B]" />
             <span>Secured with Google OAuth 2.0 &amp; HTTP-only sessions</span>
           </div>
         </div>

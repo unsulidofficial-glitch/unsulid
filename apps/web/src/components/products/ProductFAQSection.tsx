@@ -37,7 +37,7 @@ export const ProductFAQSection: React.FC<ProductFAQSectionProps> = ({
         'w-full py-16 sm:py-20 border-t',
         isDark
           ? 'bg-[#121212] text-white border-neutral-800'
-          : 'bg-[#FBFBFA] text-neutral-950 border-neutral-200',
+          : 'bg-[#FAF8F3] text-neutral-950 border-neutral-200',
         className
       )}
     >

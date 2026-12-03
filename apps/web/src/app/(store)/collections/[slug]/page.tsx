@@ -138,25 +138,25 @@ export default function CollectionDetailPage() {
   };
 
   return (
-    <div className="w-full bg-[#F8F1E7] text-[#0B0B0B] py-8 sm:py-14">
+    <div className="w-full bg-[#FAF8F3] text-[#0B0B0B] py-8 sm:py-14">
       <Container>
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-sans text-[#7A6E64] mb-6">
-          <Link href="/" className="hover:text-[#5B0F18] transition-colors">
+        <div className="flex items-center gap-2 text-xs font-sans text-[#52545B] mb-6">
+          <Link href="/" className="hover:text-[#08090B] transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href="/collections" className="hover:text-[#5B0F18] transition-colors">
+          <Link href="/collections" className="hover:text-[#08090B] transition-colors">
             Collections
           </Link>
           <span>/</span>
-          <span className="text-[#5B0F18] font-medium">{collection.title}</span>
+          <span className="text-[#08090B] font-medium">{collection.title}</span>
         </div>
 
         {/* Collection Hero Banner */}
         <div className="relative rounded-3xl overflow-hidden bg-[#460910] text-white p-8 sm:p-12 mb-12 shadow-lg">
           <div className="relative z-10 max-w-2xl">
-            <span className="text-xs uppercase tracking-[0.25em] text-[#C6A15B] font-semibold block mb-3 font-sans">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#08090B] font-semibold block mb-3 font-sans">
               {collection.tagline}
             </span>
             <h1 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white mb-4">
@@ -174,16 +174,16 @@ export default function CollectionDetailPage() {
 
         {/* Section 1: Debut Launch Products (Available for Purchase) */}
         <div className="mb-14">
-          <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#E6D9C9]">
+          <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#E5E2D9]">
             <div>
               <h2 className="font-serif text-2xl sm:text-3xl text-[#0B0B0B] font-normal">
                 Available In This Collection
               </h2>
-              <p className="text-xs font-sans text-[#7A6E64] mt-1">
+              <p className="text-xs font-sans text-[#52545B] mt-1">
                 2 Launch Edition master perfumes ready for immediate Surat express dispatch.
               </p>
             </div>
-            <span className="text-xs font-sans font-semibold text-[#5B0F18] bg-white px-3 py-1.5 rounded-full border border-[#E6D9C9]">
+            <span className="text-xs font-sans font-semibold text-[#08090B] bg-white px-3 py-1.5 rounded-full border border-[#E5E2D9]">
               2 Products Available
             </span>
           </div>
@@ -196,24 +196,24 @@ export default function CollectionDetailPage() {
               return (
                 <div
                   key={prod.id}
-                  className="group bg-white rounded-3xl overflow-hidden border border-[#E6D9C9] p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="group bg-white rounded-3xl overflow-hidden border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
                 >
                   <div>
                     {/* Header line with badge & wishlist */}
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] font-sans font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#5B0F18] text-[#F8F1E7]">
+                      <span className="text-[10px] font-sans font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#08090B] text-[#FAF8F3]">
                         {prod.badge}
                       </span>
                       <button
                         type="button"
                         onClick={() => toggleWishlist(prod.slug)}
                         aria-label="Save to Wishlist"
-                        className="p-2 rounded-full text-[#7A6E64] hover:text-[#5B0F18] hover:bg-[#F8F1E7] transition-colors"
+                        className="p-2 rounded-full text-[#52545B] hover:text-[#08090B] hover:bg-[#FAF8F3] transition-colors"
                       >
                         <Heart
                           className={cn(
                             'w-4 h-4',
-                            wishlisted && 'fill-[#5B0F18] text-[#5B0F18]'
+                            wishlisted && 'fill-[#08090B] text-[#08090B]'
                           )}
                         />
                       </button>
@@ -222,7 +222,7 @@ export default function CollectionDetailPage() {
                     {/* Product Image */}
                     <Link
                       href={`/product/${prod.slug}`}
-                      className="block relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#FAF6F0] mb-6 group/img"
+                      className="block relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#FAF8F3] mb-6 group/img"
                     >
                       <Image
                         src={prod.image}
@@ -234,41 +234,41 @@ export default function CollectionDetailPage() {
                     </Link>
 
                     {/* Product Info */}
-                    <div className="flex items-center gap-1 text-[#C6A15B] mb-2">
+                    <div className="flex items-center gap-1 text-[#08090B] mb-2">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className="w-3.5 h-3.5 fill-current" />
                       ))}
-                      <span className="text-[11px] font-sans font-medium text-[#7A6E64] ml-1">
+                      <span className="text-[11px] font-sans font-medium text-[#52545B] ml-1">
                         4.9 (Verified Owners)
                       </span>
                     </div>
 
                     <Link href={`/product/${prod.slug}`}>
-                      <h3 className="font-serif text-2xl sm:text-3xl text-[#0B0B0B] font-medium hover:text-[#5B0F18] transition-colors mb-1">
+                      <h3 className="font-serif text-2xl sm:text-3xl text-[#0B0B0B] font-medium hover:text-[#08090B] transition-colors mb-1">
                         {prod.name}
                       </h3>
                     </Link>
-                    <span className="text-xs font-sans text-[#5B0F18] font-semibold block mb-2">
+                    <span className="text-xs font-sans text-[#08090B] font-semibold block mb-2">
                       {prod.subtitle} • {prod.concentration}
                     </span>
-                    <p className="text-xs sm:text-sm font-sans text-[#7A6E64] leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm font-sans text-[#52545B] leading-relaxed mb-4">
                       {prod.description}
                     </p>
 
-                    <div className="p-3 rounded-xl bg-[#F8F1E7] border border-[#E6D9C9] text-xs font-sans text-[#0B0B0B]/80 mb-6">
-                      <strong className="text-[#5B0F18] block mb-0.5">Olfactory Pyramid:</strong>
+                    <div className="p-3 rounded-xl bg-[#FAF8F3] border border-[#E5E2D9] text-xs font-sans text-[#0B0B0B]/80 mb-6">
+                      <strong className="text-[#08090B] block mb-0.5">Olfactory Pyramid:</strong>
                       <span>{prod.notes}</span>
                     </div>
                   </div>
 
                   {/* Pricing and Action */}
-                  <div className="pt-4 border-t border-[#E6D9C9] flex items-center justify-between gap-4">
+                  <div className="pt-4 border-t border-[#E5E2D9] flex items-center justify-between gap-4">
                     <div className="flex flex-col">
                       <div className="flex items-baseline gap-2">
                         <span className="font-serif text-2xl text-[#0B0B0B] font-semibold">
                           ₹{prod.price.toLocaleString('en-IN')}
                         </span>
-                        <span className="text-xs font-sans line-through text-[#7A6E64]">
+                        <span className="text-xs font-sans line-through text-[#52545B]">
                           ₹{prod.originalPrice.toLocaleString('en-IN')}
                         </span>
                       </div>
@@ -292,7 +292,7 @@ export default function CollectionDetailPage() {
                           'inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-sans font-semibold transition-all shadow-sm',
                           isAdded
                             ? 'bg-emerald-700 text-white'
-                            : 'bg-[#5B0F18] text-[#F8F1E7] hover:bg-[#741522]'
+                            : 'bg-[#08090B] text-[#FAF8F3] hover:bg-[#181A20]'
                         )}
                       >
                         {isAdded ? (
@@ -316,16 +316,16 @@ export default function CollectionDetailPage() {
         </div>
 
         {/* Section 2: The Private Vault / Upcoming Fragrances */}
-        <div className="bg-white/60 border border-[#E6D9C9] rounded-3xl p-8 sm:p-12">
+        <div className="bg-white/60 border border-[#E5E2D9] rounded-3xl p-8 sm:p-12">
           <div className="max-w-2xl mb-8">
-            <div className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.25em] text-[#C6A15B] font-semibold mb-2">
+            <div className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.25em] text-[#08090B] font-semibold mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Confidential Olfactory Pipeline</span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl text-[#0B0B0B] font-normal mb-2">
               The Private Vault — Upcoming Editions
             </h2>
-            <p className="text-xs sm:text-sm font-sans text-[#7A6E64] leading-relaxed">
+            <p className="text-xs sm:text-sm font-sans text-[#52545B] leading-relaxed">
               Formulations currently aging in oak casks at our Surat atelier. Reserved for future release to our privileged circle.
             </p>
           </div>
@@ -334,15 +334,15 @@ export default function CollectionDetailPage() {
             {upcomingFragrances.map((item) => (
               <div
                 key={item.id}
-                className="bg-white border border-[#E6D9C9] rounded-2xl p-6 flex flex-col justify-between"
+                className="bg-white border border-[#E5E2D9] rounded-2xl p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#C6A15B] bg-[#F8F1E7] px-2.5 py-1 rounded-full border border-[#E6D9C9]">
+                    <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-[#08090B] bg-[#FAF8F3] px-2.5 py-1 rounded-full border border-[#E5E2D9]">
                       {item.badge}
                     </span>
-                    <span className="text-xs font-sans text-[#7A6E64] flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-[#5B0F18]" />
+                    <span className="text-xs font-sans text-[#52545B] flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-[#08090B]" />
                       <span>{item.launchWindow}</span>
                     </span>
                   </div>
@@ -350,21 +350,21 @@ export default function CollectionDetailPage() {
                   <h3 className="font-serif text-lg font-medium text-[#0B0B0B] mb-1">
                     {item.name}
                   </h3>
-                  <span className="text-xs font-sans text-[#5B0F18] font-semibold block mb-2">
+                  <span className="text-xs font-sans text-[#08090B] font-semibold block mb-2">
                     {item.concentration}
                   </span>
-                  <p className="text-xs font-sans text-[#7A6E64]">
+                  <p className="text-xs font-sans text-[#52545B]">
                     <strong>Featured Notes:</strong> {item.notes}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-[#E6D9C9] flex items-center justify-between">
-                  <span className="text-[11px] font-sans text-[#7A6E64] italic">
+                <div className="pt-4 mt-4 border-t border-[#E5E2D9] flex items-center justify-between">
+                  <span className="text-[11px] font-sans text-[#52545B] italic">
                     Notification access upon debut
                   </span>
                   <Link
                     href="/#newsletter"
-                    className="text-xs font-sans font-semibold text-[#5B0F18] hover:text-[#741522] transition-colors"
+                    className="text-xs font-sans font-semibold text-[#08090B] hover:text-[#181A20] transition-colors"
                   >
                     Join Waitlist →
                   </Link>

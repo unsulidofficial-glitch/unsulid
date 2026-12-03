@@ -45,7 +45,7 @@ export const ProductPresentationSection: React.FC<ProductPresentationSectionProp
         'w-full py-16 sm:py-20 border-t',
         isBlack
           ? 'bg-[#121212] text-white border-neutral-800'
-          : 'bg-[#FBFBFA] text-neutral-950 border-neutral-200',
+          : 'bg-[#FAF8F3] text-neutral-950 border-neutral-200',
         className
       )}
     >
@@ -80,7 +80,7 @@ export const ProductPresentationSection: React.FC<ProductPresentationSectionProp
                     'w-10 h-10 flex items-center justify-center mb-5 border',
                     isBlack
                       ? 'bg-neutral-800 border-neutral-700 text-neutral-200'
-                      : 'bg-[#FBFBFA] border-neutral-200 text-neutral-900'
+                      : 'bg-[#FAF8F3] border-neutral-200 text-neutral-900'
                   )}
                 >
                   <Icon className="w-4 h-4 stroke-[1.5]" />

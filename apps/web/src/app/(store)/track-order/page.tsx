@@ -91,37 +91,37 @@ export default function TrackOrderPage() {
   const isShippedOrTransit = ['SHIPPED', 'IN_TRANSIT'].includes(tracking?.orderStatus);
 
   return (
-    <div className="py-12 lg:py-20 bg-[#FAF6F0] min-h-screen text-[#0B0B0B]">
+    <div className="py-12 lg:py-20 bg-[#FAF8F3] min-h-screen text-[#0B0B0B]">
       <Container className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
-          <span className="text-[10px] uppercase font-sans tracking-[0.28em] text-[#C6A15B] font-bold block mb-2">
+          <span className="text-[10px] uppercase font-sans tracking-[0.28em] text-[#08090B] font-bold block mb-2">
             UNSULID® LOGISTICS
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl text-[#0B0B0B] font-normal mb-3">
             Track Your Fragrance
           </h1>
-          <p className="text-xs sm:text-sm text-[#8B8178] font-sans max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-[#52545B] font-sans max-w-md mx-auto">
             Enter your order reference number to follow your handcrafted batch on its journey from
             our Surat facility to your doorstep in real time.
           </p>
         </div>
 
         {/* Search Input Box */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-md mb-8">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E2D9] shadow-md mb-8">
           <form onSubmit={handleTrack} className="space-y-4">
             <div>
               <label className="block text-xs font-sans font-medium text-[#0B0B0B] mb-2">
                 Order Reference Number
               </label>
               <div className="relative flex items-center">
-                <Search className="w-4 h-4 text-[#8B8178] absolute left-4" />
+                <Search className="w-4 h-4 text-[#52545B] absolute left-4" />
                 <input
                   type="text"
                   required
                   value={orderNumber}
                   onChange={(e) => setOrderNumber(e.target.value.toUpperCase())}
                   placeholder="e.g. UNS-2026-1001"
-                  className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl py-3.5 pl-11 pr-4 font-mono text-sm uppercase text-[#0B0B0B] placeholder:text-[#8B8178]/50 focus:outline-none focus:border-[#5B0F18]"
+                  className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl py-3.5 pl-11 pr-4 font-mono text-sm uppercase text-[#0B0B0B] placeholder:text-[#52545B]/50 focus:outline-none focus:border-[#08090B]"
                 />
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function TrackOrderPage() {
             <button
               type="submit"
               disabled={loading || !orderNumber.trim()}
-              className="w-full py-3.5 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-sans font-semibold text-sm hover:bg-[#741522] transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-[#08090B] text-[#FAF8F3] font-sans font-semibold text-sm hover:bg-[#181A20] transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
             >
               <Truck className="w-4 h-4" />
               <span>{loading ? 'Connecting to Logistics Network...' : 'Track Live Shipment'}</span>
@@ -145,7 +145,7 @@ export default function TrackOrderPage() {
               <p className="leading-relaxed">{error}</p>
               <Link
                 href="/account/orders"
-                className="inline-block mt-2 font-semibold text-[#5B0F18] hover:underline"
+                className="inline-block mt-2 font-semibold text-[#08090B] hover:underline"
               >
                 Go to My Account Orders →
               </Link>
@@ -155,12 +155,12 @@ export default function TrackOrderPage() {
 
         {/* Amazon / Flipkart Style Real-Time Tracking Center */}
         {tracking && (
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-lg mb-8 animate-fade-in">
+          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E2D9] shadow-lg mb-8 animate-fade-in">
             {/* Header / AWB Meta */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#E6D9C9] mb-8 gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#E5E2D9] mb-8 gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] uppercase font-mono tracking-widest text-[#C6A15B] font-bold">
+                  <span className="text-[10px] uppercase font-mono tracking-widest text-[#08090B] font-bold">
                     ORDER {tracking.orderNumber}
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase">
@@ -174,9 +174,9 @@ export default function TrackOrderPage() {
                 <h2 className="font-serif text-2xl font-bold text-[#0B0B0B]">
                   {tracking.orderStatus.replace(/_/g, ' ')}
                 </h2>
-                <p className="text-xs text-[#8B8178] font-sans mt-0.5">
+                <p className="text-xs text-[#52545B] font-sans mt-0.5">
                   Courier: <strong>{tracking.courierName}</strong> • AWB:{' '}
-                  <strong className="font-mono text-[#5B0F18]">{tracking.awbNumber}</strong>
+                  <strong className="font-mono text-[#08090B]">{tracking.awbNumber}</strong>
                 </p>
               </div>
 
@@ -184,12 +184,12 @@ export default function TrackOrderPage() {
                 <button
                   onClick={() => handleTrack()}
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E6D9C9] text-xs font-sans text-[#5B0F18] hover:bg-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8F3] border border-[#E5E2D9] text-xs font-sans text-[#08090B] hover:bg-white transition-colors"
                 >
                   <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
                   <span>Refresh</span>
                 </button>
-                <span className="text-[11px] text-[#8B8178] font-sans">
+                <span className="text-[11px] text-[#52545B] font-sans">
                   Origin: Surat Vault, Gujarat
                 </span>
               </div>
@@ -262,14 +262,14 @@ export default function TrackOrderPage() {
             )}
 
             {isShippedOrTransit && (
-              <div className="bg-gradient-to-br from-[#1C140E] via-[#241A12] to-[#120E0A] border border-[#C6A15B]/40 rounded-3xl p-6 sm:p-7 text-white shadow-xl relative overflow-hidden mb-8 animate-fade-in">
+              <div className="bg-gradient-to-br from-[#1C140E] via-[#241A12] to-[#120E0A] border border-[#08090B]/40 rounded-3xl p-6 sm:p-7 text-white shadow-xl relative overflow-hidden mb-8 animate-fade-in">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#C6A15B]/20 text-[#C6A15B] border border-[#C6A15B]/40 flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-[#08090B]/20 text-[#08090B] border border-[#08090B]/40 flex items-center justify-center shrink-0">
                     <Package className="w-6 h-6 animate-pulse" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#C6A15B]/20 text-[#C6A15B] border border-[#C6A15B]/30 uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#08090B]/20 text-[#08090B] border border-[#08090B]/30 uppercase tracking-wider">
                         Package In Transit
                       </span>
                       <span className="text-xs text-white/70 font-sans">
@@ -316,9 +316,9 @@ export default function TrackOrderPage() {
             {/* Amazon / Flipkart Horizontal Progress Stepper */}
             <div className="mb-10 px-2 sm:px-6">
               <div className="relative">
-                <div className="absolute top-5 left-6 right-6 h-1 bg-[#E6D9C9] -translate-y-1/2 z-0 hidden sm:block" />
+                <div className="absolute top-5 left-6 right-6 h-1 bg-[#E5E2D9] -translate-y-1/2 z-0 hidden sm:block" />
                 <div
-                  className="absolute top-5 left-6 h-1 bg-gradient-to-r from-[#5B0F18] via-[#C6A15B] to-emerald-600 -translate-y-1/2 z-0 hidden sm:block transition-all duration-700"
+                  className="absolute top-5 left-6 h-1 bg-gradient-to-r from-[#08090B] via-[#08090B] to-emerald-600 -translate-y-1/2 z-0 hidden sm:block transition-all duration-700"
                   style={{
                     width: `${
                       currentStepIndex === 0
@@ -343,14 +343,14 @@ export default function TrackOrderPage() {
                         <div
                           className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-500 ${
                             isDone
-                              ? 'bg-[#5B0F18] border-[#5B0F18] text-white shadow-md'
+                              ? 'bg-[#08090B] border-[#08090B] text-white shadow-md'
                               : isCurrent
                               ? 'bg-emerald-600 border-emerald-500 text-white shadow-lg ring-4 ring-emerald-100 animate-pulse'
-                              : 'bg-white border-[#D5C7B7] text-[#8B8178]'
+                              : 'bg-white border-[#D5C7B7] text-[#52545B]'
                           }`}
                         >
                           {isDone ? (
-                            <CheckCircle2 className="w-5 h-5 text-[#C6A15B]" />
+                            <CheckCircle2 className="w-5 h-5 text-[#08090B]" />
                           ) : (
                             <Icon className="w-5 h-5" />
                           )}
@@ -362,12 +362,12 @@ export default function TrackOrderPage() {
                                 ? 'text-emerald-700'
                                 : isDone
                                 ? 'text-[#0B0B0B]'
-                                : 'text-[#8B8178]'
+                                : 'text-[#52545B]'
                             }`}
                           >
                             {m.label}
                           </span>
-                          <span className="text-[10px] text-[#8B8178] font-sans hidden sm:block mt-0.5">
+                          <span className="text-[10px] text-[#52545B] font-sans hidden sm:block mt-0.5">
                             {m.description}
                           </span>
                         </div>
@@ -380,16 +380,16 @@ export default function TrackOrderPage() {
 
             {/* Detailed Checkpoint Feed */}
             <div>
-              <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#E6D9C9]">
+              <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#E5E2D9]">
                 <h3 className="font-serif text-base font-semibold text-[#0B0B0B]">
                   Shipment Checkpoints &amp; Transit Log
                 </h3>
-                <span className="text-[11px] font-sans text-[#8B8178]">
+                <span className="text-[11px] font-sans text-[#52545B]">
                   {trackingEvents.length} Events Verified
                 </span>
               </div>
 
-              <div className="space-y-4 relative pl-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E6D9C9]">
+              <div className="space-y-4 relative pl-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E5E2D9]">
                 {trackingEvents.map((ev: any, idx: number) => {
                   const isLatest = idx === 0;
 
@@ -399,14 +399,14 @@ export default function TrackOrderPage() {
                       className={`relative text-xs font-sans p-3 rounded-2xl transition-colors ${
                         isLatest
                           ? 'bg-emerald-50/80 border border-emerald-200'
-                          : 'hover:bg-[#FAF6F0]'
+                          : 'hover:bg-[#FAF8F3]'
                       }`}
                     >
                       <div
                         className={`absolute -left-6 top-4 w-3.5 h-3.5 rounded-full ring-4 ring-white ${
                           isLatest
                             ? 'bg-emerald-600 animate-pulse ring-emerald-100'
-                            : 'bg-[#5B0F18]'
+                            : 'bg-[#08090B]'
                         }`}
                       />
 
@@ -426,7 +426,7 @@ export default function TrackOrderPage() {
                           )}
                         </div>
 
-                        <span className="text-[#8B8178] text-[11px] shrink-0 font-mono">
+                        <span className="text-[#52545B] text-[11px] shrink-0 font-mono">
                           {new Date(ev.timestamp).toLocaleDateString('en-IN', {
                             day: 'numeric',
                             month: 'short',
@@ -440,8 +440,8 @@ export default function TrackOrderPage() {
                       </div>
 
                       {ev.location && (
-                        <p className="text-[#7A6E64] text-[11px] mt-1 flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-[#C6A15B] shrink-0" />
+                        <p className="text-[#52545B] text-[11px] mt-1 flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-[#08090B] shrink-0" />
                           <span>{ev.location}</span>
                         </p>
                       )}

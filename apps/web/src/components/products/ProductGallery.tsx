@@ -230,7 +230,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
           {/* Top Bar with Title and Close */}
           <div className="absolute top-4 inset-x-4 sm:inset-x-8 flex items-center justify-between text-white z-30">
             <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#C6A15B]">
+              <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#08090B]">
                 UNSULID® GALLERY
               </span>
               <h3 className="font-serif text-lg sm:text-xl font-normal">

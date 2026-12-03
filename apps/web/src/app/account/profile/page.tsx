@@ -117,22 +117,22 @@ export default function ProfilePage() {
 
   if (isLoading) {
     return (
-      <div className="py-20 bg-[#FAF6F0] min-h-[60vh] flex items-center justify-center">
-        <RefreshCw className="w-7 h-7 animate-spin text-[#5B0F18]" />
+      <div className="py-20 bg-[#FAF8F3] min-h-[60vh] flex items-center justify-center">
+        <RefreshCw className="w-7 h-7 animate-spin text-[#08090B]" />
       </div>
     );
   }
 
   if (!isAuthenticated) {
     return (
-      <div className="py-20 bg-[#FAF6F0] min-h-[65vh] flex items-center justify-center">
+      <div className="py-20 bg-[#FAF8F3] min-h-[65vh] flex items-center justify-center">
         <Container className="max-w-md mx-auto text-center">
-          <div className="bg-white rounded-3xl border border-[#E6D9C9] p-8 shadow-sm">
-            <div className="w-14 h-14 rounded-full bg-[#5B0F18]/10 text-[#5B0F18] flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white rounded-3xl border border-[#E5E2D9] p-8 shadow-sm">
+            <div className="w-14 h-14 rounded-full bg-[#08090B]/10 text-[#08090B] flex items-center justify-center mx-auto mb-4">
               <User className="w-7 h-7" />
             </div>
             <h1 className="font-serif text-2xl text-[#0B0B0B] mb-2">My Profile</h1>
-            <p className="text-xs text-[#8B8178] font-sans mb-6 leading-relaxed">
+            <p className="text-xs text-[#52545B] font-sans mb-6 leading-relaxed">
               Sign in with Google to view your profile details and save your contact and delivery
               information.
             </p>
@@ -154,7 +154,7 @@ export default function ProfilePage() {
                 const started = await signInWithGoogle('/account');
                 if (!started) setSigningIn(false);
               }}
-              className="w-full py-3.5 px-6 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] text-sm font-sans font-semibold hover:border-[#5B0F18] transition-all flex items-center justify-center gap-3 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] text-sm font-sans font-semibold hover:border-[#08090B] transition-all flex items-center justify-center gap-3 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               <GoogleLogo className="w-5 h-5" />
               <span>{signingIn ? 'Connecting to Google...' : 'Continue with Google'}</span>
@@ -166,12 +166,12 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="py-10 lg:py-16 bg-[#FAF6F0] min-h-screen text-[#0B0B0B]">
+    <div className="py-10 lg:py-16 bg-[#FAF8F3] min-h-screen text-[#0B0B0B]">
       <Container className="max-w-2xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <Link
             href="/account"
-            className="inline-flex items-center gap-1.5 text-xs font-sans text-[#8B8178] hover:text-[#5B0F18] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-sans text-[#52545B] hover:text-[#08090B] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Account Overview</span>
@@ -179,26 +179,26 @@ export default function ProfilePage() {
 
           <button
             onClick={() => logout()}
-            className="inline-flex items-center gap-1.5 text-xs font-sans text-[#8B8178] hover:text-red-700 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-sans text-[#52545B] hover:text-red-700 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Logout</span>
           </button>
         </div>
 
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E2D9] shadow-sm">
           {/* Google Identity Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E6D9C9]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E5E2D9]">
             <div className="flex items-center gap-4">
               {user?.avatarUrl ? (
                 <img
                   src={user.avatarUrl}
                   alt={user.name || 'Google Profile Photo'}
                   referrerPolicy="no-referrer"
-                  className="w-16 h-16 rounded-full object-cover border-2 border-[#C6A15B] shadow-sm shrink-0"
+                  className="w-16 h-16 rounded-full object-cover border-2 border-[#08090B] shadow-sm shrink-0"
                 />
               ) : (
-                <div className="w-16 h-16 rounded-full bg-[#5B0F18] text-[#C6A15B] flex items-center justify-center font-serif text-2xl font-bold shrink-0">
+                <div className="w-16 h-16 rounded-full bg-[#08090B] text-[#08090B] flex items-center justify-center font-serif text-2xl font-bold shrink-0">
                   {(user?.name ? user.name[0] : user?.email ? user.email[0] : 'U').toUpperCase()}
                 </div>
               )}
@@ -214,7 +214,7 @@ export default function ProfilePage() {
                     Google Verified
                   </span>
                 </div>
-                <p className="text-xs text-[#8B8178] font-sans mt-0.5">
+                <p className="text-xs text-[#52545B] font-sans mt-0.5">
                   {isEditing
                     ? 'Add or update your contact and delivery details below'
                     : 'Your saved Google profile and checkout contact details'}
@@ -226,7 +226,7 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#5B0F18] text-[#5B0F18] text-xs font-sans font-semibold hover:bg-[#5B0F18] hover:text-white transition-colors self-start sm:self-center cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#08090B] text-[#08090B] text-xs font-sans font-semibold hover:bg-[#08090B] hover:text-white transition-colors self-start sm:self-center cursor-pointer"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span>Edit Profile</span>
@@ -259,8 +259,8 @@ export default function ProfilePage() {
             /* Returning User Saved Profile Details View */
             <div className="space-y-5 text-xs font-sans">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#E6D9C9]">
-                  <span className="text-[10px] uppercase tracking-wider text-[#8B8178] font-semibold block mb-1">
+                <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#E5E2D9]">
+                  <span className="text-[10px] uppercase tracking-wider text-[#52545B] font-semibold block mb-1">
                     Full Name
                   </span>
                   <strong className="text-sm text-[#0B0B0B] font-medium">
@@ -268,9 +268,9 @@ export default function ProfilePage() {
                   </strong>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#E6D9C9]">
-                  <span className="text-[10px] uppercase tracking-wider text-[#8B8178] font-semibold flex items-center gap-1 mb-1">
-                    <Mail className="w-3 h-3 text-[#5B0F18]" />
+                <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#E5E2D9]">
+                  <span className="text-[10px] uppercase tracking-wider text-[#52545B] font-semibold flex items-center gap-1 mb-1">
+                    <Mail className="w-3 h-3 text-[#08090B]" />
                     Google Email
                   </span>
                   <strong className="text-sm text-[#0B0B0B] font-mono break-all">
@@ -278,9 +278,9 @@ export default function ProfilePage() {
                   </strong>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#E6D9C9]">
-                  <span className="text-[10px] uppercase tracking-wider text-[#8B8178] font-semibold flex items-center gap-1 mb-1">
-                    <Phone className="w-3 h-3 text-[#5B0F18]" />
+                <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#E5E2D9]">
+                  <span className="text-[10px] uppercase tracking-wider text-[#52545B] font-semibold flex items-center gap-1 mb-1">
+                    <Phone className="w-3 h-3 text-[#08090B]" />
                     Mobile Number
                   </span>
                   <strong className="text-sm text-[#0B0B0B] font-mono">
@@ -288,8 +288,8 @@ export default function ProfilePage() {
                   </strong>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF6F0] border border-[#E6D9C9]">
-                  <span className="text-[10px] uppercase tracking-wider text-[#8B8178] font-semibold block mb-1">
+                <div className="p-4 rounded-2xl bg-[#FAF8F3] border border-[#E5E2D9]">
+                  <span className="text-[10px] uppercase tracking-wider text-[#52545B] font-semibold block mb-1">
                     PIN Code
                   </span>
                   <strong className="text-sm text-[#0B0B0B] font-mono">
@@ -297,9 +297,9 @@ export default function ProfilePage() {
                   </strong>
                 </div>
 
-                <div className="sm:col-span-2 p-4 rounded-2xl bg-[#FAF6F0] border border-[#E6D9C9]">
-                  <span className="text-[10px] uppercase tracking-wider text-[#8B8178] font-semibold flex items-center gap-1 mb-1">
-                    <MapPin className="w-3 h-3 text-[#5B0F18]" />
+                <div className="sm:col-span-2 p-4 rounded-2xl bg-[#FAF8F3] border border-[#E5E2D9]">
+                  <span className="text-[10px] uppercase tracking-wider text-[#52545B] font-semibold flex items-center gap-1 mb-1">
+                    <MapPin className="w-3 h-3 text-[#08090B]" />
                     Saved Profile Address
                   </span>
                   <p className="text-sm text-[#0B0B0B] font-medium">
@@ -315,16 +315,16 @@ export default function ProfilePage() {
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/account"
-                  className="flex-1 py-3 px-4 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-semibold text-sm hover:bg-[#741522] transition-colors flex items-center justify-center gap-2 shadow-sm"
+                  className="flex-1 py-3 px-4 rounded-xl bg-[#08090B] text-[#FAF8F3] font-semibold text-sm hover:bg-[#181A20] transition-colors flex items-center justify-center gap-2 shadow-sm"
                 >
                   <span>Go to Account Overview</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/account/addresses"
-                  className="py-3 px-5 rounded-xl border border-[#D5C7B7] text-[#0B0B0B] font-semibold text-sm hover:border-[#5B0F18] transition-colors flex items-center justify-center gap-2"
+                  className="py-3 px-5 rounded-xl border border-[#D5C7B7] text-[#0B0B0B] font-semibold text-sm hover:border-[#08090B] transition-colors flex items-center justify-center gap-2"
                 >
-                  <MapPin className="w-4 h-4 text-[#5B0F18]" />
+                  <MapPin className="w-4 h-4 text-[#08090B]" />
                   <span>Manage Delivery Addresses</span>
                 </Link>
               </div>
@@ -341,9 +341,9 @@ export default function ProfilePage() {
                   type="email"
                   disabled
                   value={user?.email || ''}
-                  className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl px-3.5 py-3 text-sm text-[#7A6E64] cursor-not-allowed font-mono"
+                  className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl px-3.5 py-3 text-sm text-[#52545B] cursor-not-allowed font-mono"
                 />
-                <p className="text-[11px] text-[#8B8178] mt-1">
+                <p className="text-[11px] text-[#52545B] mt-1">
                   Linked to your Google account for order confirmations and invoices.
                 </p>
               </div>
@@ -356,13 +356,13 @@ export default function ProfilePage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Rajesh Sharma"
-                  className="w-full bg-white border border-[#E6D9C9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#5B0F18]"
+                  className="w-full bg-white border border-[#E5E2D9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#08090B]"
                 />
               </div>
 
               {/* Optional Manual Contact & Delivery Fields */}
-              <div className="pt-3 border-t border-[#E6D9C9]/70">
-                <p className="text-[11px] text-[#8B8178] mb-3">
+              <div className="pt-3 border-t border-[#E5E2D9]/70">
+                <p className="text-[11px] text-[#52545B] mb-3">
                   Optional delivery details — Google does not provide your phone number or shipping
                   address. Add them below to prefill checkout automatically.
                 </p>
@@ -373,7 +373,7 @@ export default function ProfilePage() {
                       Mobile Number (Optional)
                     </label>
                     <div className="relative flex items-center">
-                      <span className="absolute left-3.5 font-sans font-semibold text-xs text-[#5B0F18] border-r border-[#E6D9C9] pr-2.5">
+                      <span className="absolute left-3.5 font-sans font-semibold text-xs text-[#08090B] border-r border-[#E5E2D9] pr-2.5">
                         +91
                       </span>
                       <input
@@ -382,7 +382,7 @@ export default function ProfilePage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
                         placeholder="98765 43210"
-                        className="w-full bg-white border border-[#E6D9C9] rounded-xl py-3 pl-16 pr-3.5 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#5B0F18]"
+                        className="w-full bg-white border border-[#E5E2D9] rounded-xl py-3 pl-16 pr-3.5 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#08090B]"
                       />
                     </div>
                   </div>
@@ -397,7 +397,7 @@ export default function ProfilePage() {
                       value={pinCode}
                       onChange={(e) => setPinCode(e.target.value.replace(/\D/g, ''))}
                       placeholder="e.g. 395007"
-                      className="w-full bg-white border border-[#E6D9C9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#5B0F18]"
+                      className="w-full bg-white border border-[#E5E2D9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#08090B]"
                     />
                   </div>
 
@@ -410,7 +410,7 @@ export default function ProfilePage() {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="House / Flat No., Building, Street, Locality"
-                      className="w-full bg-white border border-[#E6D9C9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#5B0F18]"
+                      className="w-full bg-white border border-[#E5E2D9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#08090B]"
                     />
                   </div>
 
@@ -423,7 +423,7 @@ export default function ProfilePage() {
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="e.g. Surat"
-                      className="w-full bg-white border border-[#E6D9C9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#5B0F18]"
+                      className="w-full bg-white border border-[#E5E2D9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#08090B]"
                     />
                   </div>
 
@@ -436,7 +436,7 @@ export default function ProfilePage() {
                       value={state}
                       onChange={(e) => setState(e.target.value)}
                       placeholder="e.g. Gujarat"
-                      className="w-full bg-white border border-[#E6D9C9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#5B0F18]"
+                      className="w-full bg-white border border-[#E5E2D9] rounded-xl px-3.5 py-3 text-sm text-[#0B0B0B] focus:outline-none focus:border-[#08090B]"
                     />
                   </div>
                 </div>
@@ -446,7 +446,7 @@ export default function ProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 py-3.5 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-sans font-semibold text-sm hover:bg-[#741522] transition-colors flex items-center justify-center gap-2 shadow-md disabled:opacity-50 cursor-pointer"
+                  className="flex-1 py-3.5 rounded-xl bg-[#08090B] text-[#FAF8F3] font-sans font-semibold text-sm hover:bg-[#181A20] transition-colors flex items-center justify-center gap-2 shadow-md disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : 'Save Profile Changes'}
                 </button>
@@ -454,7 +454,7 @@ export default function ProfilePage() {
                   <button
                     type="button"
                     onClick={() => setIsEditing(false)}
-                    className="py-3.5 px-6 rounded-xl border border-[#D5C7B7] text-[#8B8178] font-semibold text-sm hover:text-[#0B0B0B] transition-colors cursor-pointer"
+                    className="py-3.5 px-6 rounded-xl border border-[#D5C7B7] text-[#52545B] font-semibold text-sm hover:text-[#0B0B0B] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>

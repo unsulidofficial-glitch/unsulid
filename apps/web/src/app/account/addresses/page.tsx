@@ -110,19 +110,19 @@ export default function AddressesPage() {
   if (!isAuthenticated) return null;
 
   return (
-    <div className="py-10 lg:py-16 bg-[#FAF6F0] min-h-screen text-[#0B0B0B]">
+    <div className="py-10 lg:py-16 bg-[#FAF8F3] min-h-screen text-[#0B0B0B]">
       <Container className="max-w-4xl mx-auto">
         <Link
           href="/account"
-          className="inline-flex items-center gap-1.5 text-xs font-sans text-[#8B8178] hover:text-[#5B0F18] mb-6 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-sans text-[#52545B] hover:text-[#08090B] mb-6 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Account Overview</span>
         </Link>
 
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm mb-6 flex items-center justify-between">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E2D9] shadow-sm mb-6 flex items-center justify-between">
           <div>
-            <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#C6A15B] font-bold block mb-0.5">
+            <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#08090B] font-bold block mb-0.5">
               SAVED LOCATIONS
             </span>
             <h1 className="font-serif text-2xl sm:text-3xl text-[#0B0B0B] font-medium">
@@ -131,7 +131,7 @@ export default function AddressesPage() {
           </div>
           <button
             onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#5B0F18] text-[#F8F1E7] text-xs font-semibold hover:bg-[#741522] transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#08090B] text-[#FAF8F3] text-xs font-semibold hover:bg-[#181A20] transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Address</span>
@@ -146,20 +146,20 @@ export default function AddressesPage() {
         )}
 
         {loading ? (
-          <div className="text-center py-12 text-[#8B8178] text-xs font-sans">
-            <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-[#5B0F18]" />
+          <div className="text-center py-12 text-[#52545B] text-xs font-sans">
+            <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-[#08090B]" />
             Loading addresses...
           </div>
         ) : addresses.length === 0 ? (
-          <div className="p-12 rounded-3xl bg-white border border-[#E6D9C9] text-center">
-            <MapPin className="w-10 h-10 text-[#8B8178]/50 mx-auto mb-3" />
+          <div className="p-12 rounded-3xl bg-white border border-[#E5E2D9] text-center">
+            <MapPin className="w-10 h-10 text-[#52545B]/50 mx-auto mb-3" />
             <h2 className="font-serif text-xl text-[#0B0B0B] mb-2">No Saved Addresses</h2>
-            <p className="text-xs text-[#7A6E64] font-sans mb-6">
+            <p className="text-xs text-[#52545B] font-sans mb-6">
               Add your home or office address for fast, one-click checkout.
             </p>
             <button
               onClick={() => setIsModalOpen(true)}
-              className="px-6 py-2.5 rounded-full bg-[#5B0F18] text-white text-xs font-semibold hover:bg-[#741522]"
+              className="px-6 py-2.5 rounded-full bg-[#08090B] text-white text-xs font-semibold hover:bg-[#181A20]"
             >
               Add Your First Address
             </button>
@@ -169,7 +169,7 @@ export default function AddressesPage() {
             {addresses.map((addr) => (
               <div
                 key={addr.id}
-                className={`p-5 rounded-2xl bg-white border transition-all relative flex flex-col justify-between ${addr.isDefault ? 'border-[#5B0F18] shadow-sm' : 'border-[#E6D9C9]'
+                className={`p-5 rounded-2xl bg-white border transition-all relative flex flex-col justify-between ${addr.isDefault ? 'border-[#08090B] shadow-sm' : 'border-[#E5E2D9]'
                   }`}
               >
                 <div>
@@ -178,31 +178,31 @@ export default function AddressesPage() {
                       {addr.fullName}
                     </strong>
                     {addr.isDefault && (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#5B0F18] text-white uppercase">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#08090B] text-white uppercase">
                         DEFAULT
                       </span>
                     )}
                   </div>
-                  <p className="text-xs font-mono text-[#5B0F18] mb-2 font-semibold">
+                  <p className="text-xs font-mono text-[#08090B] mb-2 font-semibold">
                     +91 {addr.phone}
                   </p>
-                  <p className="text-xs text-[#7A6E64] font-sans leading-relaxed">
+                  <p className="text-xs text-[#52545B] font-sans leading-relaxed">
                     {addr.houseBuilding}, {addr.streetLocality}
                     <br />
                     {addr.city}, {addr.state} — <strong>{addr.pinCode}</strong>
                   </p>
                   {addr.deliveryInstructions && (
-                    <p className="mt-2 text-[11px] text-[#8B8178] italic">
+                    <p className="mt-2 text-[11px] text-[#52545B] italic">
                       Note: {addr.deliveryInstructions}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#E6D9C9]/60 flex items-center justify-between text-xs font-sans">
+                <div className="mt-4 pt-3 border-t border-[#E5E2D9]/60 flex items-center justify-between text-xs font-sans">
                   {!addr.isDefault && (
                     <button
                       onClick={() => handleSetDefault(addr.id)}
-                      className="text-[#5B0F18] font-semibold hover:underline"
+                      className="text-[#08090B] font-semibold hover:underline"
                     >
                       Set as Default
                     </button>
@@ -224,14 +224,14 @@ export default function AddressesPage() {
         {/* Create Address Modal */}
         {isModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <div className="w-full max-w-lg bg-white rounded-3xl border border-[#E6D9C9] shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#E6D9C9]">
+            <div className="w-full max-w-lg bg-white rounded-3xl border border-[#E5E2D9] shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#E5E2D9]">
                 <h2 className="font-serif text-xl font-medium text-[#0B0B0B]">
                   Add Delivery Address
                 </h2>
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="p-1 text-[#8B8178] hover:text-[#0B0B0B]"
+                  className="p-1 text-[#52545B] hover:text-[#0B0B0B]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -245,7 +245,7 @@ export default function AddressesPage() {
                     required
                     value={form.fullName}
                     onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                    className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl px-3.5 py-2.5 text-sm"
+                    className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
@@ -260,7 +260,7 @@ export default function AddressesPage() {
                       setForm({ ...form, phone: e.target.value.replace(/\D/g, '') })
                     }
                     placeholder="98765 43210"
-                    className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl px-3.5 py-2.5 text-sm"
+                    className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
@@ -275,7 +275,7 @@ export default function AddressesPage() {
                       setForm({ ...form, pinCode: e.target.value.replace(/\D/g, '') })
                     }
                     placeholder="6-digit PIN"
-                    className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl px-3.5 py-2.5 text-sm"
+                    className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
@@ -286,7 +286,7 @@ export default function AddressesPage() {
                     required
                     value={form.houseBuilding}
                     onChange={(e) => setForm({ ...form, houseBuilding: e.target.value })}
-                    className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl px-3.5 py-2.5 text-sm"
+                    className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
@@ -297,7 +297,7 @@ export default function AddressesPage() {
                     required
                     value={form.streetLocality}
                     onChange={(e) => setForm({ ...form, streetLocality: e.target.value })}
-                    className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl px-3.5 py-2.5 text-sm"
+                    className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
@@ -309,7 +309,7 @@ export default function AddressesPage() {
                       required
                       value={form.city}
                       onChange={(e) => setForm({ ...form, city: e.target.value })}
-                      className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl px-3.5 py-2.5 text-sm"
+                      className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
@@ -319,7 +319,7 @@ export default function AddressesPage() {
                       required
                       value={form.state}
                       onChange={(e) => setForm({ ...form, state: e.target.value })}
-                      className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl px-3.5 py-2.5 text-sm"
+                      className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl px-3.5 py-2.5 text-sm"
                     />
                   </div>
                 </div>
@@ -333,7 +333,7 @@ export default function AddressesPage() {
                       setForm({ ...form, deliveryInstructions: e.target.value })
                     }
                     placeholder="e.g. Call before arrival"
-                    className="w-full bg-[#FAF6F0] border border-[#E6D9C9] rounded-xl px-3.5 py-2.5 text-sm"
+                    className="w-full bg-[#FAF8F3] border border-[#E5E2D9] rounded-xl px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
@@ -343,7 +343,7 @@ export default function AddressesPage() {
                     id="isDefault"
                     checked={form.isDefault}
                     onChange={(e) => setForm({ ...form, isDefault: e.target.checked })}
-                    className="accent-[#5B0F18]"
+                    className="accent-[#08090B]"
                   />
                   <label htmlFor="isDefault" className="cursor-pointer">
                     Make this my default shipping address
@@ -352,7 +352,7 @@ export default function AddressesPage() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-[#5B0F18] text-white font-sans font-semibold text-sm hover:bg-[#741522] mt-4"
+                  className="w-full py-3.5 rounded-xl bg-[#08090B] text-white font-sans font-semibold text-sm hover:bg-[#181A20] mt-4"
                 >
                   Save Address
                 </button>

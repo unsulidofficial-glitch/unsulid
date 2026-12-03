@@ -52,9 +52,9 @@ export const CartDrawer: React.FC = () => {
       />
 
       {/* Slide-Over Architectural Drawer */}
-      <aside className="relative w-full max-w-md bg-[#FBFBFA] text-neutral-950 h-full shadow-2xl border-l border-neutral-200 flex flex-col z-10">
+      <aside className="relative w-full max-w-md bg-[#FAF8F3] text-[#08090B] h-full shadow-2xl border-l border-[#08090B]/15 flex flex-col z-10">
         {/* Drawer Header */}
-        <div className="px-6 py-5 bg-white border-b border-neutral-200 flex items-center justify-between">
+        <div className="px-6 py-5 bg-white border-b border-[#08090B]/10 flex items-center justify-between">
           <div>
             <span className="text-[9px] font-sans uppercase tracking-[0.28em] text-neutral-400 block">
               UNSULID® MAISON
@@ -216,15 +216,16 @@ export const CartDrawer: React.FC = () => {
               <Link
                 href="/checkout"
                 onClick={closeCartDrawer}
-                className="w-full py-3.5 bg-neutral-950 text-white text-center text-[11px] font-sans uppercase tracking-[0.22em] font-medium hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] text-center text-[11px] font-mono uppercase tracking-[0.18em] font-semibold hover:bg-[#17191E] transition-colors flex items-center justify-center gap-2"
               >
-                <span>Proceed to Checkout</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+                <span>Buy Now • Checkout</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#CDF22B]" />
               </Link>
               <Link
                 href="/cart"
                 onClick={closeCartDrawer}
-                className="w-full py-3 border border-neutral-300 bg-white text-neutral-900 text-center text-[11px] font-sans uppercase tracking-[0.2em] font-medium hover:border-black transition-colors"
+                className="w-full py-3 rounded-full border border-[#08090B]/25 bg-white text-[#08090B] text-center text-[11px] font-mono uppercase tracking-[0.18em] font-semibold hover:border-[#08090B] transition-colors"
               >
                 View Full Bag
               </Link>

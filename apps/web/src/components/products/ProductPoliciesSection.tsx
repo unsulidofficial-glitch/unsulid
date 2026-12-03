@@ -63,7 +63,7 @@ export const ProductPoliciesSection: React.FC<ProductPoliciesSectionProps> = ({
                     'w-9 h-9 border flex items-center justify-center mb-4',
                     isDark
                       ? 'bg-neutral-900 border-neutral-800 text-neutral-300'
-                      : 'bg-[#FBFBFA] border-neutral-200 text-neutral-900'
+                      : 'bg-[#FAF8F3] border-neutral-200 text-neutral-900'
                   )}
                 >
                   <Icon className="w-4 h-4 stroke-[1.5]" />

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowRight, ShoppingBag, Check } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import { useCart } from '@/context/CartContext';
@@ -74,6 +75,7 @@ export interface BestsellersSectionProps {
 
 export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ className }) => {
   const { addToCart } = useCart();
+  const router = useRouter();
   const [addedSlug, setAddedSlug] = useState<string | null>(null);
 
   const handleAddToCart = (product: BestsellerProduct) => {
@@ -91,6 +93,19 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
     setTimeout(() => {
       setAddedSlug(null);
     }, 2000);
+  };
+
+  const handleBuyNow = (product: BestsellerProduct) => {
+    addToCart({
+      slug: product.slug,
+      name: product.name,
+      category: product.subtitle,
+      image: product.image,
+      size: '50ml',
+      quantity: 1,
+      pricePlaceholder: `₹${product.price.toLocaleString('en-IN')}`,
+    });
+    router.push('/checkout');
   };
 
   return (
@@ -213,34 +228,36 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 mt-1">
-                    <Link
-                      href={product.href}
-                      className="w-full py-3 border border-neutral-300 text-center text-[11px] font-sans uppercase tracking-[0.18em] font-medium text-neutral-900 hover:border-black transition-colors"
-                    >
-                      Inspect Flacon
-                    </Link>
-
                     <button
                       type="button"
                       onClick={() => handleAddToCart(product)}
                       className={cn(
-                        'w-full py-3 text-center text-[11px] font-sans uppercase tracking-[0.18em] font-medium text-white transition-all flex items-center justify-center gap-1.5',
+                        'w-full py-3 rounded-full border text-center text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer',
                         isAdded
-                          ? 'bg-neutral-800'
-                          : 'bg-neutral-950 hover:bg-neutral-800'
+                          ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
+                          : 'border-[#08090B]/25 text-[#08090B] hover:border-[#08090B]'
                       )}
                     >
                       {isAdded ? (
                         <>
                           <Check className="w-3.5 h-3.5" />
-                          <span>Reserved</span>
+                          <span>Added</span>
                         </>
                       ) : (
                         <>
                           <ShoppingBag className="w-3.5 h-3.5" />
-                          <span>Add to Bag</span>
+                          <span>Add to Cart</span>
                         </>
                       )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleBuyNow(product)}
+                      className="w-full py-3 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#181A20] text-center text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <span>Buy Now</span>
+                      <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
                     </button>
                   </div>
                 </div>

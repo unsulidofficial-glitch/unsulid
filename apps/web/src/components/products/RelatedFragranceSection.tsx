@@ -47,7 +47,7 @@ export const RelatedFragranceSection: React.FC<RelatedFragranceSectionProps> = (
             'max-w-4xl mx-auto border overflow-hidden p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center',
             isDark
               ? 'bg-neutral-900/60 border-neutral-800'
-              : 'bg-[#FBFBFA] border-neutral-200'
+              : 'bg-[#FAF8F3] border-neutral-200'
           )}
         >
           <div className="md:col-span-5 relative">

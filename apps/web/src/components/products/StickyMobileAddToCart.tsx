@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { ShoppingBag, Check } from 'lucide-react';
 import { ProductDetailData } from '@/data/products';
 import { useCart } from '@/context/CartContext';
@@ -15,10 +16,10 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
   const [isVisible, setIsVisible] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
   const { addToCart } = useCart();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show sticky bar once user scrolls past the top hero/purchase panel (~500px)
       setIsVisible(window.scrollY > 480);
     };
 
@@ -41,16 +42,29 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
     setTimeout(() => setIsAdded(false), 2000);
   };
 
+  const handleBuyNow = () => {
+    addToCart({
+      slug: product.slug,
+      name: product.name,
+      category: product.category,
+      image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
+      size: product.availableSizes[0] || '50 ml Eau de Parfum',
+      quantity: 1,
+      pricePlaceholder: product.pricePlaceholder,
+    });
+    router.push('/checkout');
+  };
+
   if (!isVisible) return null;
 
   return (
     <div
       aria-label="Quick purchase bar"
-      className="lg:hidden fixed bottom-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-4 py-2.5 shadow-[0_-4px_15px_rgba(0,0,0,0.06)] animate-in slide-in-from-bottom-2 duration-200"
+      className="lg:hidden fixed bottom-16 left-0 right-0 z-40 bg-[#FAF8F3]/95 backdrop-blur-md border-t border-[#08090B]/15 px-4 py-2.5 shadow-[0_-4px_20px_rgba(8,9,11,0.08)] animate-in slide-in-from-bottom-2 duration-200"
     >
-      <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="relative w-10 h-12 overflow-hidden bg-neutral-100 shrink-0 border border-neutral-200">
+      <div className="flex items-center justify-between gap-2.5 max-w-md mx-auto">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="relative w-10 h-11 rounded-lg overflow-hidden bg-[#08090B] shrink-0 border border-[#08090B]/15">
             <Image
               src={product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg'}
               alt={product.name}
@@ -59,41 +73,42 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
             />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="font-serif text-sm font-normal text-neutral-950 truncate">
+            <span className="font-serif text-sm font-semibold text-[#08090B] truncate">
               {product.name}
             </span>
-            <span className="text-[10px] text-neutral-500 font-sans">
-              {product.pricePlaceholder} • 50ml Extrait
+            <span className="text-[10px] text-[#08090B]/60 font-mono">
+              {product.pricePlaceholder}
             </span>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleAdd}
-          className={cn(
-            'py-2.5 px-5 text-[10px] font-sans font-medium tracking-[0.2em] uppercase transition-colors flex items-center gap-1.5 shrink-0 select-none',
-            isAdded
-              ? 'bg-neutral-800 text-white'
-              : 'bg-neutral-950 text-white hover:bg-neutral-800'
-          )}
-        >
-          {isAdded ? (
-            <>
-              <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span>Added</span>
-            </>
-          ) : (
-            <>
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Add to Bag</span>
-            </>
-          )}
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleAdd}
+            className={cn(
+              'py-2.5 px-3 rounded-full border text-[10px] font-mono font-semibold uppercase tracking-wider flex items-center gap-1',
+              isAdded
+                ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
+                : 'bg-white text-[#08090B] border-[#08090B]/30'
+            )}
+          >
+            {isAdded ? <Check className="w-3 h-3" /> : <ShoppingBag className="w-3 h-3" />}
+            <span>{isAdded ? 'Added' : 'Cart'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleBuyNow}
+            className="py-2.5 px-4 rounded-full bg-[#08090B] text-[#FAF8F3] text-[10px] font-mono font-semibold uppercase tracking-wider flex items-center gap-1.5"
+          >
+            <span>Buy Now</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#CDF22B]" />
+          </button>
+        </div>
       </div>
     </div>
   );
 };
 
 export default StickyMobileAddToCart;
-

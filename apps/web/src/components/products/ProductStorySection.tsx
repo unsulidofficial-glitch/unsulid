@@ -95,7 +95,7 @@ export const ProductStorySection: React.FC<ProductStorySectionProps> = ({
                 'relative p-6 border flex items-start gap-3.5 italic font-serif text-base sm:text-lg leading-snug',
                 isBlack
                   ? 'bg-neutral-900/60 border-neutral-800 text-neutral-200'
-                  : 'bg-[#FBFBFA] border-neutral-200 text-neutral-900'
+                  : 'bg-[#FAF8F3] border-neutral-200 text-neutral-900'
               )}
             >
               <Quote className="w-5 h-5 shrink-0 opacity-40 mt-0.5" />

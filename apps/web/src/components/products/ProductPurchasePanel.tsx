@@ -64,18 +64,18 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
       quantity,
       pricePlaceholder: product.pricePlaceholder,
     });
-    router.push('/cart');
+    router.push('/checkout');
   };
 
   return (
-    <div className={cn('flex flex-col text-left w-full bg-white border border-neutral-200 p-6 sm:p-8', className)}>
+    <div className={cn('flex flex-col text-left w-full bg-white rounded-3xl border border-[#08090B]/15 p-6 sm:p-8 shadow-[0_12px_40px_rgba(8,9,11,0.06)]', className)}>
       {/* Brand & Badge Top Header */}
       <div className="flex items-center justify-between gap-3 mb-3">
         <span className="text-[10px] font-sans uppercase tracking-[0.28em] text-neutral-400 font-medium">
           {product.brand}® HAUTE PARFUMERIE
         </span>
 
-        <span className="px-2.5 py-1 text-[9px] font-sans font-semibold tracking-[0.22em] uppercase border border-neutral-200 bg-[#FBFBFA] text-neutral-700">
+        <span className="px-2.5 py-1 text-[9px] font-sans font-semibold tracking-[0.22em] uppercase border border-neutral-200 bg-[#FAF8F3] text-neutral-700">
           {product.badge}
         </span>
       </div>
@@ -104,7 +104,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
           {product.occasions.map((occ) => (
             <span
               key={occ}
-              className="px-3 py-1 text-[10px] font-sans uppercase tracking-[0.14em] font-medium bg-[#FBFBFA] text-neutral-700 border border-neutral-200"
+              className="px-3 py-1 text-[10px] font-sans uppercase tracking-[0.14em] font-medium bg-[#FAF8F3] text-neutral-700 border border-neutral-200"
             >
               {occ}
             </span>
@@ -135,7 +135,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
               className={cn(
                 'flex-1 py-3.5 px-4 text-xs font-sans font-medium border transition-all flex items-center justify-between',
                 selectedSize === size
-                  ? 'border-neutral-950 bg-[#FBFBFA] text-neutral-950'
+                  ? 'border-neutral-950 bg-[#FAF8F3] text-neutral-950'
                   : 'border-neutral-200 bg-white text-neutral-500 hover:border-neutral-950'
               )}
             >
@@ -158,7 +158,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             ₹{product.originalPrice.toLocaleString('en-IN')}
           </span>
         )}
-        <span className="text-[10px] uppercase tracking-[0.18em] text-neutral-700 bg-[#FBFBFA] border border-neutral-200 px-2.5 py-1 font-sans font-medium">
+        <span className="text-[10px] uppercase tracking-[0.18em] text-neutral-700 bg-[#FAF8F3] border border-neutral-200 px-2.5 py-1 font-sans font-medium">
           Complimentary Courier
         </span>
       </div>
@@ -193,27 +193,27 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             </button>
           </div>
 
-          {/* Primary Add to Bag Button */}
+          {/* Primary Add to Cart Button */}
           <button
             type="button"
             onClick={handleAddToCart}
             disabled={isAdding}
             className={cn(
-              'flex-1 py-3.5 px-6 text-[11px] font-sans font-medium tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer',
+              'flex-1 py-3.5 px-6 rounded-full border text-[11px] font-mono font-semibold tracking-[0.18em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer',
               isAdded
-                ? 'bg-neutral-800 text-white'
-                : 'bg-neutral-950 text-white hover:bg-neutral-800'
+                ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
+                : 'bg-[#FAF8F3] text-[#08090B] border-[#08090B] hover:bg-[#08090B] hover:text-[#FAF8F3]'
             )}
           >
             {isAdded ? (
               <>
                 <Check className="w-4 h-4" />
-                <span>Reserved in Bag</span>
+                <span>Added to Cart</span>
               </>
             ) : (
               <>
                 <ShoppingBag className="w-4 h-4" />
-                <span>{isAdding ? 'Adding...' : 'Add to Bag'}</span>
+                <span>{isAdding ? 'Adding...' : 'Add to Cart'}</span>
               </>
             )}
           </button>
@@ -224,24 +224,25 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             onClick={() => toggleWishlist(product.slug)}
             aria-label={isFav ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
             className={cn(
-              'w-12 h-12 border border-neutral-300 flex items-center justify-center transition-colors shrink-0',
+              'w-12 h-12 rounded-full border border-[#08090B]/20 flex items-center justify-center transition-colors shrink-0',
               isFav
-                ? 'bg-neutral-950 text-white border-neutral-950'
-                : 'bg-white text-neutral-700 hover:text-black hover:border-black'
+                ? 'bg-[#08090B] text-[#CDF22B] border-[#08090B]'
+                : 'bg-[#FAF8F3] text-[#08090B] hover:border-[#08090B]'
             )}
           >
-            <Heart className={cn('w-4 h-4', isFav && 'fill-current text-white')} />
+            <Heart className={cn('w-4 h-4', isFav && 'fill-current')} />
           </button>
         </div>
 
-        {/* Buy Now / Direct Checkout Button */}
+        {/* Buy Now — Direct Checkout CTA */}
         <button
           type="button"
           onClick={handleBuyNow}
-          className="w-full py-3.5 px-6 border border-neutral-950 bg-white text-neutral-950 hover:bg-neutral-950 hover:text-white text-[11px] font-sans font-medium tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer"
+          className="w-full py-4 px-6 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[11px] font-mono font-semibold tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center gap-2.5 select-none cursor-pointer shadow-lg"
         >
-          <span>Acquire Now • Immediate Dispatch</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#CDF22B]" />
+          <span>Buy Now • Direct Checkout</span>
+          <ArrowRight className="w-3.5 h-3.5 text-[#CDF22B]" />
         </button>
       </div>
 

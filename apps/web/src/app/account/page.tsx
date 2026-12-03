@@ -55,8 +55,8 @@ export default function AccountPage() {
 
   if (isLoading) {
     return (
-      <div className="py-20 bg-[#FAF6F0] min-h-[60vh] flex items-center justify-center">
-        <p className="font-sans text-xs uppercase tracking-widest text-[#8B8178]">
+      <div className="py-20 bg-[#FAF8F3] min-h-[60vh] flex items-center justify-center">
+        <p className="font-sans text-xs uppercase tracking-widest text-[#52545B]">
           Loading Your Account...
         </p>
       </div>
@@ -65,17 +65,17 @@ export default function AccountPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="py-20 bg-[#FAF6F0] min-h-[65vh] flex items-center justify-center">
+      <div className="py-20 bg-[#FAF8F3] min-h-[65vh] flex items-center justify-center">
         <Container className="text-center max-w-md mx-auto">
-          <div className="bg-white rounded-3xl border border-[#E6D9C9] p-8 shadow-sm">
-            <div className="w-16 h-16 rounded-full bg-[#5B0F18]/10 text-[#5B0F18] flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white rounded-3xl border border-[#E5E2D9] p-8 shadow-sm">
+            <div className="w-16 h-16 rounded-full bg-[#08090B]/10 text-[#08090B] flex items-center justify-center mx-auto mb-4">
               <UserIcon className="w-8 h-8" />
             </div>
-            <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#C6A15B] font-bold block mb-1">
+            <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#08090B] font-bold block mb-1">
               UNSULID® CONCIERGE
             </span>
             <h1 className="font-serif text-3xl text-[#0B0B0B] mb-2">Member Account</h1>
-            <p className="text-xs text-[#8B8178] font-sans mb-6 leading-relaxed">
+            <p className="text-xs text-[#52545B] font-sans mb-6 leading-relaxed">
               Continue with your Google account to manage your profile, saved delivery addresses,
               and fragrance orders.
             </p>
@@ -97,7 +97,7 @@ export default function AccountPage() {
                 const started = await signInWithGoogle('/account');
                 if (!started) setSigningIn(false);
               }}
-              className="w-full py-3.5 px-6 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] text-sm font-sans font-semibold hover:border-[#5B0F18] transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-xl bg-white border border-[#D5C7B7] text-[#0B0B0B] text-sm font-sans font-semibold hover:border-[#08090B] transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               <GoogleLogo className="w-5 h-5" />
               <span>{signingIn ? 'Connecting to Google...' : 'Continue with Google'}</span>
@@ -106,7 +106,7 @@ export default function AccountPage() {
             <button
               type="button"
               onClick={() => openAuthModal('/account')}
-              className="mt-3 text-xs font-sans text-[#8B8178] hover:text-[#5B0F18] underline"
+              className="mt-3 text-xs font-sans text-[#52545B] hover:text-[#08090B] underline"
             >
               Open sign-in dialog
             </button>
@@ -117,7 +117,7 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="py-10 lg:py-16 bg-[#FAF6F0] min-h-screen text-[#0B0B0B]">
+    <div className="py-10 lg:py-16 bg-[#FAF8F3] min-h-screen text-[#0B0B0B]">
       <Container>
         {authSuccess && (
           <div className="mb-6 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-sans flex items-center gap-2">
@@ -127,39 +127,39 @@ export default function AccountPage() {
         )}
 
         {/* Welcome Header */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E2D9] shadow-sm mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             {user?.avatarUrl ? (
               <img
                 src={user.avatarUrl}
                 alt={user.name || 'Customer Avatar'}
                 referrerPolicy="no-referrer"
-                className="w-16 h-16 rounded-full object-cover border-2 border-[#C6A15B] shadow-md shrink-0"
+                className="w-16 h-16 rounded-full object-cover border-2 border-[#08090B] shadow-md shrink-0"
               />
             ) : (
-              <div className="w-16 h-16 rounded-full bg-[#5B0F18] text-[#C6A15B] flex items-center justify-center font-serif text-2xl font-bold shadow-md shrink-0">
+              <div className="w-16 h-16 rounded-full bg-[#08090B] text-[#08090B] flex items-center justify-center font-serif text-2xl font-bold shadow-md shrink-0">
                 {(user?.name ? user.name[0] : user?.email ? user.email[0] : 'U').toUpperCase()}
               </div>
             )}
             <div>
-              <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#C6A15B] font-bold block mb-0.5">
+              <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#08090B] font-bold block mb-0.5">
                 PRIVILEGED CLIENT
               </span>
               <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#0B0B0B]">
                 {user?.name || 'Fragrance Enthusiast'}
               </h1>
-              <div className="text-xs font-sans text-[#8B8178] mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <div className="text-xs font-sans text-[#52545B] mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                 {user?.email && <span className="font-mono">{user.email}</span>}
                 {user?.phone && (
-                  <span className="inline-flex items-center gap-1 font-mono text-[#5B0F18]">
+                  <span className="inline-flex items-center gap-1 font-mono text-[#08090B]">
                     <Phone className="w-3 h-3" />
                     {user.phone}
                   </span>
                 )}
               </div>
               {(user?.address || user?.city || user?.state || user?.pinCode) && (
-                <p className="text-xs font-sans text-[#7A6E64] mt-1.5 flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#C6A15B] shrink-0" />
+                <p className="text-xs font-sans text-[#52545B] mt-1.5 flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#08090B] shrink-0" />
                   <span>
                     {[user.address, user.city, user.state].filter(Boolean).join(', ')}
                     {user.pinCode ? ` — ${user.pinCode}` : ''}
@@ -171,7 +171,7 @@ export default function AccountPage() {
 
           <button
             onClick={() => logout()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#D5C7B7] text-xs font-sans font-semibold text-[#8B8178] hover:text-red-700 hover:border-red-300 transition-colors self-start sm:self-center"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#D5C7B7] text-xs font-sans font-semibold text-[#52545B] hover:text-red-700 hover:border-red-300 transition-colors self-start sm:self-center"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Logout</span>
@@ -182,19 +182,19 @@ export default function AccountPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
           <Link
             href="/account/orders"
-            className="p-6 rounded-2xl bg-white border border-[#E6D9C9] shadow-sm hover:shadow-md hover:border-[#5B0F18] transition-all group block"
+            className="p-6 rounded-2xl bg-white border border-[#E5E2D9] shadow-sm hover:shadow-md hover:border-[#08090B] transition-all group block"
           >
-            <div className="w-12 h-12 rounded-xl bg-[#5B0F18]/10 text-[#5B0F18] flex items-center justify-center mb-4 group-hover:bg-[#5B0F18] group-hover:text-white transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-[#08090B]/10 text-[#08090B] flex items-center justify-center mb-4 group-hover:bg-[#08090B] group-hover:text-white transition-colors">
               <Package className="w-6 h-6 stroke-[1.5]" />
             </div>
-            <h2 className="font-serif text-xl font-medium text-[#0B0B0B] group-hover:text-[#5B0F18] transition-colors">
+            <h2 className="font-serif text-xl font-medium text-[#0B0B0B] group-hover:text-[#08090B] transition-colors">
               Orders &amp; Shipments
             </h2>
-            <p className="text-xs text-[#8B8178] font-sans mt-1">
+            <p className="text-xs text-[#52545B] font-sans mt-1">
               {orders.length} {orders.length === 1 ? 'order placed' : 'orders placed'} • Track
               Surat dispatches
             </p>
-            <div className="mt-4 flex items-center gap-1 text-xs font-sans font-semibold text-[#5B0F18]">
+            <div className="mt-4 flex items-center gap-1 text-xs font-sans font-semibold text-[#08090B]">
               <span>View History</span>
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </div>
@@ -202,19 +202,19 @@ export default function AccountPage() {
 
           <Link
             href="/account/addresses"
-            className="p-6 rounded-2xl bg-white border border-[#E6D9C9] shadow-sm hover:shadow-md hover:border-[#5B0F18] transition-all group block"
+            className="p-6 rounded-2xl bg-white border border-[#E5E2D9] shadow-sm hover:shadow-md hover:border-[#08090B] transition-all group block"
           >
-            <div className="w-12 h-12 rounded-xl bg-[#5B0F18]/10 text-[#5B0F18] flex items-center justify-center mb-4 group-hover:bg-[#5B0F18] group-hover:text-white transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-[#08090B]/10 text-[#08090B] flex items-center justify-center mb-4 group-hover:bg-[#08090B] group-hover:text-white transition-colors">
               <MapPin className="w-6 h-6 stroke-[1.5]" />
             </div>
-            <h2 className="font-serif text-xl font-medium text-[#0B0B0B] group-hover:text-[#5B0F18] transition-colors">
+            <h2 className="font-serif text-xl font-medium text-[#0B0B0B] group-hover:text-[#08090B] transition-colors">
               Delivery Addresses
             </h2>
-            <p className="text-xs text-[#8B8178] font-sans mt-1">
+            <p className="text-xs text-[#52545B] font-sans mt-1">
               {addresses.length} saved {addresses.length === 1 ? 'location' : 'locations'} for fast
               checkout
             </p>
-            <div className="mt-4 flex items-center gap-1 text-xs font-sans font-semibold text-[#5B0F18]">
+            <div className="mt-4 flex items-center gap-1 text-xs font-sans font-semibold text-[#08090B]">
               <span>Manage Addresses</span>
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </div>
@@ -222,18 +222,18 @@ export default function AccountPage() {
 
           <Link
             href="/account/profile"
-            className="p-6 rounded-2xl bg-white border border-[#E6D9C9] shadow-sm hover:shadow-md hover:border-[#5B0F18] transition-all group block"
+            className="p-6 rounded-2xl bg-white border border-[#E5E2D9] shadow-sm hover:shadow-md hover:border-[#08090B] transition-all group block"
           >
-            <div className="w-12 h-12 rounded-xl bg-[#5B0F18]/10 text-[#5B0F18] flex items-center justify-center mb-4 group-hover:bg-[#5B0F18] group-hover:text-white transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-[#08090B]/10 text-[#08090B] flex items-center justify-center mb-4 group-hover:bg-[#08090B] group-hover:text-white transition-colors">
               <UserIcon className="w-6 h-6 stroke-[1.5]" />
             </div>
-            <h2 className="font-serif text-xl font-medium text-[#0B0B0B] group-hover:text-[#5B0F18] transition-colors">
+            <h2 className="font-serif text-xl font-medium text-[#0B0B0B] group-hover:text-[#08090B] transition-colors">
               My Profile
             </h2>
-            <p className="text-xs text-[#8B8178] font-sans mt-1">
+            <p className="text-xs text-[#52545B] font-sans mt-1">
               View Google profile &amp; edit mobile number, address, city, state, and PIN code
             </p>
-            <div className="mt-4 flex items-center gap-1 text-xs font-sans font-semibold text-[#5B0F18]">
+            <div className="mt-4 flex items-center gap-1 text-xs font-sans font-semibold text-[#08090B]">
               <span>Edit Profile</span>
               <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </div>
@@ -241,13 +241,13 @@ export default function AccountPage() {
         </div>
 
         {/* Recent Orders Section */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6D9C9] shadow-sm">
-          <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#E6D9C9]">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E5E2D9] shadow-sm">
+          <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#E5E2D9]">
             <h2 className="font-serif text-2xl text-[#0B0B0B] font-medium">Recent Orders</h2>
             {orders.length > 0 && (
               <Link
                 href="/account/orders"
-                className="text-xs font-sans font-semibold text-[#5B0F18] hover:underline"
+                className="text-xs font-sans font-semibold text-[#08090B] hover:underline"
               >
                 View All ({orders.length}) →
               </Link>
@@ -256,13 +256,13 @@ export default function AccountPage() {
 
           {orders.length === 0 ? (
             <div className="text-center py-10">
-              <Clock className="w-10 h-10 text-[#8B8178]/50 mx-auto mb-3" />
-              <p className="text-sm font-sans text-[#7A6E64] mb-4">
+              <Clock className="w-10 h-10 text-[#52545B]/50 mx-auto mb-3" />
+              <p className="text-sm font-sans text-[#52545B] mb-4">
                 You have not placed any orders yet.
               </p>
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#5B0F18] text-[#F8F1E7] text-xs font-semibold hover:bg-[#741522] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#08090B] text-[#FAF8F3] text-xs font-semibold hover:bg-[#181A20] transition-colors"
               >
                 <span>Browse Fragrances</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -273,18 +273,18 @@ export default function AccountPage() {
               {orders.slice(0, 3).map((ord) => (
                 <div
                   key={ord.id}
-                  className="p-4 rounded-xl border border-[#E6D9C9] bg-[#FAF6F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-sans"
+                  className="p-4 rounded-xl border border-[#E5E2D9] bg-[#FAF8F3] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-sans"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <strong className="text-sm font-serif text-[#0B0B0B]">
                         {ord.orderNumber}
                       </strong>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-[#5B0F18] text-white">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-[#08090B] text-white">
                         {ord.orderStatus}
                       </span>
                     </div>
-                    <p className="text-[#8B8178]">
+                    <p className="text-[#52545B]">
                       Placed on{' '}
                       {new Date(ord.createdAt).toLocaleDateString('en-IN', {
                         day: 'numeric',
@@ -296,12 +296,12 @@ export default function AccountPage() {
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-4">
-                    <span className="font-serif text-base font-bold text-[#5B0F18]">
+                    <span className="font-serif text-base font-bold text-[#08090B]">
                       ₹{ord.grandTotal.toLocaleString('en-IN')}
                     </span>
                     <Link
                       href={`/account/orders/${ord.id}`}
-                      className="px-4 py-2 rounded-full bg-[#5B0F18] text-white text-xs font-semibold hover:bg-[#741522] transition-colors"
+                      className="px-4 py-2 rounded-full bg-[#08090B] text-white text-xs font-semibold hover:bg-[#181A20] transition-colors"
                     >
                       Track Order →
                     </Link>

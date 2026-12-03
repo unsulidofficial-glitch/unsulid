@@ -79,7 +79,7 @@ export default function CollectionsPage() {
             <Link
               key={col.slug}
               href={`/collections/${col.slug}`}
-              className="group relative flex flex-col bg-white rounded-3xl overflow-hidden border border-[#E6D9C9] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              className="group relative flex flex-col bg-white rounded-3xl overflow-hidden border border-[#E5E2D9] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               {/* Image banner */}
               <div className="relative w-full aspect-[16/9] sm:aspect-[2/1] overflow-hidden bg-brand-burgundy">
@@ -91,7 +91,7 @@ export default function CollectionsPage() {
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <span className="absolute top-4 right-4 bg-[#5B0F18] text-[#F8F1E7] text-[10px] font-sans font-semibold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
+                <span className="absolute top-4 right-4 bg-[#08090B] text-[#FAF8F3] text-[10px] font-sans font-semibold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
                   {col.tag}
                 </span>
               </div>
@@ -99,30 +99,30 @@ export default function CollectionsPage() {
               {/* Text content */}
               <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                 <div>
-                  <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#C6A15B] font-semibold block mb-1.5">
+                  <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#08090B] font-semibold block mb-1.5">
                     {col.subtitle}
                   </span>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-[#0B0B0B] font-normal mb-3 group-hover:text-[#5B0F18] transition-colors">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-[#0B0B0B] font-normal mb-3 group-hover:text-[#08090B] transition-colors">
                     {col.title}
                   </h2>
-                  <p className="font-sans text-xs sm:text-sm text-[#7A6E64] leading-relaxed mb-6">
+                  <p className="font-sans text-xs sm:text-sm text-[#52545B] leading-relaxed mb-6">
                     {col.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#E6D9C9] flex items-center justify-between">
+                <div className="pt-4 border-t border-[#E5E2D9] flex items-center justify-between">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {col.featuredPerfumes.map((p, idx) => (
                       <span
                         key={idx}
-                        className="text-[10px] font-sans font-medium bg-[#F8F1E7] text-[#5B0F18] px-2.5 py-1 rounded-full"
+                        className="text-[10px] font-sans font-medium bg-[#FAF8F3] text-[#08090B] px-2.5 py-1 rounded-full"
                       >
                         {p}
                       </span>
                     ))}
                   </div>
 
-                  <span className="inline-flex items-center gap-1 text-xs font-sans font-semibold text-[#5B0F18] group-hover:translate-x-1 transition-transform">
+                  <span className="inline-flex items-center gap-1 text-xs font-sans font-semibold text-[#08090B] group-hover:translate-x-1 transition-transform">
                     <span>Explore</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>

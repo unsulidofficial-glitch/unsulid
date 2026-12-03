@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Heart, ArrowUpRight } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Heart, ShoppingBag, Check, ArrowUpRight } from 'lucide-react';
 import { Product } from '@/types/product';
+import { useCart } from '@/context/CartContext';
 import ProductImage from './ProductImage';
 import ProductBadge from './ProductBadge';
 import ProductPrice from './ProductPrice';
@@ -21,6 +23,36 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onWishlistToggle,
 }) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const [isAdded, setIsAdded] = useState(false);
+  const { addToCart } = useCart();
+  const router = useRouter();
+
+  const handleAddToCart = () => {
+    addToCart({
+      slug: product.slug,
+      name: product.name,
+      category: product.category,
+      image: product.image,
+      size: '50ml',
+      quantity: 1,
+      pricePlaceholder: product.pricePlaceholder || `₹${product.price}`,
+    });
+    setIsAdded(true);
+    setTimeout(() => setIsAdded(false), 1800);
+  };
+
+  const handleBuyNow = () => {
+    addToCart({
+      slug: product.slug,
+      name: product.name,
+      category: product.category,
+      image: product.image,
+      size: '50ml',
+      quantity: 1,
+      pricePlaceholder: product.pricePlaceholder || `₹${product.price}`,
+    });
+    router.push('/checkout');
+  };
 
   const handleWishlistClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -118,20 +150,45 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {product.description}
         </p>
 
-        {/* Spacer & Bottom Row */}
-        <div className="mt-auto pt-5 flex items-center justify-between border-t border-neutral-100">
-          <ProductPrice
-            price={product.price}
-            placeholder={product.pricePlaceholder || 'Launch Edition'}
-          />
+        {/* Pricing & Dual Buy Now / Add to Cart Actions */}
+        <div className="mt-auto pt-4 border-t border-[#08090B]/10 space-y-3">
+          <div className="flex items-center justify-between">
+            <ProductPrice
+              price={product.price}
+              placeholder={product.pricePlaceholder || 'Launch Edition'}
+            />
+            <Link
+              href={`/product/${product.slug}`}
+              className="text-[10px] font-mono uppercase tracking-wider text-[#08090B]/60 hover:text-[#08090B] underline underline-offset-4"
+            >
+              Details
+            </Link>
+          </div>
 
-          <Link
-            href={`/product/${product.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-sans font-medium tracking-wider text-neutral-900 hover:text-neutral-500 uppercase transition-colors"
-          >
-            <span>{ctaLabel}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className={cn(
+                'py-2.5 rounded-full border text-[10px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer',
+                isAdded
+                  ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
+                  : 'border-[#08090B]/25 text-[#08090B] hover:border-[#08090B]'
+              )}
+            >
+              {isAdded ? <Check className="w-3 h-3" /> : <ShoppingBag className="w-3 h-3" />}
+              <span>{isAdded ? 'Added' : 'Add to Cart'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleBuyNow}
+              className="py-2.5 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[10px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>Buy Now</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#CDF22B]" />
+            </button>
+          </div>
         </div>
       </div>
     </article>
