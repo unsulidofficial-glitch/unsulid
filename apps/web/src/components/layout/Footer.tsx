@@ -12,7 +12,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
   return (
     <footer
       role="contentinfo"
-      className={cn('w-full bg-[#0A0A0A] text-white border-t border-neutral-800 pt-16 pb-20 md:pb-16', className)}
+      className={cn('w-full bg-[#08090B] text-[#FAF8F3] border-t border-white/10 pt-16 pb-20 md:pb-16', className)}
     >
       <Container>
         {/* Main Footer Grid */}
@@ -32,8 +32,8 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
               An independent fragrance maison dedicated to pure extrait compounding, architectural glass silhouettes, and enduring presence.
             </p>
 
-            <div className="mt-6 flex items-center gap-2 text-[10px] font-sans uppercase tracking-[0.22em] text-neutral-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
+            <div className="mt-6 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#CDF22B]">
+              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
               <span>Extrait de Parfum • 30% Pure Concentration</span>
             </div>
           </div>

@@ -27,8 +27,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    background-color: var(--color-cream);
-    color: var(--color-black);
+    background-color: #060606;
+    color: #FFFFFF;
     max-width: 100%;
     overflow-x: hidden;
   }
@@ -42,17 +42,19 @@
     padding: 0;
     line-height: 1.6;
     position: relative;
+    background-color: #060606;
+    color: #FFFFFF;
   }
 
   /* Custom Selection styling */
   ::selection {
-    background-color: var(--color-black);
-    color: var(--color-white);
+    background-color: #FFFFFF;
+    color: #060606;
   }
 
   /* Accessible focus outlines */
   :focus-visible {
-    outline: 1.5px solid var(--color-black);
+    outline: 1.5px solid #FFFFFF;
     outline-offset: 2px;
   }
 
@@ -61,7 +63,6 @@
     font-family: var(--font-heading);
     font-weight: 500;
     letter-spacing: -0.01em;
-    color: var(--color-black);
     line-height: 1.2;
   }
 

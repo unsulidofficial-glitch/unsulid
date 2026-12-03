@@ -66,39 +66,40 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({ classNam
   return (
     <section
       aria-label="Explore Olfactory Families"
-      className={cn('w-full py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#EAEAEA]', className)}
+      className={cn('w-full py-16 sm:py-24 bg-[#FAF8F3] text-[#08090B] border-b border-[#08090B]/10', className)}
     >
       <Container>
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
           <div>
-            <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-2.5">
-              THE OLFACTORY FAMILIES
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal tracking-tight">
-              Curated Fragrance Families.
+            <div className="flex items-center gap-2 mb-2.5">
+              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold">
+                THE OLFACTORY FAMILIES
+              </span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold tracking-tight">
+              Curated Fragrance Families
+              <span className="inline-block w-2 h-2 rounded-full bg-[#CDF22B] ml-1.5" />
             </h2>
           </div>
 
           <Link
             href="/collections"
-            className="inline-flex items-center gap-1.5 text-xs font-sans uppercase tracking-[0.2em] font-medium text-neutral-900 hover:text-neutral-500 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#08090B]/25 text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-[#08090B] hover:bg-[#08090B] hover:text-[#FAF8F3] transition-all"
           >
             <span>Explore All Archives</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* 4 Architectural Accord Cards */}
+        {/* 4 Accord Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
           {olfactoryRealms.map((realm) => (
             <Link
               key={realm.id}
               href={realm.href}
-              className={cn(
-                'group relative p-7 sm:p-8 flex flex-col justify-between border border-neutral-200/80 hover:border-neutral-950 transition-all duration-500 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.02)]',
-                realm.bgTone
-              )}
+              className="group relative p-7 sm:p-8 rounded-3xl flex flex-col justify-between bg-white text-[#08090B] border border-[#08090B]/12 hover:bg-[#08090B] hover:text-[#FAF8F3] transition-all duration-500 shadow-[0_8px_28px_rgba(8,9,11,0.04)]"
             >
               <div>
                 <div className="flex items-center justify-between mb-8">

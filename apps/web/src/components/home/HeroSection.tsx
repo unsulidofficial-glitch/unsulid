@@ -1,7 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import Container from '@/components/ui/Container';
 import { cn } from '@/lib/utils';
 
 export interface HeroSectionProps {
@@ -12,98 +13,102 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
   return (
     <section
       aria-label="Hero Luxury Campaign"
-      className={cn('relative w-full overflow-hidden bg-[#0A0A0A]', className)}
+      className={cn(
+        'relative w-full overflow-hidden bg-[#FAF8F3] text-[#08090B] border-b border-[#08090B]/10',
+        className
+      )}
     >
-      {/* ================================================================
-          FULL-WIDTH CINEMATIC HERO BANNER
-          High-Fashion Studio Marble Photography as Full-Bleed Background
-          ================================================================ */}
-      <div className="relative w-full min-h-[640px] sm:min-h-[720px] lg:min-h-[820px] flex items-center justify-center">
-        {/* Full-Bleed Background Image */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <Image
-            src="/images/banners/hero-quiet-luxury.jpg"
-            alt="UNSULID HIGH CLASS and BLACK Haute Parfumerie Flacons on Travertine"
-            fill
-            priority
-            unoptimized
-            className="object-cover object-center select-none"
-          />
+      <Container className="py-12 sm:py-18 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* LEFT EDITORIAL COLUMN — Soft Ivory + Bold Midnight Black Type + Neon Lime Period */}
+          <div className="lg:col-span-6 flex flex-col items-start text-left">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.26em] text-[#08090B]/70 font-semibold">
+                HAUTE PARFUMERIE • 30% EXTRAIT
+              </span>
+              <span className="w-10 h-[1.5px] bg-[#CDF22B]" />
+            </div>
 
-          {/* Luxury Studio Ambient Vignette Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/40 pointer-events-none" />
-          <div className="absolute inset-0 bg-radial-gradient pointer-events-none" />
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.85rem] text-[#08090B] font-semibold leading-[0.96] tracking-tight mb-6">
+              Scents Without{' '}
+              <span className="block">
+                Limits
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#CDF22B] ml-1.5 align-baseline"
+                />
+              </span>
+            </h1>
+
+            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#08090B]/70 max-w-md leading-relaxed mb-9">
+              Architectural extraits compounded with 30% pure perfume oil. Signature inaugural releases: HIGH CLASS &amp; BLACK.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+              <Link
+                href="/shop"
+                className="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full border border-[#08090B] bg-transparent text-[#08090B] font-mono text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-[#08090B] hover:text-[#FAF8F3] transition-all"
+              >
+                <span>Explore Creations</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+
+              <Link
+                href="/product/black"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-[#17191E] transition-all shadow-lg"
+              >
+                <span>Experience Black</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#CDF22B]" />
+              </Link>
+            </div>
+          </div>
+
+          {/* RIGHT SCULPTURAL FLACON FRAME — Midnight Black Sculpture + Neon Lime Sphere Accent */}
+          <div className="lg:col-span-6 grid grid-cols-12 gap-4 items-center">
+            <div className="col-span-12 sm:col-span-10 relative">
+              <div className="relative aspect-[4/4.2] w-full rounded-[2rem] overflow-hidden bg-[#08090B] border border-[#08090B]/20 shadow-[0_30px_80px_rgba(8,9,11,0.28)]">
+                <div
+                  aria-hidden="true"
+                  className="absolute top-6 right-6 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-[#CDF22B] to-[#98BA10] shadow-[0_0_55px_rgba(205,242,43,0.45)] pointer-events-none z-10 opacity-90"
+                />
+                <Image
+                  src="/images/banners/hero-quiet-luxury.jpg"
+                  alt="UNSULID HIGH CLASS and BLACK Haute Parfumerie Flacons"
+                  fill
+                  priority
+                  unoptimized
+                  className="object-cover object-center select-none relative z-10 mix-blend-lighten opacity-95"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-transparent to-[#08090B]/30 pointer-events-none z-10" />
+
+                <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#08090B]/90 backdrop-blur-md border border-white/15 text-[#FAF8F3]">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#CDF22B]" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
+                      HIGH CLASS • BLACK
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] text-[#CDF22B] font-bold">
+                    30% EXTRAIT
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="hidden sm:flex sm:col-span-2 flex-col items-start gap-2.5 pl-2 border-l border-[#08090B]/15">
+              {['HIGH CLASS', 'BLACK', '30% OIL', 'SURAT LAB'].map((tag) => (
+                <span
+                  key={tag}
+                  className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#08090B]/65 font-semibold"
+                >
+                  {tag}
+                </span>
+              ))}
+              <span className="w-5 h-[2px] bg-[#CDF22B] mt-1" />
+            </div>
+          </div>
         </div>
-
-        {/* Centered Editorial High-Fashion Typography Overlay */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 text-center flex flex-col items-center py-20 sm:py-28">
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 border border-white/20 bg-black/40 backdrop-blur-md rounded-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880]" />
-            <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-white/90 font-medium">
-              UNSULID • HAUTE PARFUMERIE EXTRAORDINAIRE
-            </span>
-          </div>
-
-          {/* Main Cinematic Title */}
-          <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.75rem] text-white font-normal leading-[1.06] tracking-tight mb-6 max-w-4xl text-balance">
-            Scents That Define Your{' '}
-            <span className="italic font-serif font-normal text-[#F5F2EB]">
-              Presence.
-            </span>
-          </h1>
-
-          {/* Hairline Gold/White Accent */}
-          <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#C5A880] to-transparent mb-6" />
-
-          {/* Subtitle / Description */}
-          <p className="font-sans text-xs sm:text-sm lg:text-[15px] text-white/85 max-w-xl mx-auto leading-relaxed mb-10 text-balance">
-            Handcrafted with 30% pure perfume oil for architectural projection, intimate sillage, and enduring elegance. Featuring the inaugural flacons: <strong className="text-white font-medium">HIGH CLASS</strong> &amp; <strong className="text-white font-medium">BLACK</strong>.
-          </p>
-
-          {/* CTAs */}
-          <div className="flex items-center gap-4 flex-wrap justify-center w-full sm:w-auto">
-            <Link
-              href="/product/high-class"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-neutral-950 font-sans text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-100 transition-all select-none shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
-            >
-              <span>Explore High Class</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-
-            <Link
-              href="/product/black"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-black/50 border border-white/40 text-white font-sans text-xs uppercase tracking-[0.2em] font-medium hover:bg-white hover:text-black hover:border-white transition-all select-none backdrop-blur-md shadow-xl hover:-translate-y-0.5"
-            >
-              <span>Experience Black</span>
-            </Link>
-          </div>
-
-          {/* Flacons Snapshot Badge below buttons */}
-          <div className="mt-14 inline-flex items-center gap-4 sm:gap-8 px-6 py-3 bg-black/60 backdrop-blur-md border border-white/15 rounded-none text-white text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.2em]">
-            <span className="flex items-center gap-1.5">
-              <span className="text-[#C5A880]">01</span> HIGH CLASS (Daylight)
-            </span>
-            <span className="w-1 h-1 rounded-full bg-white/30" />
-            <span className="flex items-center gap-1.5">
-              <span className="text-[#C5A880]">02</span> BLACK (Nocturnal)
-            </span>
-            <span className="w-1 h-1 rounded-full bg-white/30" />
-            <span className="hidden sm:inline">30% Extrait Concentration</span>
-          </div>
-        </div>
-
-        {/* Bottom Floating Commitment Strip */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-black/90 to-transparent py-4 px-4 border-t border-white/10 hidden md:block">
-          <div className="max-w-7xl mx-auto flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.22em] text-white/70">
-            <span>30% Extrait Concentration</span>
-            <span>60-Day Slow Glass Maceration</span>
-            <span>Optical-Grade Weighted Glass</span>
-            <span>French Micro-Mist Atomizer</span>
-            <span>Complimentary Courier Across India</span>
-          </div>
-        </div>
-      </div>
+      </Container>
     </section>
   );
 };

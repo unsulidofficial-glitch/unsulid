@@ -138,7 +138,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
     <section
       aria-label="Olfactory Pyramid & Scent Architecture"
       className={cn(
-        'w-full py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#EAEAEA]',
+        'w-full py-16 sm:py-24 bg-[#FAF8F3] text-[#08090B] border-b border-[#08090B]/10',
         className
       )}
     >
@@ -146,20 +146,23 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
         {/* Header + Interactive Mood Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-16">
           <div className="max-w-xl">
-            <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-2.5">
-              OLFACTORY ARCHITECTURE
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] text-neutral-950 font-normal tracking-tight">
-              Deconstruct the Scent.
+            <div className="flex items-center gap-2 mb-2.5">
+              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold">
+                OLFACTORY ARCHITECTURE
+              </span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-[#08090B] font-semibold tracking-tight">
+              Deconstruct the Scent
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
             </h2>
-            <div className="w-10 h-[1px] bg-neutral-300 mt-4 mb-3" />
-            <p className="font-sans text-xs sm:text-sm text-neutral-500 leading-relaxed">
+            <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed mt-3">
               Select a flacon below to inspect its three-act evolution on skin — from the opening mist to the lingering 14-hour dry-down.
             </p>
           </div>
 
           {/* Minimalist Flacon / Mood Toggle */}
-          <div className="inline-flex border border-neutral-200 bg-[#FBFBFA] p-1 self-start lg:self-end">
+          <div className="inline-flex rounded-full border border-[#08090B]/15 bg-white p-1 self-start lg:self-end">
             {(['high-class', 'black'] as FlaconKey[]).map((key) => {
               const item = profiles[key];
               const isSelected = activeKey === key;
@@ -169,16 +172,16 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
                   type="button"
                   onClick={() => setActiveKey(key)}
                   className={cn(
-                    'px-5 sm:px-6 py-3 text-left transition-all duration-300 cursor-pointer',
+                    'px-5 sm:px-6 py-2.5 rounded-full text-left transition-all duration-300 cursor-pointer',
                     isSelected
-                      ? 'bg-neutral-950 text-white shadow-sm'
-                      : 'bg-transparent text-neutral-600 hover:text-black'
+                      ? 'bg-[#08090B] text-[#FAF8F3] shadow-sm font-semibold'
+                      : 'bg-transparent text-[#08090B]/65 hover:text-[#08090B]'
                   )}
                 >
                   <span
                     className={cn(
-                      'text-[8.5px] font-sans uppercase tracking-[0.24em] block',
-                      isSelected ? 'text-neutral-300' : 'text-neutral-400'
+                      'text-[8.5px] font-mono uppercase tracking-[0.22em] block',
+                      isSelected ? 'text-[#CDF22B]' : 'text-[#08090B]/45'
                     )}
                   >
                     {item.code}
@@ -192,10 +195,10 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
           </div>
         </div>
 
-        {/* Interactive Split Grid */}
+        {/* Interactive Split Grid — Balanced Ivory & Midnight Black */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* LEFT: Flacon Portrait & Performance Specs */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#FBFBFA] border border-neutral-200 p-6 sm:p-8">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 p-6 sm:p-8 shadow-[0_12px_40px_rgba(8,9,11,0.06)]">
             <div>
               <div className="relative w-full aspect-[4/4.5] bg-white border border-neutral-150 overflow-hidden mb-6">
                 <Image
@@ -254,7 +257,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
           </div>
 
           {/* RIGHT: Three-Act Olfactory Pyramid */}
-          <div className="lg:col-span-7 flex flex-col justify-between border border-neutral-200 bg-white p-6 sm:p-10">
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-[#08090B]/12 bg-white text-[#08090B] p-6 sm:p-10 shadow-[0_12px_40px_rgba(8,9,11,0.06)]">
             <div>
               <div className="flex items-center justify-between pb-5 mb-6 border-b border-neutral-150">
                 <span className="text-[10px] font-sans uppercase tracking-[0.28em] text-neutral-400 font-medium">

@@ -201,18 +201,19 @@ function ShopContent() {
   };
 
   return (
-    <div className="w-full bg-[#FBFBFA] text-[#0A0A0A] py-12 sm:py-20">
+    <div className="w-full bg-[#FAF8F3] text-[#08090B] py-12 sm:py-20">
       <Container>
         {/* Header Section */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-3 font-sans">
-            THE MAISON CATALOGUE
+          <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold mb-3 font-mono">
+            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+            <span>THE MAISON CATALOGUE</span>
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-neutral-950 tracking-tight mb-4">
-            Olfactory Creations.
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#08090B] tracking-tight mb-4">
+            Olfactory Creations
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
           </h1>
-          <div className="w-10 h-[1px] bg-neutral-300 mx-auto mb-4" />
-          <p className="font-sans text-xs sm:text-sm text-neutral-500 leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed">
             Compounded in small batches at 30% Extrait concentration. Explore our inaugural flacons alongside forthcoming releases from The Private Vault.
           </p>
         </div>

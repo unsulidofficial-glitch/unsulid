@@ -13,47 +13,48 @@ export const ShopByOccasion: React.FC<ShopByOccasionProps> = ({ className }) => 
   return (
     <section
       aria-label="The Olfactory Duet"
-      className={cn('w-full py-16 sm:py-24 bg-[#FBFBFA] border-b border-[#EAEAEA]', className)}
+      className={cn('w-full py-16 sm:py-24 bg-[#FAF8F3] text-[#08090B] border-b border-[#08090B]/10', className)}
     >
       <Container>
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
-          <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-3">
-            THE CHRONO-OLFACTORY WARDROBE
+          <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+            <span>THE CHRONO-OLFACTORY WARDROBE</span>
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal tracking-tight mb-4">
-            Daylight Composure. Midnight Aura.
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold tracking-tight mb-4">
+            Daylight Composure. Midnight Aura
+            <span className="inline-block w-2 h-2 rounded-full bg-[#CDF22B] ml-1.5" />
           </h2>
-          <div className="w-10 h-[1px] bg-neutral-300 mx-auto mb-4" />
-          <p className="font-sans text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-lg mx-auto">
+          <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed max-w-lg mx-auto">
             A deliberate fragrance duality crafted to escort you seamlessly across the diurnal spectrum.
           </p>
         </div>
 
-        {/* 2-Card Architectural Juxtaposition */}
+        {/* 2-Card Contrast Juxtaposition — Soft Ivory vs Midnight Black + Neon Lime Accent */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
           {/* Card 1: Daylight / High Class */}
-          <div className="group relative bg-white border border-neutral-200/90 p-8 sm:p-10 flex flex-col justify-between hover:border-black transition-all duration-500 shadow-[0_4px_20px_-6px_rgba(0,0,0,0.03)]">
+          <div className="group relative bg-white text-[#08090B] rounded-3xl border border-[#08090B]/15 p-8 sm:p-10 flex flex-col justify-between hover:border-[#08090B] transition-all duration-500 shadow-[0_12px_40px_rgba(8,9,11,0.06)]">
             <div>
               <div className="flex items-center justify-between mb-8">
-                <span className="text-[10px] font-sans uppercase tracking-[0.28em] text-neutral-400 font-medium">
+                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#08090B]/55 font-semibold">
                   RITUAL I • DAYLIGHT
                 </span>
-                <Sun className="w-4 h-4 text-neutral-400" />
+                <Sun className="w-4 h-4 text-[#08090B]/60" />
               </div>
 
-              <h3 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal tracking-tight mb-3">
+              <h3 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold tracking-tight mb-3">
                 HIGH CLASS
               </h3>
-              <p className="font-sans text-xs sm:text-[13px] text-neutral-600 leading-relaxed mb-6">
+              <p className="font-sans text-xs sm:text-[13px] text-[#08090B]/70 leading-relaxed mb-6">
                 Engineered for daytime presence, executive clarity, and effortless allure. Uplifting Italian citrus and French aromatics resting upon a crystalline white amber bed.
               </p>
 
-              <div className="py-3 border-t border-neutral-100 mb-8">
-                <span className="text-[9px] font-sans uppercase tracking-[0.24em] text-neutral-400 block mb-1">
+              <div className="py-3 border-t border-[#08090B]/10 mb-8">
+                <span className="text-[9px] font-mono uppercase tracking-[0.24em] text-[#08090B]/45 block mb-1">
                   CHARACTER
                 </span>
-                <span className="text-xs font-sans text-neutral-800 font-medium">
+                <span className="text-xs font-sans text-[#08090B] font-medium">
                   Luminous • Architectural • Clean Elegance
                 </span>
               </div>
@@ -61,35 +62,35 @@ export const ShopByOccasion: React.FC<ShopByOccasionProps> = ({ className }) => 
 
             <Link
               href="/product/high-class"
-              className="inline-flex items-center justify-center gap-2 w-full py-3.5 bg-neutral-950 text-white font-sans text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-800 transition-colors"
+              className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#17191E] transition-colors"
             >
               <span>Explore High Class</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#CDF22B]" />
             </Link>
           </div>
 
-          {/* Card 2: Nocturnal / Black */}
-          <div className="group relative bg-[#0C0C0C] text-white border border-neutral-800 p-8 sm:p-10 flex flex-col justify-between hover:border-neutral-600 transition-all duration-500 shadow-xl">
+          {/* Card 2: Nocturnal / Black — Midnight Black Card with Neon Lime CTA */}
+          <div className="group relative bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 shadow-2xl">
             <div>
               <div className="flex items-center justify-between mb-8">
-                <span className="text-[10px] font-sans uppercase tracking-[0.28em] text-neutral-400 font-medium">
+                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] font-semibold">
                   RITUAL II • NOCTURNAL
                 </span>
-                <Moon className="w-4 h-4 text-neutral-400" />
+                <Moon className="w-4 h-4 text-[#CDF22B]" />
               </div>
 
-              <h3 className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-tight mb-3">
+              <h3 className="font-serif text-3xl sm:text-4xl text-white font-semibold tracking-tight mb-3">
                 BLACK
               </h3>
-              <p className="font-sans text-xs sm:text-[13px] text-neutral-300 leading-relaxed mb-6">
+              <p className="font-sans text-xs sm:text-[13px] text-white/75 leading-relaxed mb-6">
                 Formulated for evening mystery, intimate dinners, and celebratory twilight. An addictive, smoky confection of dark vanilla, rare woods, and earthy truffle.
               </p>
 
-              <div className="py-3 border-t border-neutral-800 mb-8">
-                <span className="text-[9px] font-sans uppercase tracking-[0.24em] text-neutral-500 block mb-1">
+              <div className="py-3 border-t border-white/10 mb-8">
+                <span className="text-[9px] font-mono uppercase tracking-[0.24em] text-white/45 block mb-1">
                   CHARACTER
                 </span>
-                <span className="text-xs font-sans text-neutral-200 font-medium">
+                <span className="text-xs font-sans text-white font-medium">
                   Hypnotic • Seductive • Magnetic Shadow
                 </span>
               </div>
@@ -97,7 +98,7 @@ export const ShopByOccasion: React.FC<ShopByOccasionProps> = ({ className }) => 
 
             <Link
               href="/product/black"
-              className="inline-flex items-center justify-center gap-2 w-full py-3.5 bg-white text-neutral-950 font-sans text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-200 transition-colors"
+              className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#d8f653] transition-colors"
             >
               <span>Explore Black</span>
               <ArrowRight className="w-3.5 h-3.5" />

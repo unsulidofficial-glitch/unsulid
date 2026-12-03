@@ -42,49 +42,70 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({ className })
     <section
       aria-label="Atelier Craftsmanship"
       className={cn(
-        'w-full py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#EAEAEA]',
+        'w-full py-16 sm:py-24 bg-[#FAF8F3] text-[#08090B] border-b border-[#08090B]/10',
         className
       )}
     >
       <Container>
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-14 sm:mb-20">
-          <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-3">
-            MAISON PHILOSOPHY & CRAFTSMANSHIP
+          <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+            <span>MAISON PHILOSOPHY &amp; CRAFTSMANSHIP</span>
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal tracking-tight mb-4">
-            The Three Pillars of Haute Parfumerie.
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold tracking-tight mb-4">
+            The Three Pillars of Haute Parfumerie
+            <span className="inline-block w-2 h-2 rounded-full bg-[#CDF22B] ml-1.5" />
           </h2>
-          <div className="w-10 h-[1px] bg-neutral-300 mx-auto mb-5" />
-          <p className="font-sans text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-lg mx-auto">
+          <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed max-w-lg mx-auto">
             Every flacon leaving our atelier is formulated without compromise, blending classical compounding disciplines with contemporary olfactory silhouettes.
           </p>
         </div>
 
-        {/* 3 Architectural Columns with Hairline Borders */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-neutral-150">
-          {craftsmanshipPillars.map((pillar, idx) => (
-            <div
-              key={pillar.number}
-              className={cn(
-                'flex flex-col items-start pt-8 md:pt-0',
-                idx > 0 && 'md:pl-8 lg:pl-12'
-              )}
-            >
-              <span className="font-serif text-2xl text-neutral-300 font-light mb-4 block">
-                {pillar.number}
-              </span>
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal tracking-tight mb-1">
-                {pillar.title}
-              </h3>
-              <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-neutral-400 font-semibold mb-4 block">
-                {pillar.subtitle}
-              </span>
-              <p className="font-sans text-xs sm:text-[13px] text-neutral-600 leading-relaxed">
-                {pillar.description}
-              </p>
-            </div>
-          ))}
+        {/* 3 Pillars — 60% Ivory Cards with Center Midnight Black Highlight & Neon Lime Tags */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {craftsmanshipPillars.map((pillar, idx) => {
+            const isCenterHighlight = idx === 1;
+            return (
+              <div
+                key={pillar.number}
+                className={cn(
+                  'flex flex-col items-start p-7 sm:p-8 rounded-3xl border transition-all duration-300',
+                  isCenterHighlight
+                    ? 'bg-[#08090B] text-[#FAF8F3] border-[#08090B] shadow-2xl'
+                    : 'bg-white text-[#08090B] border-[#08090B]/12 shadow-[0_8px_28px_rgba(8,9,11,0.04)]'
+                )}
+              >
+                <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-[11px] font-bold mb-4">
+                  {pillar.number}
+                </span>
+                <h3
+                  className={cn(
+                    'font-serif text-xl sm:text-2xl font-semibold tracking-tight mb-1',
+                    isCenterHighlight ? 'text-[#FAF8F3]' : 'text-[#08090B]'
+                  )}
+                >
+                  {pillar.title}
+                </h3>
+                <span
+                  className={cn(
+                    'text-[10px] font-mono uppercase tracking-[0.2em] font-semibold mb-4 block',
+                    isCenterHighlight ? 'text-[#CDF22B]' : 'text-[#08090B]/55'
+                  )}
+                >
+                  {pillar.subtitle}
+                </span>
+                <p
+                  className={cn(
+                    'font-sans text-xs sm:text-[13px] leading-relaxed',
+                    isCenterHighlight ? 'text-[#FAF8F3]/75' : 'text-[#08090B]/70'
+                  )}
+                >
+                  {pillar.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </Container>
     </section>

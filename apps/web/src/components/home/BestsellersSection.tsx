@@ -96,34 +96,37 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
   return (
     <section
       aria-label="The Inaugural Flacons"
-      className={cn('w-full py-16 sm:py-24 bg-[#FBFBFA] border-b border-[#EAEAEA]', className)}
+      className={cn('w-full py-16 sm:py-24 bg-[#FAF8F3] text-[#08090B] border-b border-[#08090B]/10', className)}
     >
       <Container>
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="max-w-xl">
-            <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.32em] text-neutral-400 font-medium block mb-2.5">
-              THE INAUGURAL ARCHIVES
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] text-neutral-950 font-normal tracking-tight">
-              The Signature Flacons.
+            <div className="flex items-center gap-2 mb-2.5">
+              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold">
+                THE INAUGURAL ARCHIVES
+              </span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-[#08090B] font-semibold tracking-tight">
+              The Signature Flacons
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
             </h2>
-            <div className="w-10 h-[1px] bg-neutral-300 mt-4 mb-3" />
-            <p className="font-sans text-xs sm:text-sm text-neutral-500 leading-relaxed">
-              Formulated in limited micro-batches at 30% concentration. Each flacon is individually numbered, hand-poured, and inspected.
+            <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed mt-3">
+              Formulated in limited micro-batches at 30% concentration. Individually numbered, hand-poured, and inspected.
             </p>
           </div>
 
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.2em] font-medium text-neutral-900 hover:text-neutral-500 transition-colors shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#08090B]/25 text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-[#08090B] hover:bg-[#08090B] hover:text-[#FAF8F3] transition-all shrink-0"
           >
             <span>View All Creations</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* 3-Column Architectural Cards */}
+        {/* 3-Column Soft Ivory Cards with Midnight Black Hover & Neon Lime Pills */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {bestsellerProducts.map((product) => {
             const isAdded = addedSlug === product.id;
@@ -131,7 +134,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
             return (
               <div
                 key={product.id}
-                className="group flex flex-col bg-white border border-neutral-200/90 hover:border-neutral-950 transition-all duration-500 p-5 sm:p-6 justify-between shadow-[0_2px_15px_-4px_rgba(0,0,0,0.02)]"
+                className="group flex flex-col bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 hover:border-[#08090B] transition-all duration-500 p-5 sm:p-6 justify-between shadow-[0_8px_30px_rgba(8,9,11,0.04)]"
               >
                 <div>
                   {/* Flacon Image Frame with Secondary Editorial Hover Reveal */}

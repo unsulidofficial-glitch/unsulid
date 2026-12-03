@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#FBFBFA] text-[#0A0A0A] selection:bg-[#0A0A0A] selection:text-[#FFFFFF] w-full max-w-full overflow-x-hidden font-sans">
+    <div className="relative min-h-screen flex flex-col bg-[#060606] text-white selection:bg-white selection:text-black w-full max-w-full overflow-x-hidden font-sans">
       {/* SECTION 1: TOP ANNOUNCEMENT BAR */}
       <AnnouncementBar message="COMPLIMENTARY NATIONWIDE EXPRESS COURIER • THE INAUGURAL FLACONS: HIGH CLASS & BLACK • 30% EXTRAIT" />
 

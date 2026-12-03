@@ -71,8 +71,8 @@ export const Header: React.FC<HeaderProps> = ({
       <header
         role="banner"
         className={cn(
-          'sticky top-0 z-40 w-full max-w-full transition-all duration-300 bg-[#FFFFFF]/95 backdrop-blur-md text-[#0A0A0A] border-b border-[#EAEAEA]',
-          isScrolled && 'bg-[#FFFFFF]/98 shadow-[0_2px_20px_rgba(0,0,0,0.04)] border-[#DFDFDF]',
+          'sticky top-0 z-40 w-full max-w-full transition-all duration-300 bg-[#060606]/95 backdrop-blur-md text-white border-b border-white/10',
+          isScrolled && 'bg-[#060606]/98 shadow-[0_8px_30px_rgba(0,0,0,0.6)] border-white/15',
           className
         )}
       >
@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="p-1.5 text-neutral-800 hover:text-black transition-colors"
+              className="p-1.5 text-neutral-300 hover:text-white transition-colors"
             >
               <Menu className="w-5 h-5 stroke-[1.5]" />
             </button>
@@ -97,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <div className="flex flex-col items-center sm:items-start">
               <div className="flex items-center gap-1">
-                <span className="font-serif text-2xl sm:text-[1.85rem] font-normal tracking-[0.24em] text-neutral-950 uppercase">
+                <span className="font-serif text-2xl sm:text-[1.85rem] font-normal tracking-[0.24em] text-white uppercase">
                   UNSULID
                 </span>
                 <span className="text-[9px] text-neutral-400 font-sans -mt-2">®</span>
@@ -134,15 +134,15 @@ export const Header: React.FC<HeaderProps> = ({
                       className={cn(
                         'relative py-2 flex items-center gap-1.5 text-[11px] lg:text-xs font-sans tracking-[0.18em] uppercase font-medium transition-colors select-none',
                         isActive
-                          ? 'text-neutral-950 font-semibold'
-                          : 'text-neutral-600 hover:text-neutral-950'
+                          ? 'text-white font-semibold'
+                          : 'text-neutral-400 hover:text-white'
                       )}
                     >
                       <span>{item.label}</span>
                       <ChevronDown
                         className={cn(
                           'w-3 h-3 text-neutral-400 transition-transform duration-200',
-                          isOpen && 'rotate-180 text-black'
+                          isOpen && 'rotate-180 text-white'
                         )}
                       />
 
@@ -150,7 +150,7 @@ export const Header: React.FC<HeaderProps> = ({
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-neutral-950"
+                          className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-white"
                         />
                       )}
                     </Link>
@@ -158,18 +158,18 @@ export const Header: React.FC<HeaderProps> = ({
                     {/* Mega / Dropdown Menu */}
                     {isOpen && (
                       <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 w-72">
-                        <div className="bg-white border border-neutral-150 shadow-[0_15px_40px_rgba(0,0,0,0.08)] py-3 px-3">
+                        <div className="bg-white border border-neutral-200 shadow-[0_20px_50px_rgba(0,0,0,0.45)] py-3 px-3">
                           {item.items.map((sub) => (
                             <Link
                               key={sub.label}
                               href={sub.href}
-                              className="block py-2.5 px-3 hover:bg-neutral-50 transition-colors group/sub"
+                              className="block py-2.5 px-3 hover:bg-neutral-100 transition-colors group/sub"
                             >
-                              <div className="text-xs font-sans font-medium tracking-wide text-neutral-900 group-hover/sub:text-neutral-950 flex items-center justify-between">
+                              <div className="text-xs font-sans font-semibold tracking-wide text-neutral-900 group-hover/sub:text-black flex items-center justify-between">
                                 <span>{sub.label}</span>
                               </div>
                               {sub.desc && (
-                                <div className="text-[10px] text-neutral-400 font-sans mt-0.5 line-clamp-1">
+                                <div className="text-[10px] text-neutral-500 font-sans mt-0.5 line-clamp-1">
                                   {sub.desc}
                                 </div>
                               )}
@@ -189,8 +189,8 @@ export const Header: React.FC<HeaderProps> = ({
                   className={cn(
                     'relative py-2 flex items-center gap-1 text-[11px] lg:text-xs font-sans tracking-[0.18em] uppercase font-medium transition-colors select-none',
                     isActive
-                      ? 'text-neutral-950 font-semibold'
-                      : 'text-neutral-600 hover:text-neutral-950'
+                      ? 'text-white font-semibold'
+                      : 'text-neutral-400 hover:text-white'
                   )}
                 >
                   <span>{item.label}</span>
@@ -199,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-neutral-950"
+                      className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-white"
                     />
                   )}
                 </Link>
@@ -214,7 +214,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setIsSearchOpen((prev) => !prev)}
               aria-label="Search perfumes"
-              className="p-1.5 text-neutral-700 hover:text-black transition-colors"
+              className="p-1.5 text-neutral-300 hover:text-white transition-colors"
             >
               <Search className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
             </button>
@@ -223,7 +223,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               href="/account"
               aria-label="Client Account"
-              className="inline-flex p-1.5 text-neutral-700 hover:text-black transition-colors"
+              className="inline-flex p-1.5 text-neutral-300 hover:text-white transition-colors"
             >
               <User className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
             </Link>
@@ -233,13 +233,13 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={openCartDrawer}
               aria-label={`Shopping Bag with ${effectiveCartCount} items`}
-              className="relative p-1.5 text-neutral-700 hover:text-black transition-colors cursor-pointer"
+              className="relative p-1.5 text-neutral-300 hover:text-white transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
               {effectiveCartCount > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 bg-[#0A0A0A] text-white text-[9px] font-sans font-semibold flex items-center justify-center rounded-full"
+                  className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 bg-white text-[#0A0A0A] text-[9px] font-sans font-bold flex items-center justify-center rounded-full"
                 >
                   {effectiveCartCount}
                 </span>
@@ -250,7 +250,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Expandable Search Drawer */}
         {isSearchOpen && (
-          <div className="w-full bg-neutral-50/95 backdrop-blur-md border-t border-neutral-200/80 py-4 px-4 sm:px-6 transition-all duration-300">
+          <div className="w-full bg-[#0C0C0C]/98 backdrop-blur-md border-t border-white/10 py-4 px-4 sm:px-6 transition-all duration-300">
             <div className="max-w-2xl mx-auto">
               <form onSubmit={handleSearchSubmit} className="relative flex items-center">
                 <Search className="w-4 h-4 text-neutral-400 absolute left-4" />
@@ -260,13 +260,13 @@ export const Header: React.FC<HeaderProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search olfactory creations (e.g. HIGH CLASS, BLACK)..."
-                  className="w-full bg-white border border-neutral-200 py-3 pl-11 pr-10 text-xs sm:text-sm font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900"
+                  className="w-full bg-white border border-neutral-200 py-3 pl-11 pr-10 text-xs sm:text-sm font-sans text-neutral-900 placeholder:text-neutral-500 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setIsSearchOpen(false)}
                   aria-label="Close search"
-                  className="absolute right-3.5 text-neutral-400 hover:text-black"
+                  className="absolute right-3.5 text-neutral-500 hover:text-black"
                 >
                   <X className="w-4 h-4" />
                 </button>

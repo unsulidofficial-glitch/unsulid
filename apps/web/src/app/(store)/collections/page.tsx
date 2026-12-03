@@ -56,19 +56,19 @@ const collections = [
 
 export default function CollectionsPage() {
   return (
-    <div className="w-full bg-[#FBFBFA] text-[#0A0A0A] py-12 sm:py-16">
+    <div className="w-full bg-[#FAF8F3] text-[#08090B] py-12 sm:py-16">
       <Container>
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.25em] text-[#C6A15B] font-semibold mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#08090B]/70 font-semibold mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
             <span>Curated Olfactory Realms</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-5xl font-normal text-[#0B0B0B] tracking-tight mb-4">
-            Explore Our{' '}
-            <span className="text-[#5B0F18] font-normal">Collections</span>
+          <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#08090B] tracking-tight mb-4">
+            Explore Our Collections
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
           </h1>
-          <p className="font-sans text-sm sm:text-base text-[#7A6E64] leading-relaxed">
+          <p className="font-sans text-sm sm:text-base text-[#08090B]/65 leading-relaxed">
             Every collection is conceived as an emotional territory. From fresh morning clarity to midnight allure, discover the scent profile crafted for your presence.
           </p>
         </div>

@@ -62,54 +62,54 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-white flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#08090B] text-white flex items-center justify-center p-4">
       <Container className="max-w-md mx-auto">
-        <div className="bg-[#141414] rounded-3xl border border-white/10 p-8 sm:p-10 shadow-2xl">
+        <div className="bg-[#0E1014] rounded-xl border border-white/[0.1] border-t-2 border-t-[#7A1624] p-7 sm:p-9 shadow-2xl bg-gradient-to-b from-[#5B0F18]/15 via-[#0E1014] to-[#08090B]">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-[#5B0F18] text-[#C6A15B] flex items-center justify-center mx-auto mb-4 border border-[#C6A15B]/30 shadow-lg">
-              <ShieldCheck className="w-7 h-7 stroke-[1.5]" />
+            <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[#5B0F18] to-[#1A0509] text-white flex items-center justify-center mx-auto mb-4 border border-white/15">
+              <ShieldCheck className="w-6 h-6 stroke-[1.5]" />
             </div>
-            <span className="text-[10px] uppercase font-sans tracking-[0.3em] text-[#C6A15B] font-bold block mb-1">
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-white/55 font-semibold block mb-1">
               CONTROL CENTER
             </span>
-            <h1 className="font-serif text-3xl font-medium tracking-tight">UNSULID® Admin</h1>
-            <p className="text-xs text-white/50 font-sans mt-1">
+            <h1 className="font-serif text-3xl font-medium text-white tracking-tight">UNSULID® Admin</h1>
+            <p className="text-xs text-white/45 font-sans mt-1">
               Authorized personnel and business operations
             </p>
           </div>
 
           {error && (
-            <div className="mb-6 p-3.5 rounded-xl bg-red-950/80 border border-red-800 text-red-200 text-xs font-sans flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+            <div className="mb-6 p-3 rounded-lg bg-[#3A0911]/80 border border-[#8D1B2B]/60 text-white text-xs font-sans flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-[#F39CA8]" />
               <span>{error}</span>
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-4 text-xs font-sans">
             <div>
-              <label className="block text-white/80 font-medium mb-1.5">
+              <label className="block text-white/75 font-medium mb-1.5">
                 Administrator Email
               </label>
               <div className="relative flex items-center">
-                <Mail className="w-4 h-4 text-white/40 absolute left-3.5" />
+                <Mail className="w-4 h-4 text-white/35 absolute left-3.5" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="unsulid@gmail.com"
-                  className="w-full bg-black/60 border border-white/15 rounded-xl py-3 pl-10 pr-4 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B]"
+                  className="w-full bg-[#08090B] border border-white/[0.12] rounded-lg py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/40"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-white/80 font-medium mb-1.5">
+              <label className="block text-white/75 font-medium mb-1.5">
                 Password
               </label>
               <div className="relative flex items-center">
-                <Lock className="w-4 h-4 text-white/40 absolute left-3.5" />
+                <Lock className="w-4 h-4 text-white/35 absolute left-3.5" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
@@ -117,13 +117,13 @@ export default function AdminLoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter administrator password"
                   autoComplete="current-password"
-                  className="w-full bg-black/60 border border-white/15 rounded-xl py-3 pl-10 pr-11 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B]"
+                  className="w-full bg-[#08090B] border border-white/[0.12] rounded-lg py-2.5 pl-10 pr-11 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/40"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3 text-white/40 hover:text-white transition-colors"
+                  className="absolute right-3 text-white/45 hover:text-white transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -134,7 +134,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-sans font-semibold text-sm hover:bg-[#741522] transition-colors flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 cursor-pointer"
+                className="w-full py-3 rounded-lg bg-white text-[#08090B] font-sans font-semibold text-sm hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {loading ? (
                   <RefreshCw className="w-4 h-4 animate-spin" />
@@ -148,8 +148,8 @@ export default function AdminLoginPage() {
             </div>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-white/10 text-center text-[10px] text-white/40 font-mono tracking-wider uppercase">
-            Encrypted Administrative Session • Multi-Factor Security
+          <div className="mt-6 pt-5 border-t border-white/[0.08] text-center text-[10px] text-white/35 font-mono tracking-wider uppercase">
+            Encrypted Administrative Session • UNSULID®
           </div>
         </div>
       </Container>

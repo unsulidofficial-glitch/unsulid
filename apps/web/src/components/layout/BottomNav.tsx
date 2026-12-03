@@ -31,7 +31,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ className }) => {
     <nav
       aria-label="Mobile Navigation Bar"
       className={cn(
-        'fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-neutral-200 shadow-[0_-2px_15px_rgba(0,0,0,0.04)]',
+        'fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#060606]/95 backdrop-blur-md border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.6)]',
         className
       )}
     >
@@ -50,14 +50,14 @@ export const BottomNav: React.FC<BottomNavProps> = ({ className }) => {
               className={cn(
                 'flex flex-col items-center justify-center flex-1 h-full py-1 text-center transition-colors select-none',
                 isActive
-                  ? 'text-neutral-950 font-semibold'
-                  : 'text-neutral-400 hover:text-black'
+                  ? 'text-white font-semibold'
+                  : 'text-neutral-500 hover:text-white'
               )}
             >
               <Icon
                 className={cn(
                   'w-4 h-4 transition-transform duration-200',
-                  isActive ? 'text-black stroke-[2.2]' : 'text-neutral-400 stroke-[1.5]'
+                  isActive ? 'text-white stroke-[2.2]' : 'text-neutral-500 stroke-[1.5]'
                 )}
               />
               <span className="text-[10px] font-sans mt-1.5 leading-none tracking-wider uppercase font-medium">

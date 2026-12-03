@@ -569,8 +569,8 @@ export class AdminService {
       order.paymentStatus = 'PAID';
     }
 
-    if (dto.orderStatus === 'CANCELLED') {
-      // Restore stock
+    if (dto.orderStatus === 'CANCELLED' && prevStatus !== 'CANCELLED') {
+      // Restore stock once when transitioning to CANCELLED
       for (const item of order.items) {
         const prod = this.store.products.find((p) => p.id === item.productId);
         if (prod) prod.stock += item.quantity;

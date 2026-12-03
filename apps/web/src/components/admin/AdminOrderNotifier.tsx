@@ -233,12 +233,12 @@ export const AdminOrderNotifier: React.FC = () => {
 
   return (
     <>
-      {/* Compact Live Sound & Chime Control Bar */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#141414] border border-white/10 text-xs">
+      {/* Vercel-Style Charcoal & Midnight Black Control Strip with Burgundy Accent */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-[#0E1014] border border-white/[0.08] text-xs">
         <div className="flex items-center gap-2 text-white/75">
           <span
             className={`w-2 h-2 rounded-full shrink-0 ${
-              streamConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400 animate-pulse'
+              streamConnected ? 'bg-emerald-400 animate-pulse' : 'bg-[#A62436] animate-pulse'
             }`}
           />
           <span className="text-[11px] font-sans">
@@ -250,9 +250,9 @@ export const AdminOrderNotifier: React.FC = () => {
         <div className="flex items-center gap-2">
           <Link
             href="/admin/notifications"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#C6A15B] text-[11px] font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#16181E] hover:border-white/25 border border-white/10 text-white text-[11px] font-medium transition-colors"
           >
-            <Bell className="w-3 h-3" />
+            <Bell className="w-3 h-3 text-[#E2B5BD]" />
             <span className="hidden sm:inline">Sound Settings</span>
             <span className="sm:hidden">Sound</span>
           </Link>
@@ -260,16 +260,16 @@ export const AdminOrderNotifier: React.FC = () => {
           <button
             type="button"
             onClick={() => playKaChingSound()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5B0F18] text-[#F8F1E7] hover:bg-[#741522] transition-colors text-[11px] font-medium cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-r from-[#5B0F18] to-[#3A0A11] border border-[#8D1B2B]/50 text-white hover:from-[#721420] hover:to-[#4A0D16] transition-colors text-[11px] font-medium cursor-pointer"
           >
-            <Sparkles className="w-3 h-3 text-[#C6A15B]" />
+            <Sparkles className="w-3 h-3 text-white" />
             <span>Test Sound</span>
           </button>
 
           <button
             type="button"
             onClick={() => setSoundEnabled((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 text-[11px] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#16181E] hover:border-white/25 border border-white/10 text-white/80 text-[11px] cursor-pointer"
           >
             {soundEnabled ? (
               <>
@@ -278,7 +278,7 @@ export const AdminOrderNotifier: React.FC = () => {
               </>
             ) : (
               <>
-                <VolumeX className="w-3.5 h-3.5 text-red-400" />
+                <VolumeX className="w-3.5 h-3.5 text-[#F39CA8]" />
                 <span className="hidden sm:inline">Muted</span>
               </>
             )}
@@ -286,20 +286,20 @@ export const AdminOrderNotifier: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating Professional New Order Alert Banner */}
+      {/* Floating Vercel New Order Alert Frame */}
       {newOrderBanner && (
-        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-[#5B0F18] to-[#2C070C] border border-[#C6A15B]/60 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in slide-in-from-top-3 duration-300">
+        <div className="mb-6 p-4 rounded-lg bg-gradient-to-r from-[#1A060A] via-[#101216] to-[#0E1014] border border-white/15 border-l-4 border-l-[#8D1B2B] shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in slide-in-from-top-3 duration-300">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#0A0A0A] border border-[#C6A15B]/50 flex items-center justify-center shrink-0 overflow-hidden p-1">
+            <div className="w-10 h-10 rounded-md bg-[#08090B] border border-white/15 flex items-center justify-center shrink-0 overflow-hidden p-1">
               <img src="/icon.png" alt="UNSULID" className="w-full h-full object-contain" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-[#C6A15B] font-bold">
+                <span className="text-[10px] uppercase font-mono tracking-[0.18em] text-[#E2B5BD] font-bold">
                   NEW ORDER {formatOrderHash(newOrderBanner.orderNumber)}
                 </span>
                 {newOrderBanner.paymentMethod && (
-                  <span className="px-1.5 py-0.5 rounded bg-black/40 border border-[#C6A15B]/30 text-[9px] font-mono text-[#F8F1E7]">
+                  <span className="px-1.5 py-0.5 rounded bg-[#5B0F18]/60 border border-[#8D1B2B]/50 text-[9px] font-mono text-white">
                     {newOrderBanner.paymentMethod}
                   </span>
                 )}
@@ -307,12 +307,12 @@ export const AdminOrderNotifier: React.FC = () => {
               <p className="text-sm text-white font-medium">
                 {newOrderBanner.customerName}
                 {newOrderBanner.city ? ` (${newOrderBanner.city})` : ''} —{' '}
-                <strong className="text-[#C6A15B]">
+                <strong className="text-white">
                   ₹{Number(newOrderBanner.grandTotal || 0).toLocaleString('en-IN')}
                 </strong>
               </p>
               {newOrderBanner.itemsSummary && (
-                <p className="text-[11px] text-white/70 mt-0.5">{newOrderBanner.itemsSummary}</p>
+                <p className="text-[11px] text-white/60 mt-0.5">{newOrderBanner.itemsSummary}</p>
               )}
             </div>
           </div>
@@ -321,7 +321,7 @@ export const AdminOrderNotifier: React.FC = () => {
             <Link
               href="/admin/orders"
               onClick={() => setNewOrderBanner(null)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C6A15B] text-[#0B0B0B] text-xs font-semibold hover:bg-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-white text-[#08090B] text-xs font-semibold hover:bg-neutral-200 transition-colors"
             >
               <span>View Order</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -330,7 +330,7 @@ export const AdminOrderNotifier: React.FC = () => {
               type="button"
               onClick={() => setNewOrderBanner(null)}
               aria-label="Dismiss new order alert"
-              className="p-1.5 text-white/70 hover:text-white"
+              className="p-1.5 text-white/60 hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>

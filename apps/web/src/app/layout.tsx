@@ -78,7 +78,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
-      <body className="font-sans bg-[#FBFBFA] text-[#0A0A0A] antialiased selection:bg-[#0A0A0A] selection:text-[#FFFFFF]">
+      <body className="font-sans bg-[#060606] text-white antialiased selection:bg-white selection:text-black">
         <AuthProvider>
           <CartProvider>
             <VisitorTracker />
