@@ -12,7 +12,10 @@ import {
   Res,
   HttpCode,
   HttpStatus,
+  Sse,
+  MessageEvent,
 } from '@nestjs/common';
+import { Observable, interval, map, merge } from 'rxjs';
 import { AdminService } from './admin.service';
 import {
   AdminLoginDto,
@@ -83,6 +86,25 @@ export class AdminController {
       success: true,
       stats: this.adminService.getDashboardStats(),
     };
+  }
+
+  // Real-time Server-Sent Events (SSE) stream for instant new-order alerts
+  @Sse('orders/stream')
+  @UseGuards(AdminGuard)
+  streamNewOrders(): Observable<MessageEvent> {
+    const orders$ = this.adminService.getOrderEventsStream().pipe(
+      map((order) => ({
+        type: 'new-order',
+        data: order,
+      } as MessageEvent))
+    );
+    const heartbeat$ = interval(20000).pipe(
+      map(() => ({
+        type: 'ping',
+        data: { ts: Date.now() },
+      } as MessageEvent))
+    );
+    return merge(orders$, heartbeat$);
   }
 
   // 11B. Product Management

@@ -82,6 +82,10 @@ export class AdminGuard implements CanActivate {
       return request.headers['x-session-token'];
     }
 
+    if (request.query?.token && typeof request.query.token === 'string') {
+      return request.query.token;
+    }
+
     return null;
   }
 }

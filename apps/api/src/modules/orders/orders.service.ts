@@ -243,6 +243,9 @@ export class OrdersService {
     // Clear customer cart
     await this.cartService.clearCart(userId);
 
+    // Emit instant real-time order event for SSE listeners (Android APK & Admin Portal)
+    this.store.emitNewOrder(order);
+
     this.logger.log(
       `🎉 Created Order ${orderNumber} for ₹${order.grandTotal} (${dto.paymentMethod})`
     );

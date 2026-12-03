@@ -112,17 +112,7 @@ export class AdminService {
     const bestSellers = Object.values(productStats).sort((a, b) => b.unitsSold - a.unitsSold);
     const lowStockProducts = this.store.products.filter((p) => p.stock <= 20);
 
-    const recentOrders = orders.slice(0, 10).map((o) => ({
-      id: o.id,
-      orderNumber: o.orderNumber,
-      customerName: o.customerSnapshot.name || 'Anonymous',
-      customerPhone: o.customerSnapshot.phone,
-      orderStatus: o.orderStatus,
-      paymentStatus: o.paymentStatus,
-      paymentMethod: o.paymentMethod,
-      grandTotal: o.grandTotal,
-      createdAt: o.createdAt,
-    }));
+    const recentOrders = orders.slice(0, 10).map((o) => this.store.formatOrderAlert(o));
 
     return {
       totalOrders,
@@ -141,6 +131,10 @@ export class AdminService {
       })),
       recentOrders,
     };
+  }
+
+  getOrderEventsStream() {
+    return this.store.orderEvents$.asObservable();
   }
 
   // 11B. Product Management

@@ -1,6 +1,23 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { PrismaService } from './prisma.service';
 import * as bcrypt from 'bcrypt';
+import { Subject } from 'rxjs';
+
+export interface OrderAlertPayload {
+  id: string;
+  orderNumber: string;
+  customerName: string;
+  customerPhone?: string;
+  city?: string;
+  state?: string;
+  orderStatus: string;
+  paymentStatus: string;
+  paymentMethod: string;
+  grandTotal: number;
+  itemsCount: number;
+  itemsSummary: string;
+  createdAt: Date | string;
+}
 
 export interface ProductRecord {
   id: string;
@@ -756,5 +773,37 @@ export class DbStoreService implements OnModuleInit {
     this.auditLogs.unshift(log);
     this.logger.log(`[AUDIT] ${adminEmail} performed ${action} on ${entityType}#${entityId}`);
     return log;
+  }
+
+  public readonly orderEvents$ = new Subject<OrderAlertPayload>();
+
+  formatOrderAlert(o: OrderRecord): OrderAlertPayload {
+    const items = Array.isArray(o.items) ? o.items : [];
+    const itemsCount = items.reduce((sum, i) => sum + (i.quantity || 1), 0);
+    const itemsSummary =
+      items
+        .slice(0, 3)
+        .map((i) => `${i.productName} × ${i.quantity || 1}`)
+        .join(', ') + (items.length > 3 ? ` +${items.length - 3} more` : '');
+
+    return {
+      id: o.id,
+      orderNumber: o.orderNumber,
+      customerName: o.customerSnapshot?.name || o.addressSnapshot?.fullName || 'Anonymous',
+      customerPhone: o.customerSnapshot?.phone || o.addressSnapshot?.phone,
+      city: o.addressSnapshot?.city,
+      state: o.addressSnapshot?.state,
+      orderStatus: o.orderStatus,
+      paymentStatus: o.paymentStatus,
+      paymentMethod: o.paymentMethod,
+      grandTotal: o.grandTotal,
+      itemsCount,
+      itemsSummary: itemsSummary || 'UNSULID Extrait',
+      createdAt: o.createdAt,
+    };
+  }
+
+  emitNewOrder(o: OrderRecord) {
+    this.orderEvents$.next(this.formatOrderAlert(o));
   }
 }

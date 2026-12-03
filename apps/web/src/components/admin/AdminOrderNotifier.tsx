@@ -5,14 +5,29 @@ import Link from 'next/link';
 import { Bell, Volume2, VolumeX, X, ArrowRight, Sparkles } from 'lucide-react';
 import { api } from '@/lib/api';
 
+interface LiveOrderAlert {
+  id: string;
+  orderNumber: string;
+  customerName: string;
+  city?: string;
+  state?: string;
+  paymentMethod?: string;
+  itemsSummary?: string;
+  grandTotal: number;
+}
+
+const CASCADE_STAGGER_MS = 320;
+let lastCascadePlayAt = 0;
+
 /**
  * Plays either the user's selected custom sound (localStorage / AndroidBridge)
  * or the built-in Web Audio two-tone cash register chime.
+ * Supports rapid overlapping cascade playback when multiple orders arrive close together.
  */
 export function playKaChingSound() {
   if (typeof window === 'undefined') return;
 
-  // Inside the Android APK, delegate sound playback to native MediaPlayer so custom phone audio files work everywhere
+  // Inside Android APK, delegate to native overlapping MediaPlayer pool
   const bridge = (window as any).AndroidBridge;
   if (bridge?.testKaChing) {
     try {
@@ -21,7 +36,7 @@ export function playKaChingSound() {
     } catch {}
   }
 
-  // If the admin uploaded a custom sound file in desktop/web browser, play it first
+  // Browser custom uploaded sound: fresh Audio instance each call so bursts overlap naturally
   try {
     const customAudioData = localStorage.getItem('unsulid_custom_sound_data');
     if (customAudioData) {
@@ -36,10 +51,8 @@ export function playKaChingSound() {
     const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
-
     const now = ctx.currentTime;
 
-    // 1. Crisp mechanical register drawer click ("Ka-")
     const clickOsc = ctx.createOscillator();
     const clickGain = ctx.createGain();
     clickOsc.type = 'triangle';
@@ -52,11 +65,10 @@ export function playKaChingSound() {
     clickOsc.start(now);
     clickOsc.stop(now + 0.07);
 
-    // 2. Two shimmering metallic bell partials ("-Ching!")
     const tones = [
-      { freq: 1567.98, start: 0.08, dur: 0.55, vol: 0.28 }, // G6
-      { freq: 2093.0, start: 0.14, dur: 0.75, vol: 0.32 },  // C7
-      { freq: 3135.96, start: 0.14, dur: 0.65, vol: 0.14 }, // G7 harmonic
+      { freq: 1567.98, start: 0.08, dur: 0.55, vol: 0.28 },
+      { freq: 2093.0, start: 0.14, dur: 0.75, vol: 0.32 },
+      { freq: 3135.96, start: 0.14, dur: 0.65, vol: 0.14 },
     ];
 
     tones.forEach((t) => {
@@ -77,22 +89,28 @@ export function playKaChingSound() {
       ctx.close().catch(() => {});
     }, 1200);
   } catch {
-    // Browser autoplay policy may block until user clicks once
+    // Browser autoplay policy may block until user interacts once
   }
+}
+
+function formatOrderHash(orderNumber?: string): string {
+  const clean = (orderNumber || 'UNS-NEW').replace(/^#/, '');
+  return `#${clean}`;
 }
 
 export const AdminOrderNotifier: React.FC = () => {
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [newOrderBanner, setNewOrderBanner] = useState<{
-    orderNumber: string;
-    customerName: string;
-    grandTotal: number;
-  } | null>(null);
+  const [streamConnected, setStreamConnected] = useState(false);
+  const [newOrderBanner, setNewOrderBanner] = useState<LiveOrderAlert | null>(null);
 
-  const lastKnownCountRef = useRef<number | null>(null);
-  const lastKnownOrderIdRef = useRef<string | null>(null);
+  const seenIdsRef = useRef<Set<string>>(new Set());
+  const initializedRef = useRef(false);
+  const soundEnabledRef = useRef(soundEnabled);
 
-  // Sync admin token with Android APK bridge if running inside Android WebView
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
@@ -105,63 +123,127 @@ export const AdminOrderNotifier: React.FC = () => {
 
   useEffect(() => {
     let active = true;
+    let eventSource: EventSource | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
-    const checkOrders = () => {
+    const triggerCascade = (incoming: LiveOrderAlert[]) => {
+      const unseen = incoming.filter((o) => o?.id && !seenIdsRef.current.has(o.id));
+      if (unseen.length === 0) return;
+
+      unseen.forEach((o) => seenIdsRef.current.add(o.id));
+      if (seenIdsRef.current.size > 150) {
+        const recentKeys = Array.from(seenIdsRef.current).slice(-100);
+        seenIdsRef.current = new Set(recentKeys);
+      }
+
+      // Oldest-to-newest so latest order sits on the floating card and plays last to full finish
+      const ordered = [...unseen].reverse();
+      const latest = ordered[ordered.length - 1];
+      setNewOrderBanner(latest);
+
+      const isAndroidApk = Boolean((window as any).AndroidBridge);
+      if (!soundEnabledRef.current || isAndroidApk) return;
+
+      const now = Date.now();
+      ordered.forEach((_, idx) => {
+        const scheduledAt = Math.max(now, lastCascadePlayAt + CASCADE_STAGGER_MS) + idx * CASCADE_STAGGER_MS;
+        const delay = Math.max(0, scheduledAt - now);
+        if (idx === ordered.length - 1) {
+          lastCascadePlayAt = scheduledAt;
+        }
+        setTimeout(() => {
+          if (active && soundEnabledRef.current) {
+            playKaChingSound();
+          }
+        }, delay);
+      });
+    };
+
+    const syncStatsSnapshot = () => {
       api.admin
         .getStats()
         .then((res) => {
           if (!active || !res?.stats) return;
-          const totalOrders: number = res.stats.totalOrders || 0;
-          const latest = res.stats.recentOrders?.[0];
-
-          if (lastKnownCountRef.current === null) {
-            lastKnownCountRef.current = totalOrders;
-            lastKnownOrderIdRef.current = latest?.id || null;
+          const recent: LiveOrderAlert[] = res.stats.recentOrders || [];
+          if (!initializedRef.current) {
+            recent.forEach((o) => o?.id && seenIdsRef.current.add(o.id));
+            initializedRef.current = true;
             return;
           }
-
-          const hasNewOrder =
-            totalOrders > lastKnownCountRef.current ||
-            (latest?.id && latest.id !== lastKnownOrderIdRef.current);
-
-          if (hasNewOrder && latest) {
-            lastKnownCountRef.current = totalOrders;
-            lastKnownOrderIdRef.current = latest.id;
-
-            setNewOrderBanner({
-              orderNumber: latest.orderNumber,
-              customerName: latest.customerName,
-              grandTotal: latest.grandTotal,
-            });
-
-            if (soundEnabled) {
-              // On Android APK, background OrderMonitorService handles native playback without double-ringing
-              const isAndroidApk = Boolean((window as any).AndroidBridge);
-              if (!isAndroidApk) {
-                playKaChingSound();
-              }
-            }
-          }
+          triggerCascade(recent);
         })
         .catch(() => {});
     };
 
-    checkOrders();
-    const interval = setInterval(checkOrders, 12000);
+    const connectStream = () => {
+      if (!active || typeof EventSource === 'undefined') return;
+      const token =
+        typeof window !== 'undefined' ? localStorage.getItem('unsulid_admin_token') : null;
+      const streamUrl = token
+        ? `/api/admin/orders/stream?token=${encodeURIComponent(token)}`
+        : '/api/admin/orders/stream';
+
+      try {
+        eventSource = new EventSource(streamUrl, { withCredentials: true });
+        eventSource.onopen = () => {
+          if (!active) return;
+          setStreamConnected(true);
+          syncStatsSnapshot();
+        };
+        eventSource.addEventListener('new-order', (ev: MessageEvent) => {
+          if (!active) return;
+          try {
+            const payload = JSON.parse(ev.data) as LiveOrderAlert;
+            if (!initializedRef.current) {
+              initializedRef.current = true;
+            }
+            triggerCascade([payload]);
+          } catch {}
+        });
+        eventSource.onerror = () => {
+          if (!active) return;
+          setStreamConnected(false);
+          eventSource?.close();
+          eventSource = null;
+          if (!reconnectTimer) {
+            reconnectTimer = setTimeout(() => {
+              reconnectTimer = null;
+              connectStream();
+            }, 2500);
+          }
+        };
+      } catch {
+        setStreamConnected(false);
+      }
+    };
+
+    syncStatsSnapshot();
+    connectStream();
+
+    // Low-frequency 30s safety check (main alerts arrive instantaneously via SSE)
+    const fallbackInterval = setInterval(syncStatsSnapshot, 30000);
+
     return () => {
       active = false;
-      clearInterval(interval);
+      clearInterval(fallbackInterval);
+      if (reconnectTimer) clearTimeout(reconnectTimer);
+      eventSource?.close();
     };
-  }, [soundEnabled]);
+  }, []);
 
   return (
     <>
       {/* Compact Live Sound & Chime Control Bar */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#141414] border border-white/10 text-xs">
         <div className="flex items-center gap-2 text-white/75">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+          <span
+            className={`w-2 h-2 rounded-full shrink-0 ${
+              streamConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400 animate-pulse'
+            }`}
+          />
           <span className="text-[11px] font-sans">
-            Live Order Monitor Active <span className="hidden sm:inline text-white/40">• Auto-chimes on new order</span>
+            {streamConnected ? 'Instant Live Stream Active' : 'Live Order Monitor Active'}{' '}
+            <span className="hidden sm:inline text-white/40">• 0s push alerts</span>
           </span>
         </div>
 
@@ -177,9 +259,7 @@ export const AdminOrderNotifier: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => {
-              playKaChingSound();
-            }}
+            onClick={() => playKaChingSound()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5B0F18] text-[#F8F1E7] hover:bg-[#741522] transition-colors text-[11px] font-medium cursor-pointer"
           >
             <Sparkles className="w-3 h-3 text-[#C6A15B]" />
@@ -206,23 +286,34 @@ export const AdminOrderNotifier: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating New Order Alert Banner */}
+      {/* Floating Professional New Order Alert Banner */}
       {newOrderBanner && (
         <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-[#5B0F18] to-[#2C070C] border border-[#C6A15B]/60 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in slide-in-from-top-3 duration-300">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#C6A15B] text-[#0B0B0B] flex items-center justify-center shrink-0">
-              <Bell className="w-5 h-5" />
+            <div className="w-11 h-11 rounded-xl bg-[#0A0A0A] border border-[#C6A15B]/50 flex items-center justify-center shrink-0 overflow-hidden p-1">
+              <img src="/icon.png" alt="UNSULID" className="w-full h-full object-contain" />
             </div>
             <div>
-              <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-[#C6A15B] font-bold block">
-                KA-CHING! NEW ORDER RECEIVED
-              </span>
+              <div className="flex flex-wrap items-center gap-2 mb-0.5">
+                <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-[#C6A15B] font-bold">
+                  NEW ORDER {formatOrderHash(newOrderBanner.orderNumber)}
+                </span>
+                {newOrderBanner.paymentMethod && (
+                  <span className="px-1.5 py-0.5 rounded bg-black/40 border border-[#C6A15B]/30 text-[9px] font-mono text-[#F8F1E7]">
+                    {newOrderBanner.paymentMethod}
+                  </span>
+                )}
+              </div>
               <p className="text-sm text-white font-medium">
-                {newOrderBanner.orderNumber} • {newOrderBanner.customerName} —{' '}
+                {newOrderBanner.customerName}
+                {newOrderBanner.city ? ` (${newOrderBanner.city})` : ''} —{' '}
                 <strong className="text-[#C6A15B]">
-                  ₹{newOrderBanner.grandTotal.toLocaleString('en-IN')}
+                  ₹{Number(newOrderBanner.grandTotal || 0).toLocaleString('en-IN')}
                 </strong>
               </p>
+              {newOrderBanner.itemsSummary && (
+                <p className="text-[11px] text-white/70 mt-0.5">{newOrderBanner.itemsSummary}</p>
+              )}
             </div>
           </div>
 

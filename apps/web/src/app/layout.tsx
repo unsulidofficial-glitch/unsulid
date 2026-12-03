@@ -63,7 +63,11 @@ export const metadata: Metadata = {
       'Architectural olfactory extraits crafted with 30% pure perfume concentration. Discover HIGH CLASS and BLACK.',
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      { url: '/icon.png', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: '/apple-icon.png',
   },
 };
 

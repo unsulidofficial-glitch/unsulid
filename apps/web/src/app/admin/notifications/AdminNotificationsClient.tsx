@@ -218,12 +218,12 @@ export default function AdminNotificationsClient() {
             <Bell className="w-4 h-4 text-emerald-400" />
           </div>
           <p className="text-sm font-medium text-white">
-            {isAndroidApk ? '24×7 Background (15s)' : 'Live Tab Poll (12s)'}
+            {isAndroidApk ? 'Instant SSE + 24×7 Sync' : 'Instant Live Stream (<1s)'}
           </p>
           <p className="text-[11px] text-white/40 mt-1">
             {isAndroidApk
-              ? 'Runs even when phone is locked'
-              : 'Checks live orders while tab is open'}
+              ? 'Zero-delay order push + overlapping burst chimes'
+              : 'Zero-delay push alerts while tab is open'}
           </p>
         </div>
 
