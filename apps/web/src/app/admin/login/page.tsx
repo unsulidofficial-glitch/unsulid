@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ShieldCheck, Lock, Mail, ArrowRight, RefreshCw, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import Container from '@/components/ui/Container';
@@ -14,13 +14,33 @@ export default function AdminLoginPage() {
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
+  // Warm up backend API (especially helpful for Render free-tier cold starts)
+  useEffect(() => {
+    fetch('/api').catch(() => {});
+  }, []);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
 
     try {
-      const res = await api.admin.login({ email: email.trim(), password });
+      let res;
+      try {
+        res = await api.admin.login({ email: email.trim(), password });
+      } catch (firstErr: any) {
+        // Retry once automatically if backend is waking up from cold start (500/502/504)
+        const msg = String(firstErr?.message || '');
+        if (msg.includes('Request failed') || msg.includes('Failed to fetch') || msg.includes('Internal')) {
+          setError('Waking up live backend server... retrying automatically');
+          await new Promise((r) => setTimeout(r, 4000));
+          res = await api.admin.login({ email: email.trim(), password });
+          setError(null);
+        } else {
+          throw firstErr;
+        }
+      }
+
       if (res?.success) {
         let target = '/admin';
         if (typeof window !== 'undefined') {

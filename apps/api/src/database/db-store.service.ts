@@ -518,17 +518,20 @@ export class DbStoreService implements OnModuleInit {
       },
     ];
 
-    // 2. Initial Super Admin
-    const adminEmail = process.env.INITIAL_ADMIN_EMAIL || 'unsulid@gmail.com';
-    const adminPassword = process.env.INITIAL_ADMIN_PASSWORD || 'unsulid@2026';
+    // 2. Initial Super Admin (Always ensure unsulid@gmail.com + optional env admin)
+    const primaryAdminEmail = 'unsulid@gmail.com';
+    const primaryAdminPass = 'unsulid@2026';
+    const envAdminEmail = (process.env.INITIAL_ADMIN_EMAIL || '').trim();
+    const envAdminPass = (process.env.INITIAL_ADMIN_PASSWORD || '').trim();
+
     const salt = await bcrypt.genSalt(10);
-    const passwordHash = await bcrypt.hash(adminPassword, salt);
-    this.adminUsers = [
+    const primaryPasswordHash = await bcrypt.hash(primaryAdminPass, salt);
+    const adminsList: AdminUserRecord[] = [
       {
         id: 'admin_super_1',
-        email: adminEmail,
+        email: primaryAdminEmail,
         name: process.env.INITIAL_ADMIN_NAME || 'UNSULID Super Admin',
-        passwordHash,
+        passwordHash: primaryPasswordHash,
         role: 'SUPER_ADMIN',
         isActive: true,
         createdAt: new Date(),
@@ -537,12 +540,32 @@ export class DbStoreService implements OnModuleInit {
         id: 'admin_order_1',
         email: 'orders@unsulid.com',
         name: 'UNSULID Order Desk',
-        passwordHash,
+        passwordHash: primaryPasswordHash,
         role: 'ORDER_MANAGER',
         isActive: true,
         createdAt: new Date(),
       },
     ];
+
+    if (
+      envAdminEmail &&
+      envAdminPass &&
+      envAdminEmail.toLowerCase() !== primaryAdminEmail.toLowerCase() &&
+      envAdminEmail.toLowerCase() !== 'orders@unsulid.com'
+    ) {
+      const envHash = await bcrypt.hash(envAdminPass, salt);
+      adminsList.push({
+        id: 'admin_super_env',
+        email: envAdminEmail,
+        name: process.env.INITIAL_ADMIN_NAME || 'UNSULID Admin',
+        passwordHash: envHash,
+        role: 'SUPER_ADMIN',
+        isActive: true,
+        createdAt: new Date(),
+      });
+    }
+
+    this.adminUsers = adminsList;
 
     // 3. Initial Launch Coupons
     this.coupons = [
