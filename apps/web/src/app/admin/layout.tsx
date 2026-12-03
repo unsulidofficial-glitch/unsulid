@@ -16,6 +16,7 @@ import {
   Menu,
   X,
   FileText,
+  Bell,
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import AdminOrderNotifier from '@/components/admin/AdminOrderNotifier';
@@ -104,6 +105,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: 'Offers & Coupons', href: '/admin/coupons', icon: Tag },
     { label: 'Order Management', href: '/admin/orders', icon: ShoppingBag },
     { label: 'Customers', href: '/admin/customers', icon: Users },
+    { label: 'Notifications', href: '/admin/notifications', icon: Bell },
     { label: 'Store Settings', href: '/admin/settings', icon: Settings },
     { label: 'Audit Trail', href: '/admin/audit-logs', icon: FileText },
   ];

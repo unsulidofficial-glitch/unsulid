@@ -6,10 +6,32 @@ import { Bell, Volume2, VolumeX, X, ArrowRight, Sparkles } from 'lucide-react';
 import { api } from '@/lib/api';
 
 /**
- * Synthesizes a bright, classic two-tone "Ka-Ching!" cash register bell chime using Web Audio API.
+ * Plays either the user's selected custom sound (localStorage / AndroidBridge)
+ * or the built-in Web Audio two-tone cash register chime.
  */
 export function playKaChingSound() {
   if (typeof window === 'undefined') return;
+
+  // Inside the Android APK, delegate sound playback to native MediaPlayer so custom phone audio files work everywhere
+  const bridge = (window as any).AndroidBridge;
+  if (bridge?.testKaChing) {
+    try {
+      bridge.testKaChing();
+      return;
+    } catch {}
+  }
+
+  // If the admin uploaded a custom sound file in desktop/web browser, play it first
+  try {
+    const customAudioData = localStorage.getItem('unsulid_custom_sound_data');
+    if (customAudioData) {
+      const audio = new Audio(customAudioData);
+      audio.volume = 1.0;
+      audio.play().catch(() => {});
+      return;
+    }
+  } catch {}
+
   try {
     const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
     if (!AudioCtx) return;
@@ -113,7 +135,11 @@ export const AdminOrderNotifier: React.FC = () => {
             });
 
             if (soundEnabled) {
-              playKaChingSound();
+              // On Android APK, background OrderMonitorService handles native playback without double-ringing
+              const isAndroidApk = Boolean((window as any).AndroidBridge);
+              if (!isAndroidApk) {
+                playKaChingSound();
+              }
             }
           }
         })
@@ -140,18 +166,24 @@ export const AdminOrderNotifier: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/admin/notifications"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#C6A15B] text-[11px] font-medium transition-colors"
+          >
+            <Bell className="w-3 h-3" />
+            <span className="hidden sm:inline">Sound Settings</span>
+            <span className="sm:hidden">Sound</span>
+          </Link>
+
           <button
             type="button"
             onClick={() => {
               playKaChingSound();
-              try {
-                (window as any).AndroidBridge?.testKaChing?.();
-              } catch {}
             }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5B0F18] text-[#F8F1E7] hover:bg-[#741522] transition-colors text-[11px] font-medium cursor-pointer"
           >
             <Sparkles className="w-3 h-3 text-[#C6A15B]" />
-            <span>Test Ka-Ching</span>
+            <span>Test Sound</span>
           </button>
 
           <button
