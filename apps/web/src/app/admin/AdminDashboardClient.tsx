@@ -13,25 +13,43 @@ import {
   AlertTriangle,
   ArrowRight,
   RefreshCw,
+  Globe,
+  Smartphone,
+  Monitor,
+  Users,
 } from 'lucide-react';
 import { api } from '@/lib/api';
 
 export default function AdminDashboardClient() {
   const [stats, setStats] = useState<any | null>(null);
+  const [live, setLive] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
 
   const loadStats = () => {
     setLoading(true);
-    api.admin
-      .getStats()
-      .then((res) => {
-        if (res?.stats) setStats(res.stats);
+    Promise.allSettled([api.admin.getStats(), api.admin.getLiveAnalytics()])
+      .then(([statsRes, liveRes]) => {
+        if (statsRes.status === 'fulfilled' && statsRes.value?.stats) {
+          setStats(statsRes.value.stats);
+        }
+        if (liveRes.status === 'fulfilled' && liveRes.value?.live) {
+          setLive(liveRes.value.live);
+        }
       })
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     loadStats();
+    const liveTimer = setInterval(() => {
+      api.admin
+        .getLiveAnalytics()
+        .then((res) => {
+          if (res?.live) setLive(res.live);
+        })
+        .catch(() => {});
+    }, 10000);
+    return () => clearInterval(liveTimer);
   }, []);
 
   if (loading && !stats) {
@@ -123,6 +141,120 @@ export default function AdminDashboardClient() {
             </span>
           </div>
           <p className="text-[11px] text-white/50 font-mono mt-1">Direct from checkout settings</p>
+        </div>
+      </div>
+
+      {/* Live Storefront Radar (Real-time Visitors & Traffic Sources) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-[#141414] border border-white/10 shadow-sm flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                <h2 className="font-serif text-xl font-medium text-white">Live Storefront Radar</h2>
+              </div>
+              <Globe className="w-4 h-4 text-[#C6A15B]" />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 mb-5">
+              <div className="p-3.5 rounded-xl bg-black/40 border border-white/5">
+                <span className="text-[10px] font-mono uppercase text-white/50 block">Live Now</span>
+                <span className="font-serif text-3xl font-bold text-emerald-400">
+                  {live?.activeCount ?? 0}
+                </span>
+              </div>
+              <div className="p-3.5 rounded-xl bg-black/40 border border-white/5">
+                <span className="text-[10px] font-mono uppercase text-white/50 block">Today Visits</span>
+                <span className="font-serif text-3xl font-bold text-white">
+                  {live?.todayVisits ?? 0}
+                </span>
+              </div>
+              <div className="p-3.5 rounded-xl bg-black/40 border border-white/5">
+                <span className="text-[10px] font-mono uppercase text-white/50 block">Active Carts</span>
+                <span className="font-serif text-xl font-bold text-[#C6A15B]">
+                  {live?.activeInCart ?? 0}
+                </span>
+              </div>
+              <div className="p-3.5 rounded-xl bg-black/40 border border-white/5">
+                <span className="text-[10px] font-mono uppercase text-white/50 block">In Checkout</span>
+                <span className="font-serif text-xl font-bold text-white">
+                  {live?.activeInCheckout ?? 0}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-white/10">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-white/40 block mb-2">
+              Traffic Sources Today
+            </span>
+            {live?.sourceBreakdown?.length ? (
+              <div className="flex flex-wrap gap-2">
+                {live.sourceBreakdown.map((src: any) => (
+                  <span
+                    key={src.source}
+                    className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-sans text-white/80"
+                  >
+                    {src.source}: <strong className="text-[#C6A15B]">{src.count}</strong>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-white/40 font-sans">Waiting for storefront visits...</p>
+            )}
+          </div>
+        </div>
+
+        <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-[#141414] border border-white/10 shadow-sm">
+          <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+            <div className="flex items-center gap-2">
+              <Users className="w-4 h-4 text-[#C6A15B]" />
+              <h2 className="font-serif text-xl font-medium text-white">Active Visitor Activity</h2>
+            </div>
+            <span className="text-[10px] font-mono uppercase text-white/40">Auto-updates 10s</span>
+          </div>
+
+          {!live?.activeVisitors?.length ? (
+            <div className="py-10 text-center text-xs text-white/40 font-sans">
+              No active storefront visitors in the last 2 minutes. Open <code className="text-white/70">/</code> on another tab to test!
+            </div>
+          ) : (
+            <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+              {live.activeVisitors.map((v: any) => (
+                <div
+                  key={v.sessionId}
+                  className="p-3 rounded-xl bg-black/40 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    {v.deviceType === 'Mobile' ? (
+                      <Smartphone className="w-4 h-4 text-[#C6A15B] shrink-0" />
+                    ) : (
+                      <Monitor className="w-4 h-4 text-white/60 shrink-0" />
+                    )}
+                    <div className="min-w-0">
+                      <span className="text-white font-medium block truncate">
+                        Viewing <code className="text-[#C6A15B]">{v.page}</code>
+                      </span>
+                      <span className="text-[11px] text-white/50">
+                        From <strong>{v.source}</strong> • {v.locationHint} • {v.deviceType}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                    {v.cartCount > 0 && (
+                      <span className="px-2 py-0.5 rounded bg-[#5B0F18] text-[#F8F1E7] text-[10px] font-mono font-semibold">
+                        Cart: {v.cartCount} (₹{v.cartTotal})
+                      </span>
+                    )}
+                    <span className="text-[10px] font-mono text-emerald-400">
+                      {v.lastSeenSecondsAgo <= 5 ? 'Live now' : `${v.lastSeenSecondsAgo}s ago`}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

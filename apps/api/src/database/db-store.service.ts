@@ -519,13 +519,15 @@ export class DbStoreService implements OnModuleInit {
     ];
 
     // 2. Initial Super Admin
+    const adminEmail = process.env.INITIAL_ADMIN_EMAIL || 'unsulid@gmail.com';
+    const adminPassword = process.env.INITIAL_ADMIN_PASSWORD || 'unsulid@2026';
     const salt = await bcrypt.genSalt(10);
-    const passwordHash = await bcrypt.hash('Admin@Unsulid2026!', salt);
+    const passwordHash = await bcrypt.hash(adminPassword, salt);
     this.adminUsers = [
       {
         id: 'admin_super_1',
-        email: 'admin@unsulid.com',
-        name: 'UNSULID Super Admin',
+        email: adminEmail,
+        name: process.env.INITIAL_ADMIN_NAME || 'UNSULID Super Admin',
         passwordHash,
         role: 'SUPER_ADMIN',
         isActive: true,

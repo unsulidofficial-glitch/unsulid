@@ -201,6 +201,9 @@ export const api = {
       if (res?.token && typeof window !== 'undefined') {
         localStorage.setItem('unsulid_admin_token', res.token);
         document.cookie = `unsulid_admin_token=${res.token}; path=/; max-age=604800; SameSite=Lax`;
+        try {
+          (window as any).AndroidBridge?.onAdminToken?.(res.token);
+        } catch {}
       }
       return res;
     },
@@ -214,6 +217,9 @@ export const api = {
         if (typeof window !== 'undefined') {
           localStorage.removeItem('unsulid_admin_token');
           document.cookie = 'unsulid_admin_token=; path=/; max-age=0; SameSite=Lax';
+          try {
+            (window as any).AndroidBridge?.onAdminLogout?.();
+          } catch {}
         }
       }
       return { success: true };
@@ -288,5 +294,21 @@ export const api = {
         body: JSON.stringify(data),
       }),
     getAuditLogs: () => request('/admin/audit-logs'),
+    getLiveAnalytics: () => request('/admin/analytics/live'),
+  },
+  analytics: {
+    heartbeat: (data: {
+      sessionId: string;
+      page: string;
+      referrer?: string;
+      utmSource?: string;
+      deviceType?: string;
+      cartCount?: number;
+      cartTotal?: number;
+    }) =>
+      request('/analytics/heartbeat', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
   },
 };

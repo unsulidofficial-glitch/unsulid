@@ -6,6 +6,7 @@ import CartToast from '@/components/cart/CartToast';
 import CartDrawer from '@/components/cart/CartDrawer';
 import GoogleAuthModal from '@/components/auth/GoogleAuthModal';
 import SideBackHomeNav from '@/components/layout/SideBackHomeNav';
+import VisitorTracker from '@/components/analytics/VisitorTracker';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -76,6 +77,7 @@ export default function RootLayout({
       <body className="font-sans bg-[#FBFBFA] text-[#0A0A0A] antialiased selection:bg-[#0A0A0A] selection:text-[#FFFFFF]">
         <AuthProvider>
           <CartProvider>
+            <VisitorTracker />
             <SideBackHomeNav />
             {children}
             <CartDrawer />

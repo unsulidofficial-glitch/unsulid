@@ -18,6 +18,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import AdminOrderNotifier from '@/components/admin/AdminOrderNotifier';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -125,6 +126,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </span>
       </header>
 
+      {/* Mobile Sidebar Backdrop */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Sidebar Navigation */}
       <aside
         className={`fixed lg:sticky top-0 left-0 bottom-0 z-40 w-64 bg-[#141414] border-r border-white/10 flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 ${
@@ -202,7 +212,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 p-5 sm:p-8 lg:p-10 max-w-7xl w-full mx-auto overflow-x-hidden">
+      <main className="flex-1 p-4 sm:p-8 lg:p-10 max-w-7xl w-full mx-auto overflow-x-hidden">
+        <AdminOrderNotifier />
         {children}
       </main>
     </div>

@@ -25,7 +25,7 @@ services:
       - key: GOOGLE_CALLBACK_URL
         sync: false
       - key: INITIAL_ADMIN_EMAIL
-        value: admin@unsulid.com
+        value: unsulid@gmail.com
       - key: INITIAL_ADMIN_PASSWORD
-        value: Admin@Unsulid2026!
+        value: unsulid@2026
 
