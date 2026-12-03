@@ -46,10 +46,12 @@ async function bootstrap() {
         return callback(null, true);
       }
 
-      // Allow any Vercel preview or production deployment (*.vercel.app)
+      // Allow unsulid.com custom domains, Vercel deployments (*.vercel.app), Render (*.onrender.com), and localhost
       try {
         const originUrl = new URL(origin);
         if (
+          originUrl.hostname === 'unsulid.com' ||
+          originUrl.hostname.endsWith('.unsulid.com') ||
           originUrl.hostname.endsWith('.vercel.app') ||
           originUrl.hostname.endsWith('.onrender.com') ||
           originUrl.hostname === 'localhost'
@@ -65,7 +67,7 @@ async function bootstrap() {
         }
       } catch {}
 
-      return callback(new Error(`Origin ${origin} not allowed by CORS`), false);
+      return callback(null, false);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
@@ -77,6 +79,7 @@ async function bootstrap() {
       'Authorization',
       'x-session-token',
       'x-admin-token',
+      'x-csrf-token',
       'x-razorpay-signature',
     ],
   });
