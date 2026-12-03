@@ -159,8 +159,8 @@ export default function AdminSettingsClient() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="pb-4 border-b border-white/10">
-        <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#C6A15B] font-bold block mb-1">
+      <div className="pb-4 border-b border-white/25">
+        <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#FFFFFF] font-bold block mb-1">
           CENTRAL CONFIGURATION
         </span>
         <h1 className="font-serif text-3xl font-medium text-white">Store &amp; Logistics Settings</h1>
@@ -171,7 +171,7 @@ export default function AdminSettingsClient() {
 
       {message && (
         <div
-          className={`p-4 rounded-xl text-xs font-sans flex items-center gap-2 ${
+          className={`p-4 rounded-md text-xs font-sans flex items-center gap-2 ${
             message.isError
               ? 'bg-red-950/80 border border-red-800 text-red-200'
               : 'bg-emerald-950/80 border border-emerald-800 text-emerald-200'
@@ -187,12 +187,12 @@ export default function AdminSettingsClient() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2 pb-2 border-b border-white/10">
+      <div className="flex flex-wrap gap-2 pb-2 border-b border-white/25">
         <button
           onClick={() => setActiveTab('SHIPPING')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-sans font-semibold transition-colors ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-sans font-semibold transition-colors ${
             activeTab === 'SHIPPING'
-              ? 'bg-[#5B0F18] text-white shadow-sm'
+              ? 'bg-[#f20b18] text-white shadow-sm'
               : 'bg-white/5 text-white/70 hover:text-white'
           }`}
         >
@@ -202,9 +202,9 @@ export default function AdminSettingsClient() {
 
         <button
           onClick={() => setActiveTab('COD')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-sans font-semibold transition-colors ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-sans font-semibold transition-colors ${
             activeTab === 'COD'
-              ? 'bg-[#5B0F18] text-white shadow-sm'
+              ? 'bg-[#f20b18] text-white shadow-sm'
               : 'bg-white/5 text-white/70 hover:text-white'
           }`}
         >
@@ -214,9 +214,9 @@ export default function AdminSettingsClient() {
 
         <button
           onClick={() => setActiveTab('PAYMENTS')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-sans font-semibold transition-colors ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-sans font-semibold transition-colors ${
             activeTab === 'PAYMENTS'
-              ? 'bg-[#5B0F18] text-white shadow-sm'
+              ? 'bg-[#f20b18] text-white shadow-sm'
               : 'bg-white/5 text-white/70 hover:text-white'
           }`}
         >
@@ -226,9 +226,9 @@ export default function AdminSettingsClient() {
 
         <button
           onClick={() => setActiveTab('STOREFRONT')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-sans font-semibold transition-colors ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-sans font-semibold transition-colors ${
             activeTab === 'STOREFRONT'
-              ? 'bg-[#5B0F18] text-white shadow-sm'
+              ? 'bg-[#f20b18] text-white shadow-sm'
               : 'bg-white/5 text-white/70 hover:text-white'
           }`}
         >
@@ -239,7 +239,7 @@ export default function AdminSettingsClient() {
 
       {/* Tab 1: Shipping Settings */}
       {activeTab === 'SHIPPING' && (
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#141414] border border-white/10 max-w-2xl">
+        <div className="p-6 sm:p-8 rounded-md bg-[#000000] border border-white/25 max-w-2xl">
           <h2 className="font-serif text-xl text-white font-medium mb-1">
             Shipping Charges &amp; Complimentary Threshold
           </h2>
@@ -263,7 +263,7 @@ export default function AdminSettingsClient() {
                     freeShippingThreshold: Number(e.target.value),
                   })
                 }
-                className="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-3 text-base font-mono font-bold text-[#C6A15B]"
+                className="w-full bg-black/60 border border-white/20 rounded-md px-4 py-3 text-base font-mono font-bold text-[#FFFFFF]"
               />
               <p className="text-[11px] text-white/40 mt-1">
                 Currently set to free delivery on orders above ₹{shippingForm.freeShippingThreshold}.
@@ -285,7 +285,7 @@ export default function AdminSettingsClient() {
                     standardShippingFee: Number(e.target.value),
                   })
                 }
-                className="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-3 text-sm font-mono text-white"
+                className="w-full bg-black/60 border border-white/20 rounded-md px-4 py-3 text-sm font-mono text-white"
               />
               <p className="text-[11px] text-white/40 mt-1">
                 Charged when cart subtotal is below the free shipping threshold.
@@ -295,7 +295,7 @@ export default function AdminSettingsClient() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-[#5B0F18] hover:bg-[#741522] text-white font-semibold flex items-center gap-2 shadow-md cursor-pointer"
+              className="px-6 py-3 rounded-md bg-[#f20b18] hover:bg-[#d90915] text-white font-semibold flex items-center gap-2 shadow-md cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? 'Saving...' : 'Save Shipping Settings'}</span>
@@ -306,7 +306,7 @@ export default function AdminSettingsClient() {
 
       {/* Tab 2: COD Settings */}
       {activeTab === 'COD' && (
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#141414] border border-white/10 max-w-2xl">
+        <div className="p-6 sm:p-8 rounded-md bg-[#000000] border border-white/25 max-w-2xl">
           <h2 className="font-serif text-xl text-white font-medium mb-1">
             Cash on Delivery (COD) Configuration
           </h2>
@@ -315,7 +315,7 @@ export default function AdminSettingsClient() {
           </p>
 
           <form onSubmit={handleSaveCod} className="space-y-5 text-xs font-sans">
-            <div className="p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+            <div className="p-4 rounded-md bg-black/40 border border-white/25 flex items-center justify-between">
               <div>
                 <strong className="text-white text-sm block">Enable Cash on Delivery</strong>
                 <p className="text-white/50 text-[11px]">
@@ -326,7 +326,7 @@ export default function AdminSettingsClient() {
                 type="checkbox"
                 checked={codForm.codEnabled}
                 onChange={(e) => setCodForm({ ...codForm, codEnabled: e.target.checked })}
-                className="w-5 h-5 accent-[#5B0F18] cursor-pointer"
+                className="w-5 h-5 accent-[#f20b18] cursor-pointer"
               />
             </div>
 
@@ -342,7 +342,7 @@ export default function AdminSettingsClient() {
                 onChange={(e) =>
                   setCodForm({ ...codForm, codHandlingFee: Number(e.target.value) })
                 }
-                className="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-3 text-base font-mono font-bold text-[#C6A15B]"
+                className="w-full bg-black/60 border border-white/20 rounded-md px-4 py-3 text-base font-mono font-bold text-[#FFFFFF]"
               />
               <p className="text-[11px] text-white/40 mt-1">
                 Additional fee added to checkout total when COD is selected.
@@ -361,7 +361,7 @@ export default function AdminSettingsClient() {
                   onChange={(e) =>
                     setCodForm({ ...codForm, minCodOrderValue: Number(e.target.value) })
                   }
-                  className="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm font-mono text-white"
+                  className="w-full bg-black/60 border border-white/20 rounded-md px-4 py-2.5 text-sm font-mono text-white"
                 />
               </div>
 
@@ -376,7 +376,7 @@ export default function AdminSettingsClient() {
                   onChange={(e) =>
                     setCodForm({ ...codForm, maxCodOrderValue: Number(e.target.value) })
                   }
-                  className="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm font-mono text-white"
+                  className="w-full bg-black/60 border border-white/20 rounded-md px-4 py-2.5 text-sm font-mono text-white"
                 />
               </div>
             </div>
@@ -384,7 +384,7 @@ export default function AdminSettingsClient() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-[#5B0F18] hover:bg-[#741522] text-white font-semibold flex items-center gap-2 shadow-md cursor-pointer"
+              className="px-6 py-3 rounded-md bg-[#f20b18] hover:bg-[#d90915] text-white font-semibold flex items-center gap-2 shadow-md cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? 'Saving...' : 'Save COD Settings'}</span>
@@ -395,7 +395,7 @@ export default function AdminSettingsClient() {
 
       {/* Tab 3: Payments Toggle */}
       {activeTab === 'PAYMENTS' && (
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#141414] border border-white/10 max-w-2xl">
+        <div className="p-6 sm:p-8 rounded-md bg-[#000000] border border-white/25 max-w-2xl">
           <h2 className="font-serif text-xl text-white font-medium mb-1">
             Payment Gateways &amp; Methods
           </h2>
@@ -404,7 +404,7 @@ export default function AdminSettingsClient() {
           </p>
 
           <form onSubmit={handleSavePayments} className="space-y-4 text-xs font-sans">
-            <div className="p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+            <div className="p-4 rounded-md bg-black/40 border border-white/25 flex items-center justify-between">
               <div>
                 <strong className="text-white text-sm block">Prepaid Razorpay Gateway</strong>
                 <p className="text-white/50 text-[11px]">
@@ -417,11 +417,11 @@ export default function AdminSettingsClient() {
                 onChange={(e) =>
                   setPaymentForm({ ...paymentForm, prepaidEnabled: e.target.checked })
                 }
-                className="w-5 h-5 accent-[#5B0F18] cursor-pointer"
+                className="w-5 h-5 accent-[#f20b18] cursor-pointer"
               />
             </div>
 
-            <div className="p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+            <div className="p-4 rounded-md bg-black/40 border border-white/25 flex items-center justify-between">
               <div>
                 <strong className="text-white text-sm block">Cash on Delivery (COD)</strong>
                 <p className="text-white/50 text-[11px]">
@@ -432,14 +432,14 @@ export default function AdminSettingsClient() {
                 type="checkbox"
                 checked={paymentForm.codEnabled}
                 onChange={(e) => setPaymentForm({ ...paymentForm, codEnabled: e.target.checked })}
-                className="w-5 h-5 accent-[#5B0F18] cursor-pointer"
+                className="w-5 h-5 accent-[#f20b18] cursor-pointer"
               />
             </div>
 
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-[#5B0F18] hover:bg-[#741522] text-white font-semibold flex items-center gap-2 shadow-md cursor-pointer mt-4"
+              className="px-6 py-3 rounded-md bg-[#f20b18] hover:bg-[#d90915] text-white font-semibold flex items-center gap-2 shadow-md cursor-pointer mt-4"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? 'Saving...' : 'Save Payment Toggles'}</span>
@@ -450,7 +450,7 @@ export default function AdminSettingsClient() {
 
       {/* Tab 4: Storefront & Announcement Bar */}
       {activeTab === 'STOREFRONT' && (
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#141414] border border-white/10 max-w-2xl">
+        <div className="p-6 sm:p-8 rounded-md bg-[#000000] border border-white/25 max-w-2xl">
           <h2 className="font-serif text-xl text-white font-medium mb-1">
             Storefront Announcement &amp; Contact Info
           </h2>
@@ -473,7 +473,7 @@ export default function AdminSettingsClient() {
                     announcementBarMessage: e.target.value,
                   })
                 }
-                className="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#C6A15B]"
+                className="w-full bg-black/60 border border-white/20 rounded-md px-4 py-3 text-sm text-white focus:outline-none focus:border-[#FFFFFF]"
               />
             </div>
 
@@ -488,7 +488,7 @@ export default function AdminSettingsClient() {
                   onChange={(e) =>
                     setStorefrontForm({ ...storefrontForm, storePhone: e.target.value })
                   }
-                  className="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-xs text-white"
+                  className="w-full bg-black/60 border border-white/20 rounded-md px-4 py-2.5 text-xs text-white"
                 />
               </div>
 
@@ -502,7 +502,7 @@ export default function AdminSettingsClient() {
                   onChange={(e) =>
                     setStorefrontForm({ ...storefrontForm, storeEmail: e.target.value })
                   }
-                  className="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-xs text-white"
+                  className="w-full bg-black/60 border border-white/20 rounded-md px-4 py-2.5 text-xs text-white"
                 />
               </div>
             </div>
@@ -510,7 +510,7 @@ export default function AdminSettingsClient() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-[#5B0F18] hover:bg-[#741522] text-white font-semibold flex items-center gap-2 shadow-md cursor-pointer mt-2"
+              className="px-6 py-3 rounded-md bg-[#f20b18] hover:bg-[#d90915] text-white font-semibold flex items-center gap-2 shadow-md cursor-pointer mt-2"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? 'Saving...' : 'Save Storefront Settings'}</span>

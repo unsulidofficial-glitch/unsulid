@@ -109,9 +109,9 @@ export default function AdminCouponsClient() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="pb-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pb-4 border-b border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#C6A15B] font-bold block mb-1">
+          <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#FFFFFF] font-bold block mb-1">
             MARKETING &amp; PRIVILEGES
           </span>
           <h1 className="font-serif text-3xl font-medium text-white">
@@ -124,7 +124,7 @@ export default function AdminCouponsClient() {
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5B0F18] hover:bg-[#741522] text-white text-xs font-sans font-semibold transition-colors self-start sm:self-center"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#f20b18] hover:bg-[#d90915] text-white text-xs font-sans font-semibold transition-colors self-start sm:self-center"
         >
           <Plus className="w-4 h-4" />
           <span>Create New Promo Code</span>
@@ -133,7 +133,7 @@ export default function AdminCouponsClient() {
 
       {message && (
         <div
-          className={`p-4 rounded-xl text-xs font-sans flex items-center gap-2 ${
+          className={`p-4 rounded-md text-xs font-sans flex items-center gap-2 ${
             message.isError
               ? 'bg-red-950/80 border border-red-800 text-red-200'
               : 'bg-emerald-950/80 border border-emerald-800 text-emerald-200'
@@ -149,9 +149,9 @@ export default function AdminCouponsClient() {
       )}
 
       {/* Coupons Table */}
-      <div className="p-6 rounded-2xl bg-[#141414] border border-white/10 shadow-sm overflow-x-auto">
+      <div className="p-6 rounded-md bg-[#000000] border border-white/25 shadow-sm overflow-x-auto">
         <table className="w-full text-left text-xs font-sans">
-          <thead className="text-white/40 uppercase tracking-wider text-[10px] border-b border-white/10">
+          <thead className="text-white/40 uppercase tracking-wider text-[10px] border-b border-white/25">
             <tr>
               <th className="pb-3">Promo Code</th>
               <th className="pb-3">Campaign Name</th>
@@ -165,7 +165,7 @@ export default function AdminCouponsClient() {
           <tbody className="divide-y divide-white/5">
             {coupons.map((c) => (
               <tr key={c.id} className="hover:bg-white/5 transition-colors">
-                <td className="py-4 font-mono font-bold text-sm text-[#C6A15B]">{c.code}</td>
+                <td className="py-4 font-mono font-bold text-sm text-[#FFFFFF]">{c.code}</td>
                 <td className="py-4 text-white font-medium">{c.name}</td>
                 <td className="py-4 font-mono text-white">
                   {c.discountType === 'PERCENTAGE'
@@ -209,8 +209,8 @@ export default function AdminCouponsClient() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#141414] rounded-3xl border border-white/15 p-6 sm:p-8 shadow-2xl text-white">
-            <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+          <div className="w-full max-w-lg bg-[#000000] rounded-md border border-white/25 p-6 sm:p-8 shadow-2xl text-white">
+            <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/25">
               <h2 className="font-serif text-2xl font-medium">Create New Privilege Coupon</h2>
               <button
                 onClick={() => setIsModalOpen(false)}
@@ -230,7 +230,7 @@ export default function AdminCouponsClient() {
                     value={form.code}
                     onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
                     placeholder="e.g. VIP20"
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase text-[#C6A15B] focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2.5 text-sm font-mono uppercase text-[#FFFFFF] focus:outline-none focus:border-[#FFFFFF]"
                   />
                 </div>
 
@@ -244,7 +244,7 @@ export default function AdminCouponsClient() {
                         discountType: e.target.value as 'PERCENTAGE' | 'FIXED',
                       })
                     }
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FFFFFF]"
                   >
                     <option value="PERCENTAGE">Percentage (%)</option>
                     <option value="FIXED">Flat Amount (₹)</option>
@@ -260,7 +260,7 @@ export default function AdminCouponsClient() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="e.g. Inaugural VIP Privilege 20% Off"
-                  className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#C6A15B]"
+                  className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#FFFFFF]"
                 />
               </div>
 
@@ -275,7 +275,7 @@ export default function AdminCouponsClient() {
                     min={1}
                     value={form.discountValue}
                     onChange={(e) => setForm({ ...form, discountValue: Number(e.target.value) })}
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-sm font-mono text-white"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3 py-2 text-sm font-mono text-white"
                   />
                 </div>
 
@@ -287,7 +287,7 @@ export default function AdminCouponsClient() {
                     min={0}
                     value={form.minOrderValue}
                     onChange={(e) => setForm({ ...form, minOrderValue: Number(e.target.value) })}
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-sm font-mono text-white"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3 py-2 text-sm font-mono text-white"
                   />
                 </div>
 
@@ -298,7 +298,7 @@ export default function AdminCouponsClient() {
                     value={form.maxDiscount}
                     onChange={(e) => setForm({ ...form, maxDiscount: Number(e.target.value) })}
                     placeholder="Optional"
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-sm font-mono text-white"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3 py-2 text-sm font-mono text-white"
                   />
                 </div>
               </div>
@@ -310,7 +310,7 @@ export default function AdminCouponsClient() {
                     type="number"
                     value={form.usageLimit}
                     onChange={(e) => setForm({ ...form, usageLimit: Number(e.target.value) })}
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2 text-sm font-mono text-white"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2 text-sm font-mono text-white"
                   />
                 </div>
 
@@ -321,7 +321,7 @@ export default function AdminCouponsClient() {
                     required
                     value={form.endDate}
                     onChange={(e) => setForm({ ...form, endDate: e.target.value })}
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2 text-sm font-mono text-white"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2 text-sm font-mono text-white"
                   />
                 </div>
               </div>
@@ -330,13 +330,13 @@ export default function AdminCouponsClient() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="flex-1 py-3 rounded-xl border border-white/15 text-xs font-semibold hover:bg-white/5"
+                  className="flex-1 py-3 rounded-md border border-white/25 text-xs font-semibold hover:bg-white/5"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-semibold text-xs hover:bg-[#741522]"
+                  className="flex-1 py-3 rounded-md bg-[#f20b18] text-[#FFFFFF] font-semibold text-xs hover:bg-[#d90915]"
                 >
                   Create Coupon
                 </button>

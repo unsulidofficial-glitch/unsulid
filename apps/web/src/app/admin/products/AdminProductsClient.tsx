@@ -222,9 +222,9 @@ export default function AdminProductsClient() {
   return (
     <div className="space-y-8 font-sans">
       {/* Page Header */}
-      <div className="pb-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pb-4 border-b border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#C6A15B] font-bold block mb-1">
+          <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#FFFFFF] font-bold block mb-1">
             CATALOG CONTROL
           </span>
           <h1 className="font-serif text-3xl font-medium text-white">
@@ -241,16 +241,16 @@ export default function AdminProductsClient() {
               setIsAddModalOpen(true);
               setMessage(null);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#5B0F18] hover:bg-[#741522] text-xs font-semibold text-[#F8F1E7] border border-[#C6A15B]/30 shadow-lg transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#f20b18] hover:bg-[#d90915] text-xs font-semibold text-[#FFFFFF] border border-[#FFFFFF]/30 shadow-lg transition-all cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-[#C6A15B]" />
+            <Plus className="w-4 h-4 text-[#FFFFFF]" />
             <span>Add New Product</span>
           </button>
 
           <button
             onClick={loadProducts}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-white border border-white/10 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 hover:bg-white/10 text-xs text-white border border-white/25 transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Reload Catalog</span>
@@ -260,7 +260,7 @@ export default function AdminProductsClient() {
 
       {message && (
         <div
-          className={`p-4 rounded-xl text-xs font-sans flex items-center justify-between gap-2 shadow-lg ${
+          className={`p-4 rounded-md text-xs font-sans flex items-center justify-between gap-2 shadow-lg ${
             message.isError
               ? 'bg-red-950/80 border border-red-800 text-red-200'
               : 'bg-emerald-950/80 border border-emerald-800 text-emerald-200'
@@ -285,11 +285,11 @@ export default function AdminProductsClient() {
         {products.map((prod) => (
           <div
             key={prod.id}
-            className="p-6 rounded-2xl bg-[#141414] border border-white/10 shadow-sm flex flex-col justify-between hover:border-white/20 transition-all"
+            className="p-6 rounded-md bg-[#000000] border border-white/25 shadow-sm flex flex-col justify-between hover:border-white/20 transition-all"
           >
             <div>
               <div className="flex items-start gap-4 mb-4">
-                <div className="relative w-20 h-24 rounded-xl bg-black/60 overflow-hidden shrink-0 border border-white/10">
+                <div className="relative w-20 h-24 rounded-md bg-black/60 overflow-hidden shrink-0 border border-white/25">
                   <Image
                     src={prod.images?.[0]?.url || `/images/products/${prod.slug}-quiet-luxury.jpg`}
                     alt={prod.name}
@@ -300,10 +300,10 @@ export default function AdminProductsClient() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] uppercase font-mono tracking-widest text-[#C6A15B] font-bold truncate">
+                    <span className="text-[10px] uppercase font-mono tracking-widest text-[#FFFFFF] font-bold truncate">
                       {prod.category}
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-[#5B0F18] text-white shrink-0">
+                    <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-[#f20b18] text-white shrink-0">
                       {prod.status}
                     </span>
                   </div>
@@ -313,7 +313,7 @@ export default function AdminProductsClient() {
               </div>
 
               {/* Pricing & Stock Details */}
-              <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-black/40 border border-white/5 mb-4 text-xs font-sans">
+              <div className="grid grid-cols-3 gap-3 p-4 rounded-md bg-black/40 border border-white/25 mb-4 text-xs font-sans">
                 <div>
                   <span className="text-white/40 block text-[10px]">MRP</span>
                   <strong className="text-white font-mono text-sm">
@@ -321,8 +321,8 @@ export default function AdminProductsClient() {
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[#C6A15B] block text-[10px] font-bold">SELLING PRICE</span>
-                  <strong className="text-[#C6A15B] font-mono text-base font-bold">
+                  <span className="text-[#FFFFFF] block text-[10px] font-bold">SELLING PRICE</span>
+                  <strong className="text-[#FFFFFF] font-mono text-base font-bold">
                     ₹{prod.sellingPrice?.toLocaleString('en-IN') || 0}
                   </strong>
                 </div>
@@ -337,7 +337,7 @@ export default function AdminProductsClient() {
               </p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+            <div className="mt-6 pt-4 border-t border-white/25 flex items-center justify-between gap-2">
               <span className="text-[11px] text-white/40 font-mono truncate">
                 Slug: <code className="text-white/70">{prod.slug}</code>
               </span>
@@ -345,16 +345,16 @@ export default function AdminProductsClient() {
                 <button
                   type="button"
                   onClick={() => setDeleteConfirmSlug(prod.slug)}
-                  className="p-2 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-800/40 transition-colors"
+                  className="p-2 rounded-md bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-800/40 transition-colors"
                   title="Delete product"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => handleEditClick(prod)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5B0F18] hover:bg-[#741522] text-white text-xs font-sans font-semibold transition-colors shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#f20b18] hover:bg-[#d90915] text-white text-xs font-sans font-semibold transition-colors shadow-sm"
                 >
-                  <Edit2 className="w-3.5 h-3.5 text-[#C6A15B]" />
+                  <Edit2 className="w-3.5 h-3.5 text-[#FFFFFF]" />
                   <span>Edit Price &amp; Stock</span>
                 </button>
               </div>
@@ -366,7 +366,7 @@ export default function AdminProductsClient() {
       {/* Delete Confirmation Modal */}
       {deleteConfirmSlug && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-sm bg-[#141414] rounded-3xl border border-red-900/50 p-6 shadow-2xl text-white">
+          <div className="w-full max-w-sm bg-[#000000] rounded-md border border-red-900/50 p-6 shadow-2xl text-white">
             <h3 className="font-serif text-xl font-medium text-white mb-2">Delete Product</h3>
             <p className="text-xs text-white/60 mb-6 font-sans">
               Are you sure you want to remove <strong className="text-white font-mono">{deleteConfirmSlug}</strong> from the catalog? This action will immediately remove it from the storefront.
@@ -375,14 +375,14 @@ export default function AdminProductsClient() {
               <button
                 type="button"
                 onClick={() => setDeleteConfirmSlug(null)}
-                className="flex-1 py-2.5 rounded-xl border border-white/15 text-xs font-semibold hover:bg-white/5"
+                className="flex-1 py-2.5 rounded-md border border-white/25 text-xs font-semibold hover:bg-white/5"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => handleDeleteProduct(deleteConfirmSlug)}
-                className="flex-1 py-2.5 rounded-xl bg-red-800 hover:bg-red-700 text-white text-xs font-semibold"
+                className="flex-1 py-2.5 rounded-md bg-red-800 hover:bg-red-700 text-white text-xs font-semibold"
               >
                 Confirm Delete
               </button>
@@ -394,10 +394,10 @@ export default function AdminProductsClient() {
       {/* Add New Product Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
-          <div className="w-full max-w-2xl bg-[#141414] rounded-3xl border border-white/15 p-6 sm:p-8 shadow-2xl text-white my-8 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+          <div className="w-full max-w-2xl bg-[#000000] rounded-md border border-white/25 p-6 sm:p-8 shadow-2xl text-white my-8 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/25">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#5B0F18] text-[#C6A15B] flex items-center justify-center border border-[#C6A15B]/30 shadow-md">
+                <div className="w-10 h-10 rounded-md bg-[#f20b18] text-[#FFFFFF] flex items-center justify-center border border-[#FFFFFF]/30 shadow-md">
                   <Sparkles className="w-5 h-5 stroke-[1.75]" />
                 </div>
                 <div>
@@ -423,7 +423,7 @@ export default function AdminProductsClient() {
                 </label>
                 <div className="flex flex-col sm:flex-row gap-4 items-start">
                   {/* Live Image Preview */}
-                  <div className="relative w-28 h-32 rounded-2xl bg-black/60 border border-white/15 overflow-hidden shrink-0 flex items-center justify-center group shadow-md">
+                  <div className="relative w-28 h-32 rounded-md bg-black/60 border border-white/25 overflow-hidden shrink-0 flex items-center justify-center group shadow-md">
                     {newProduct.imageUrl ? (
                       <Image
                         src={newProduct.imageUrl}
@@ -453,9 +453,9 @@ export default function AdminProductsClient() {
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center gap-2 transition-colors border border-white/10"
+                        className="px-4 py-2 rounded-md bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center gap-2 transition-colors border border-white/25"
                       >
-                        <Upload className="w-3.5 h-3.5 text-[#C6A15B]" />
+                        <Upload className="w-3.5 h-3.5 text-[#FFFFFF]" />
                         <span>Upload Photo from Device</span>
                       </button>
                       <span className="text-[11px] text-white/40 font-mono">PNG, JPG up to 5MB</span>
@@ -470,13 +470,13 @@ export default function AdminProductsClient() {
                           setNewProduct({ ...newProduct, imageUrl: e.target.value })
                         }
                         placeholder="Or enter image URL (e.g. /images/products/...)"
-                        className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B]"
+                        className="w-full bg-black/60 border border-white/25 rounded-md px-3 py-2 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFFFFF]"
                       />
                     </div>
 
                     {/* Quick Preset Selector */}
                     <div>
-                      <span className="text-[10px] uppercase font-mono text-[#C6A15B] tracking-wider block mb-1">
+                      <span className="text-[10px] uppercase font-mono text-[#FFFFFF] tracking-wider block mb-1">
                         Or select brand flacon design:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -487,8 +487,8 @@ export default function AdminProductsClient() {
                             onClick={() => setNewProduct({ ...newProduct, imageUrl: p.url })}
                             className={`px-2.5 py-1 rounded-lg text-[10px] font-sans transition-colors ${
                               newProduct.imageUrl === p.url
-                                ? 'bg-[#5B0F18] text-[#C6A15B] border border-[#C6A15B]/50 font-bold'
-                                : 'bg-black/40 text-white/60 hover:text-white border border-white/10'
+                                ? 'bg-[#f20b18] text-[#FFFFFF] border border-[#FFFFFF]/50 font-bold'
+                                : 'bg-black/40 text-white/60 hover:text-white border border-white/25'
                             }`}
                           >
                             {p.label}
@@ -512,7 +512,7 @@ export default function AdminProductsClient() {
                     value={newProduct.name}
                     onChange={(e) => handleNameChange(e.target.value)}
                     placeholder="e.g. ROYAL OUD, VELVET ROSE"
-                    className="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/25 rounded-md px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFFFFF]"
                   />
                 </div>
 
@@ -531,7 +531,7 @@ export default function AdminProductsClient() {
                       })
                     }
                     placeholder="e.g. royal-oud"
-                    className="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white/90 placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/25 rounded-md px-3.5 py-2.5 text-sm font-mono text-white/90 placeholder:text-white/30 focus:outline-none focus:border-[#FFFFFF]"
                   />
                 </div>
               </div>
@@ -543,7 +543,7 @@ export default function AdminProductsClient() {
                   <select
                     value={newProduct.category}
                     onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
-                    className="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/25 rounded-md px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FFFFFF]"
                   >
                     <option value="Everyday Fragrance">Everyday Fragrance</option>
                     <option value="Evening Fragrance">Evening Fragrance</option>
@@ -566,7 +566,7 @@ export default function AdminProductsClient() {
                       setNewProduct({ ...newProduct, bottleSize: e.target.value })
                     }
                     placeholder="e.g. 50ml Eau de Parfum"
-                    className="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/25 rounded-md px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFFFFF]"
                   />
                 </div>
               </div>
@@ -574,7 +574,7 @@ export default function AdminProductsClient() {
               {/* Pricing & Stock */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-[#C6A15B] font-bold mb-1">
+                  <label className="block text-[#FFFFFF] font-bold mb-1">
                     Selling Price (₹) *
                   </label>
                   <input
@@ -586,7 +586,7 @@ export default function AdminProductsClient() {
                       setNewProduct({ ...newProduct, sellingPrice: e.target.value })
                     }
                     placeholder="e.g. 1799"
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2.5 text-base font-mono font-bold text-[#C6A15B] focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2.5 text-base font-mono font-bold text-[#FFFFFF] focus:outline-none focus:border-[#FFFFFF]"
                   />
                   <p className="text-[10px] text-white/40 mt-1">Customer checkout price</p>
                 </div>
@@ -601,7 +601,7 @@ export default function AdminProductsClient() {
                     value={newProduct.mrp}
                     onChange={(e) => setNewProduct({ ...newProduct, mrp: e.target.value })}
                     placeholder="e.g. 2499"
-                    className="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/25 rounded-md px-3.5 py-2.5 text-sm font-mono text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFFFFF]"
                   />
                   <p className="text-[10px] text-white/40 mt-1">Strikethrough original price</p>
                 </div>
@@ -615,7 +615,7 @@ export default function AdminProductsClient() {
                     value={newProduct.stock}
                     onChange={(e) => setNewProduct({ ...newProduct, stock: e.target.value })}
                     placeholder="e.g. 150"
-                    className="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/25 rounded-md px-3.5 py-2.5 text-sm font-mono text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFFFFF]"
                   />
                   <p className="text-[10px] text-white/40 mt-1">Surat warehouse units</p>
                 </div>
@@ -630,7 +630,7 @@ export default function AdminProductsClient() {
                     onChange={(e) =>
                       setNewProduct({ ...newProduct, status: e.target.value as any })
                     }
-                    className="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/25 rounded-md px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FFFFFF]"
                   >
                     <option value="ACTIVE">ACTIVE (Live on Storefront)</option>
                     <option value="COMING_SOON">COMING_SOON (Upcoming Preview)</option>
@@ -645,7 +645,7 @@ export default function AdminProductsClient() {
                     value={newProduct.occasion}
                     onChange={(e) => setNewProduct({ ...newProduct, occasion: e.target.value })}
                     placeholder="e.g. Parties, Office, Celebrations"
-                    className="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/25 rounded-md px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFFFFF]"
                   />
                 </div>
               </div>
@@ -661,28 +661,28 @@ export default function AdminProductsClient() {
                   value={newProduct.description}
                   onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })}
                   placeholder="Describe the perfume's olfactory character, mood, and presence..."
-                  className="w-full bg-black/60 border border-white/15 rounded-xl p-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#C6A15B] leading-relaxed"
+                  className="w-full bg-black/60 border border-white/25 rounded-md p-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFFFFF] leading-relaxed"
                 />
               </div>
 
-              <div className="pt-3 border-t border-white/10 flex gap-3">
+              <div className="pt-3 border-t border-white/25 flex gap-3">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="flex-1 py-3 rounded-xl border border-white/15 text-xs font-semibold hover:bg-white/5 transition-colors cursor-pointer"
+                  className="flex-1 py-3 rounded-md border border-white/25 text-xs font-semibold hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="flex-1 py-3 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-semibold text-xs hover:bg-[#741522] transition-colors flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                  className="flex-1 py-3 rounded-md bg-[#f20b18] text-[#FFFFFF] font-semibold text-xs hover:bg-[#d90915] transition-colors flex items-center justify-center gap-2 shadow-lg cursor-pointer"
                 >
                   {creating ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
                   ) : (
                     <>
-                      <Plus className="w-4 h-4 text-[#C6A15B]" />
+                      <Plus className="w-4 h-4 text-[#FFFFFF]" />
                       <span>Publish to Storefront</span>
                     </>
                   )}
@@ -696,8 +696,8 @@ export default function AdminProductsClient() {
       {/* Edit Price & Stock Modal */}
       {editingProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#141414] rounded-3xl border border-white/15 p-6 sm:p-8 shadow-2xl text-white">
-            <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+          <div className="w-full max-w-lg bg-[#000000] rounded-md border border-white/25 p-6 sm:p-8 shadow-2xl text-white">
+            <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/25">
               <h2 className="font-serif text-2xl font-medium">
                 Edit {editingProduct.name} Pricing
               </h2>
@@ -723,7 +723,7 @@ export default function AdminProductsClient() {
                     onChange={(e) =>
                       setEditingProduct({ ...editingProduct, sellingPrice: e.target.value })
                     }
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2.5 text-base font-mono font-bold text-[#C6A15B] focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2.5 text-base font-mono font-bold text-[#FFFFFF] focus:outline-none focus:border-[#FFFFFF]"
                   />
                   <p className="text-[10px] text-white/40 mt-1">
                     Price charged to customer at checkout.
@@ -740,7 +740,7 @@ export default function AdminProductsClient() {
                     onChange={(e) =>
                       setEditingProduct({ ...editingProduct, mrp: e.target.value })
                     }
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-[#FFFFFF]"
                   />
                   <p className="text-[10px] text-white/40 mt-1">Strikethrough list price.</p>
                 </div>
@@ -759,7 +759,7 @@ export default function AdminProductsClient() {
                     onChange={(e) =>
                       setEditingProduct({ ...editingProduct, stock: e.target.value })
                     }
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-[#FFFFFF]"
                   />
                 </div>
 
@@ -770,7 +770,7 @@ export default function AdminProductsClient() {
                     onChange={(e) =>
                       setEditingProduct({ ...editingProduct, status: e.target.value })
                     }
-                    className="w-full bg-black/60 border border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C6A15B]"
+                    className="w-full bg-black/60 border border-white/20 rounded-md px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FFFFFF]"
                   >
                     <option value="ACTIVE">ACTIVE (Purchasable)</option>
                     <option value="COMING_SOON">COMING_SOON</option>
@@ -783,14 +783,14 @@ export default function AdminProductsClient() {
                 <button
                   type="button"
                   onClick={() => setEditingProduct(null)}
-                  className="flex-1 py-3 rounded-xl border border-white/15 text-xs font-semibold hover:bg-white/5"
+                  className="flex-1 py-3 rounded-md border border-white/25 text-xs font-semibold hover:bg-white/5"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 py-3 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-semibold text-xs hover:bg-[#741522] flex items-center justify-center gap-2"
+                  className="flex-1 py-3 rounded-md bg-[#f20b18] text-[#FFFFFF] font-semibold text-xs hover:bg-[#d90915] flex items-center justify-center gap-2"
                 >
                   {saving ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />

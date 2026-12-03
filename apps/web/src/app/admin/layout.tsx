@@ -123,15 +123,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-white flex flex-col lg:flex-row font-sans">
+    <div className="min-h-screen bg-black text-white flex flex-col lg:flex-row font-sans">
       {/* Mobile Top Header (Hidden inside Android APK because native top bar hosts ☰ 3-line menu directly) */}
       {!isAndroidApk && (
-        <header className="lg:hidden h-14 bg-[#0C0D10] border-b border-white/[0.08] px-4 flex items-center justify-between sticky top-0 z-40">
+        <header className="lg:hidden h-14 bg-black border-b border-white/25 px-4 flex items-center justify-between sticky top-0 z-40">
           <div className="flex items-center gap-2.5">
             <button
               data-admin-menu-btn="true"
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="p-1.5 rounded-md border border-white/10 bg-[#121318] text-white hover:border-[#7A1624] transition-colors"
+              className="p-1.5 rounded border border-white/30 bg-black text-white hover:border-[#f20b18] transition-colors"
             >
               {isSidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -139,7 +139,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               UNSULID® ADMIN
             </span>
           </div>
-          <span className="px-2.5 py-0.5 rounded-md text-[9px] font-mono font-semibold bg-gradient-to-r from-[#5B0F18] to-[#2C080E] border border-[#8D1B2B]/40 text-white">
+          <span className="px-2.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#f20b18] text-white">
             {admin?.role || 'SUPER_ADMIN'}
           </span>
         </header>
@@ -148,33 +148,33 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Mobile Sidebar Backdrop */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/75 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-30 bg-black/80 backdrop-blur-xs lg:hidden"
           onClick={() => setIsSidebarOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      {/* Sidebar Navigation — Vercel Midnight Black + Charcoal Gray + Subtle Burgundy Accent */}
+      {/* Sidebar Navigation — Pure Vercel Black + White Borders + 20% Vibrant Red #f20b18 */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 bottom-0 z-40 w-64 bg-[#0B0C0F] border-r border-white/[0.08] flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed lg:sticky top-0 left-0 bottom-0 z-40 w-64 bg-black border-r border-white/25 flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div>
           {/* Brand Logo Header */}
-          <div className="p-6 border-b border-white/[0.08] bg-gradient-to-br from-[#5B0F18]/15 via-transparent to-transparent">
+          <div className="p-6 border-b border-white/25">
             <Link href="/admin" className="block">
-              <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#E2B5BD] font-semibold block mb-1">
+              <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#f20b18] font-bold block mb-1">
                 EXECUTIVE CONTROL
               </span>
-              <h2 className="font-serif text-2xl font-semibold tracking-wider text-white">
-                UNSULID<span className="text-xs text-[#A62436]">®</span>
+              <h2 className="font-serif text-2xl font-bold tracking-wider text-white">
+                UNSULID<span className="text-xs text-[#f20b18]">®</span>
               </h2>
             </Link>
           </div>
 
           {/* Navigation Links */}
-          <nav className="p-3 space-y-1">
+          <nav className="p-3 space-y-1.5">
             {navItems.map((item) => {
               const isActive =
                 item.href === '/admin' ? pathname === '/admin' : pathname.startsWith(item.href);
@@ -185,10 +185,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsSidebarOpen(false)}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-sans font-medium transition-all ${
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-xs font-sans font-medium transition-all ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#5B0F18]/80 via-[#28090E]/90 to-[#14151A] text-white border border-[#8D1B2B]/50 font-semibold'
-                      : 'text-white/65 hover:bg-white/[0.04] hover:text-white border border-transparent'
+                      ? 'bg-[#f20b18] text-white border border-[#f20b18] font-semibold'
+                      : 'text-white/80 hover:bg-white/5 hover:text-white border border-white/15 hover:border-white/35'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -200,11 +200,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
 
         {/* Sidebar Footer */}
-        <div className="p-4 border-t border-white/[0.08] space-y-3">
-          <div className="px-3 py-2.5 rounded-lg bg-[#121317] border border-white/[0.07]">
-            <span className="text-[10px] font-mono text-white/45 block">Logged in as</span>
+        <div className="p-4 border-t border-white/25 space-y-3">
+          <div className="px-3 py-2.5 rounded-md bg-black border border-white/25">
+            <span className="text-[10px] font-mono text-white/50 block">Logged in as</span>
             <strong className="text-xs text-white block truncate">{admin?.email}</strong>
-            <span className="inline-block mt-1.5 px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-[#5B0F18]/60 border border-[#8D1B2B]/40 text-white uppercase">
+            <span className="inline-block mt-1.5 px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-[#f20b18] text-white uppercase">
               {admin?.role}
             </span>
           </div>

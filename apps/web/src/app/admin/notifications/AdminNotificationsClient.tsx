@@ -193,47 +193,47 @@ export default function AdminNotificationsClient() {
         </span>
       </div>
 
-      {/* Overview Detail Cards — Vercel Charcoal & Midnight Black + Subtle Burgundy Blend */}
+      {/* Overview Detail Cards — Pure Vercel Black + White Border + 20% #f20b18 */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[#0E1014] rounded-lg border border-white/[0.09] p-5">
+        <div className="bg-black rounded-md border border-white/25 p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] uppercase tracking-wider font-mono text-white/45">
+            <span className="text-[11px] uppercase tracking-wider font-mono text-white/55">
               Active Sound
             </span>
-            <Music className="w-4 h-4 text-[#E2B5BD]" />
+            <Music className="w-4 h-4 text-[#f20b18]" />
           </div>
           <p className="text-sm font-medium text-white truncate">
             {selectedSoundName || 'Built-in Default Chime'}
           </p>
-          <p className="text-[11px] text-white/45 mt-1">
+          <p className="text-[11px] text-white/50 mt-1">
             {selectedSoundName ? 'Custom audio file active' : 'Tap below to choose .mp3 / .wav'}
           </p>
         </div>
 
-        <div className="bg-[#0E1014] rounded-lg border border-white/[0.09] p-5">
+        <div className="bg-black rounded-md border border-white/25 p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] uppercase tracking-wider font-mono text-white/45">
+            <span className="text-[11px] uppercase tracking-wider font-mono text-white/55">
               Order Sync Speed
             </span>
-            <Bell className="w-4 h-4 text-emerald-400" />
+            <Bell className="w-4 h-4 text-white" />
           </div>
           <p className="text-sm font-medium text-white">
             {isAndroidApk ? 'Instant SSE + 24×7 Sync' : 'Instant Live Stream (<1s)'}
           </p>
-          <p className="text-[11px] text-white/45 mt-1">
+          <p className="text-[11px] text-white/50 mt-1">
             {isAndroidApk
               ? 'Zero-delay order push + overlapping burst chimes'
               : 'Zero-delay push alerts while tab is open'}
           </p>
         </div>
 
-        <div className="bg-[#0E1014] rounded-lg border border-white/[0.09] p-5">
+        <div className="bg-black rounded-md border border-white/25 p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] uppercase tracking-wider font-mono text-white/45">
+            <span className="text-[11px] uppercase tracking-wider font-mono text-white/55">
               Permission Status
             </span>
             <ShieldCheck
-              className={`w-4 h-4 ${notifAllowed ? 'text-emerald-400' : 'text-[#F39CA8]'}`}
+              className={`w-4 h-4 ${notifAllowed ? 'text-white' : 'text-[#f20b18]'}`}
             />
           </div>
           <p className="text-sm font-medium text-white">
@@ -243,7 +243,7 @@ export default function AdminNotificationsClient() {
                 : 'Permission Needed'
               : 'Browser Audio Ready'}
           </p>
-          <p className="text-[11px] text-white/45 mt-1">
+          <p className="text-[11px] text-white/50 mt-1">
             {isAndroidApk
               ? notifAllowed
                 ? 'System lock-screen alerts active'
@@ -253,18 +253,18 @@ export default function AdminNotificationsClient() {
         </div>
       </div>
 
-      {/* Choose Notification Sound Section — Vercel Charcoal Frame + Burgundy Blend */}
-      <div className="bg-[#0E1014] bg-gradient-to-br from-[#5B0F18]/18 via-transparent to-transparent rounded-lg border border-white/[0.1] border-t-2 border-t-[#7A1624] p-6 sm:p-7 space-y-5">
+      {/* Choose Notification Sound Section — Vercel Pure Black + White Border */}
+      <div className="bg-black rounded-md border border-white/25 border-t-2 border-t-[#f20b18] p-6 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-[10px] uppercase font-mono tracking-[0.2em] text-[#E2B5BD] font-bold">
+            <div className="inline-flex items-center gap-2 text-[10px] uppercase font-mono tracking-[0.2em] text-[#f20b18] font-bold">
               <Sparkles className="w-3.5 h-3.5" />
               <span>CUSTOM ORDER RINGTONE</span>
             </div>
             <h2 className="font-serif text-2xl font-medium text-white">
               Choose Notification Sound
             </h2>
-            <p className="text-xs text-white/60 leading-relaxed max-w-xl">
+            <p className="text-xs text-white/65 leading-relaxed max-w-xl">
               Select any <span className="text-white font-medium">.mp3</span>,{' '}
               <span className="text-white font-medium">.wav</span>, or audio file from your{' '}
               {isAndroidApk ? 'phone storage (Downloads / Music)' : 'device'} — for example, your
@@ -275,29 +275,29 @@ export default function AdminNotificationsClient() {
 
         {statusMessage && (
           <div
-            className={`p-3.5 rounded-lg border text-xs flex items-center gap-2.5 ${
+            className={`p-3.5 rounded-md border text-xs flex items-center gap-2.5 bg-black ${
               statusMessage.type === 'success'
-                ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-200'
-                : 'bg-[#3A0911]/80 border-[#8D1B2B]/60 text-white'
+                ? 'border-white/40 text-white'
+                : 'border-[#f20b18] text-white'
             }`}
           >
             {statusMessage.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-white" />
             ) : (
-              <AlertTriangle className="w-4 h-4 shrink-0 text-[#F39CA8]" />
+              <AlertTriangle className="w-4 h-4 shrink-0 text-[#f20b18]" />
             )}
             <span>{statusMessage.text}</span>
           </div>
         )}
 
         {/* Current Selection Bar */}
-        <div className="p-4 rounded-md bg-[#08090B] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 rounded-md bg-black border border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-md bg-gradient-to-br from-[#5B0F18] to-[#26070B] text-white flex items-center justify-center shrink-0 border border-[#8D1B2B]/50">
+            <div className="w-10 h-10 rounded-md bg-[#f20b18] text-white flex items-center justify-center shrink-0">
               <Volume2 className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] uppercase font-mono tracking-wider text-white/45 block">
+              <span className="text-[10px] uppercase font-mono tracking-wider text-white/50 block">
                 Currently Selected Audio
               </span>
               <strong className="text-sm text-white block truncate">
@@ -309,9 +309,9 @@ export default function AdminNotificationsClient() {
           <button
             type="button"
             onClick={() => playKaChingSound()}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-[#16181E] hover:border-white/25 border border-white/10 text-xs font-medium text-white transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-black hover:bg-white/10 border border-white/30 text-xs font-medium text-white transition-colors cursor-pointer shrink-0"
           >
-            <Volume2 className="w-4 h-4 text-[#E2B5BD]" />
+            <Volume2 className="w-4 h-4 text-[#f20b18]" />
             <span>Test Selected Sound</span>
           </button>
         </div>
@@ -330,9 +330,9 @@ export default function AdminNotificationsClient() {
           <button
             type="button"
             onClick={handleChooseSoundClick}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white hover:bg-neutral-200 text-[#08090B] text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white hover:bg-neutral-200 text-black text-xs font-bold transition-colors cursor-pointer"
           >
-            <Upload className="w-4 h-4" />
+            <Upload className="w-4 h-4 text-[#f20b18]" />
             <span>Choose Notification Sound</span>
           </button>
 
@@ -340,7 +340,7 @@ export default function AdminNotificationsClient() {
             <button
               type="button"
               onClick={handleResetSound}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#16181E] hover:border-white/25 border border-white/10 text-xs text-white/80 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-black hover:bg-white/10 border border-white/30 text-xs text-white transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Default Sound</span>

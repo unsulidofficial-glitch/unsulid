@@ -25,9 +25,9 @@ export default function AdminAuditLogsClient() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="pb-4 border-b border-white/10 flex items-center justify-between">
+      <div className="pb-4 border-b border-white/25 flex items-center justify-between">
         <div>
-          <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#C6A15B] font-bold block mb-1">
+          <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#FFFFFF] font-bold block mb-1">
             IMMUTABLE SECURITY TRAIL
           </span>
           <h1 className="font-serif text-3xl font-medium text-white">System Audit Logs</h1>
@@ -38,16 +38,16 @@ export default function AdminAuditLogsClient() {
 
         <button
           onClick={loadLogs}
-          className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10"
+          className="p-2.5 rounded-md bg-white/5 hover:bg-white/10 text-white border border-white/25"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
       {/* Logs Table */}
-      <div className="p-6 rounded-2xl bg-[#141414] border border-white/10 shadow-sm overflow-x-auto">
+      <div className="p-6 rounded-md bg-[#000000] border border-white/25 shadow-sm overflow-x-auto">
         <table className="w-full text-left text-xs font-sans">
-          <thead className="text-white/40 uppercase tracking-wider text-[10px] border-b border-white/10">
+          <thead className="text-white/40 uppercase tracking-wider text-[10px] border-b border-white/25">
             <tr>
               <th className="pb-3">Timestamp</th>
               <th className="pb-3">Administrator</th>
@@ -82,7 +82,7 @@ export default function AdminAuditLogsClient() {
                   </td>
 
                   <td className="py-4">
-                    <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#5B0F18] text-[#C6A15B] uppercase">
+                    <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#f20b18] text-[#FFFFFF] uppercase">
                       {log.action}
                     </span>
                   </td>
@@ -93,8 +93,8 @@ export default function AdminAuditLogsClient() {
 
                   <td className="py-4 max-w-md">
                     <details className="text-[11px] text-white/70 font-mono cursor-pointer">
-                      <summary className="hover:text-[#C6A15B]">View Modification Diff</summary>
-                      <div className="mt-2 p-2.5 rounded-lg bg-black/80 border border-white/10 overflow-x-auto max-h-40">
+                      <summary className="hover:text-[#FFFFFF]">View Modification Diff</summary>
+                      <div className="mt-2 p-2.5 rounded-lg bg-black/80 border border-white/25 overflow-x-auto max-h-40">
                         {log.previousValue && (
                           <div className="text-red-400 mb-1">
                             <strong>Previous: </strong>

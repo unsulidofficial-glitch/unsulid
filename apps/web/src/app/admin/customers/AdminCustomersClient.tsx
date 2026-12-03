@@ -47,9 +47,9 @@ export default function AdminCustomersClient() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="pb-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pb-4 border-b border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#C6A15B] font-bold block mb-1">
+          <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#FFFFFF] font-bold block mb-1">
             CLIENT RELATIONS
           </span>
           <h1 className="font-serif text-3xl font-medium text-white">Customer Accounts</h1>
@@ -61,7 +61,7 @@ export default function AdminCustomersClient() {
 
         <button
           onClick={loadCustomers}
-          className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10"
+          className="p-2.5 rounded-md bg-white/5 hover:bg-white/10 text-white border border-white/25"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
@@ -69,7 +69,7 @@ export default function AdminCustomersClient() {
 
       {message && (
         <div
-          className={`p-4 rounded-xl text-xs font-sans flex items-center gap-2 ${
+          className={`p-4 rounded-md text-xs font-sans flex items-center gap-2 ${
             message.isError
               ? 'bg-red-950/80 border border-red-800 text-red-200'
               : 'bg-emerald-950/80 border border-emerald-800 text-emerald-200'
@@ -88,14 +88,14 @@ export default function AdminCustomersClient() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by email, name, or phone..."
-          className="w-full bg-[#141414] border border-white/15 rounded-xl py-2 pl-10 pr-4 text-xs text-white focus:outline-none focus:border-[#C6A15B]"
+          className="w-full bg-[#000000] border border-white/25 rounded-md py-2 pl-10 pr-4 text-xs text-white focus:outline-none focus:border-[#FFFFFF]"
         />
       </form>
 
       {/* Customers Table */}
-      <div className="p-6 rounded-2xl bg-[#141414] border border-white/10 shadow-sm overflow-x-auto">
+      <div className="p-6 rounded-md bg-[#000000] border border-white/25 shadow-sm overflow-x-auto">
         <table className="w-full text-left text-xs font-sans">
-          <thead className="text-white/40 uppercase tracking-wider text-[10px] border-b border-white/10">
+          <thead className="text-white/40 uppercase tracking-wider text-[10px] border-b border-white/25">
             <tr>
               <th className="pb-3">Customer</th>
               <th className="pb-3">Email</th>
@@ -123,10 +123,10 @@ export default function AdminCustomersClient() {
                           src={c.avatarUrl}
                           alt={c.name || 'Avatar'}
                           referrerPolicy="no-referrer"
-                          className="w-7 h-7 rounded-full object-cover border border-[#C6A15B]/50"
+                          className="w-7 h-7 rounded-full object-cover border border-[#FFFFFF]/50"
                         />
                       ) : (
-                        <div className="w-7 h-7 rounded-full bg-[#5B0F18] text-[#C6A15B] flex items-center justify-center text-[11px] font-bold">
+                        <div className="w-7 h-7 rounded-full bg-[#f20b18] text-[#FFFFFF] flex items-center justify-center text-[11px] font-bold">
                           {(c.name?.[0] || c.email?.[0] || 'U').toUpperCase()}
                         </div>
                       )}
@@ -136,7 +136,7 @@ export default function AdminCustomersClient() {
                   <td className="py-4 text-white/80 font-mono text-xs">{c.email || '—'}</td>
                   <td className="py-4 font-mono text-white/70 text-xs">{c.phone || 'Not added'}</td>
                   <td className="py-4 font-mono text-white/80">{c.totalOrders}</td>
-                  <td className="py-4 font-serif font-bold text-sm text-[#C6A15B]">
+                  <td className="py-4 font-serif font-bold text-sm text-[#FFFFFF]">
                     ₹{c.totalSpent.toLocaleString('en-IN')}
                   </td>
                   <td className="py-4">
