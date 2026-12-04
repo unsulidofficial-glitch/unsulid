@@ -15,7 +15,7 @@ export interface StickyMobileAddToCartProps {
 export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ product }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
-  const { addToCart } = useCart();
+  const { addToCart, addDuetBundle } = useCart();
   const router = useRouter();
 
   useEffect(() => {
@@ -28,30 +28,38 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
   }, []);
 
   const handleAdd = () => {
-    addToCart({
-      slug: product.slug,
-      name: product.name,
-      category: product.category,
-      image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
-      size: product.availableSizes[0] || '50 ml Eau de Parfum',
-      quantity: 1,
-      pricePlaceholder: product.pricePlaceholder,
-    });
+    if (product.isBundle) {
+      addDuetBundle(1, true);
+    } else {
+      addToCart({
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
+        size: product.availableSizes[0] || '50 ml Eau de Parfum',
+        quantity: 1,
+        pricePlaceholder: product.pricePlaceholder,
+      });
+    }
 
     setIsAdded(true);
     setTimeout(() => setIsAdded(false), 2000);
   };
 
   const handleBuyNow = () => {
-    addToCart({
-      slug: product.slug,
-      name: product.name,
-      category: product.category,
-      image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
-      size: product.availableSizes[0] || '50 ml Eau de Parfum',
-      quantity: 1,
-      pricePlaceholder: product.pricePlaceholder,
-    });
+    if (product.isBundle) {
+      addDuetBundle(1, false);
+    } else {
+      addToCart({
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
+        size: product.availableSizes[0] || '50 ml Eau de Parfum',
+        quantity: 1,
+        pricePlaceholder: product.pricePlaceholder,
+      });
+    }
     router.push('/checkout');
   };
 
@@ -69,6 +77,7 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
               src={product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg'}
               alt={product.name}
               fill
+              sizes="40px"
               className="object-cover"
             />
           </div>

@@ -137,7 +137,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
           {/* Quick Fragrance Direct Links */}
           <div className="py-4">
             <span className="text-[11px] font-sans font-semibold text-brand-burgundy uppercase tracking-widest px-3 block mb-2">
-              Launch Editions
+              Eau de Parfum Lineup
             </span>
             <div className="flex flex-col gap-1">
               <Link
@@ -145,7 +145,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                 onClick={onClose}
                 className="flex items-center justify-between py-2.5 px-3 rounded text-xs font-sans text-brand-black hover:bg-black/5"
               >
-                <span>HIGH CLASS — Everyday</span>
+                <span>HIGH CLASS (₹1,499)</span>
                 <span className="text-[10px] text-brand-muted uppercase">Day</span>
               </Link>
               <Link
@@ -153,8 +153,24 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                 onClick={onClose}
                 className="flex items-center justify-between py-2.5 px-3 rounded text-xs font-sans text-brand-black hover:bg-black/5"
               >
-                <span>BLACK — Party Wear</span>
+                <span>BLACK (₹1,699)</span>
                 <span className="text-[10px] text-brand-muted uppercase">Night</span>
+              </Link>
+              <Link
+                href="/product/the-inaugural-duet"
+                onClick={onClose}
+                className="flex items-center justify-between py-2.5 px-3 rounded text-xs font-sans text-brand-black hover:bg-black/5"
+              >
+                <span>The Inaugural Duet (₹2,599)</span>
+                <span className="text-[10px] text-brand-muted uppercase">2 Bottles</span>
+              </Link>
+              <Link
+                href="/journal"
+                onClick={onClose}
+                className="flex items-center justify-between py-2.5 px-3 rounded text-xs font-sans text-brand-black hover:bg-black/5"
+              >
+                <span>Fragrance Journal (EDP Guides)</span>
+                <span className="text-[10px] text-brand-muted uppercase">Read</span>
               </Link>
             </div>
           </div>

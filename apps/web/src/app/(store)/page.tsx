@@ -1,9 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import AnnouncementBar from '@/components/layout/AnnouncementBar';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
-import BottomNav from '@/components/layout/BottomNav';
 import HeroSection from '@/components/home/HeroSection';
 import ValueProposition from '@/components/home/ValueProposition';
 import CollectionsSection from '@/components/home/CollectionsSection';
@@ -13,57 +9,130 @@ import ShopByOccasion from '@/components/home/ShopByOccasion';
 import BrandStorySection from '@/components/home/BrandStorySection';
 import ComingSoonSection from '@/components/home/ComingSoonSection';
 import NewsletterSection from '@/components/home/NewsletterSection';
+import JsonLd from '@/components/seo/JsonLd';
+import { BRAND_NAME, SITE_URL } from '@/data/products';
+import { getLiveCatalog } from '@/lib/catalog';
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'UNSULID® | Haute Parfumerie & Extrait de Parfum',
+  title: `${BRAND_NAME} | Luxury Eau de Parfum India (HIGH CLASS & BLACK)`,
   description:
-    'Experience the quiet luxury of UNSULID®. Architectural, long-wearing perfume extraits crafted with 30% fine fragrance oil.',
+    'Shop UNSULID HIGH CLASS (50 ml EDP, ₹1,499), BLACK (50 ml EDP, ₹1,699), and The Inaugural Duet (2 bottles, ₹2,599) with Pan-India express shipping.',
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    title: `${BRAND_NAME} | Luxury Eau de Parfum India`,
+    description:
+      'Discover UNSULID HIGH CLASS (₹1,499), BLACK (₹1,699), and The Inaugural Duet (₹2,599 for 2 bottles) — modern Eau de Parfum expressions shipped across India.',
+    url: SITE_URL,
+    siteName: BRAND_NAME,
+    locale: 'en_IN',
+    type: 'website',
+    images: [
+      {
+        url: `${SITE_URL}/images/banners/hero-quiet-luxury.jpg`,
+        width: 1200,
+        height: 675,
+        alt: 'UNSULID HIGH CLASS and BLACK 50ml Eau de Parfum collection',
+      },
+    ],
+  },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const catalog = await getLiveCatalog();
+
+  const graphSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: BRAND_NAME,
+        alternateName: ['UNSULID', 'UNSULID Fine Fragrances'],
+        url: SITE_URL,
+        logo: `${SITE_URL}/icon.png`,
+        email: 'concierge@unsulid.com',
+        areaServed: {
+          '@type': 'Country',
+          name: 'India',
+        },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Surat',
+          addressRegion: 'Gujarat',
+          addressCountry: 'IN',
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: BRAND_NAME,
+        inLanguage: 'en-IN',
+        publisher: {
+          '@id': `${SITE_URL}/#organization`,
+        },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${SITE_URL}/shop?search={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${SITE_URL}/#active-catalog`,
+        name: 'UNSULID HIGH CLASS Active Eau de Parfum Collection',
+        numberOfItems: catalog.allActive.length,
+        itemListElement: catalog.allActive.map((product, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Product',
+            name:
+              product.slug === 'the-inaugural-duet'
+                ? 'UNSULID The Inaugural Duet (2 × 50 ml Eau de Parfum)'
+                : `UNSULID ${product.name} 50 ml Eau de Parfum`,
+            url: `${SITE_URL}/product/${product.slug}`,
+            image: `${SITE_URL}${product.gallery[0]?.src || '/images/banners/hero-quiet-luxury.jpg'}`,
+            description: product.description,
+            brand: {
+              '@type': 'Brand',
+              name: BRAND_NAME,
+            },
+            offers: {
+              '@type': 'Offer',
+              url: `${SITE_URL}/product/${product.slug}`,
+              priceCurrency: 'INR',
+              price: String(product.price),
+              availability: product.isAvailable
+                ? 'https://schema.org/InStock'
+                : 'https://schema.org/OutOfStock',
+              itemCondition: 'https://schema.org/NewCondition',
+            },
+          },
+        })),
+      },
+    ],
+  };
+
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#060606] text-white selection:bg-white selection:text-black w-full max-w-full overflow-x-hidden font-sans">
-      {/* SECTION 1: TOP ANNOUNCEMENT BAR */}
-      <AnnouncementBar message="COMPLIMENTARY NATIONWIDE EXPRESS COURIER • THE INAUGURAL FLACONS: HIGH CLASS & BLACK • 30% EXTRAIT" />
-
-      {/* SECTION 2: MINIMALIST QUIET LUXURY HEADER */}
-      <Header />
-
-      {/* MAIN VIEWPORT FLOW */}
-      <main id="main-content" className="flex-1 flex flex-col w-full max-w-full min-w-0 overflow-x-hidden">
-        {/* 1. FULL-WIDTH CINEMATIC TOP HERO BANNER */}
-        <HeroSection />
-
-        {/* 2. THE SIGNATURE FLACONS (HIGH CLASS & BLACK SHOWCASE) */}
-        <BestsellersSection />
-
-        {/* 3. INTERACTIVE OLFACTORY PYRAMID & PERFORMANCE */}
-        <OlfactoryArchitectureSection />
-
-        {/* 4. THE CHRONO-OLFACTORY DUET (DAYLIGHT VS NOCTURNAL RITUAL) */}
-        <ShopByOccasion />
-
-        {/* 4. ATELIER CRAFTSMANSHIP (THE THREE PILLARS OF HAUTE PARFUMERIE) */}
-        <ValueProposition />
-
-        {/* 5. CURATED OLFACTORY FAMILIES (WOODS, FLORALS, AMBERS, EXTRAITS) */}
-        <CollectionsSection />
-
-        {/* 6. MAISON STORY & ATELIER MANIFESTO */}
-        <BrandStorySection />
-
-        {/* 7. THE PRIVATE VAULT (ARCHIVAL RELEASES) */}
-        <ComingSoonSection />
-
-        {/* 8. CLIENT PRIVILEGE REGISTRY (NEWSLETTER) */}
-        <NewsletterSection />
-      </main>
-
-      {/* SECTION 11: LUXURY FOOTER */}
-      <Footer />
-
-      {/* MOBILE BOTTOM NAVIGATION DOCK */}
-      <BottomNav />
-    </div>
+    <>
+      <JsonLd data={graphSchema} />
+      <HeroSection />
+      <BestsellersSection />
+      <OlfactoryArchitectureSection />
+      <ShopByOccasion />
+      <ValueProposition />
+      <CollectionsSection />
+      <BrandStorySection />
+      <ComingSoonSection />
+      <NewsletterSection />
+    </>
   );
 }

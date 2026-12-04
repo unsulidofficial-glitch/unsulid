@@ -4,10 +4,23 @@ import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import { Truck, MapPin, Clock, ShieldCheck, ArrowLeft } from 'lucide-react';
 
+import { BRAND_NAME, SITE_URL } from '@/data/products';
+
 export const metadata: Metadata = {
-  title: 'Shipping Policy | UNSULID® Fine Fragrances',
+  title: 'Shipping & Pan-India Delivery Policy',
   description:
-    'UNSULID Shipping & Logistics Policy. Surat central hub dispatch, BlueDart Express Air timelines, and complimentary delivery thresholds.',
+    'UNSULID HIGH CLASS Shipping & Delivery Policy across India: free express shipping over ₹999, standard ₹99 fee below ₹999, ₹50 COD handling fee, and Surat hub dispatch.',
+  alternates: {
+    canonical: `${SITE_URL}/shipping`,
+  },
+  openGraph: {
+    title: `Shipping & Delivery Policy | ${BRAND_NAME}`,
+    description: 'Pan-India express shipping timelines, fees, and Surat hub dispatch details.',
+    url: `${SITE_URL}/shipping`,
+    siteName: BRAND_NAME,
+    locale: 'en_IN',
+    type: 'website',
+  },
 };
 
 export default function ShippingPage() {

@@ -89,6 +89,7 @@ require(path.resolve(__dirname, '../node_modules/tsconfig-paths')).register({
 
 const { AppModule } = require(path.resolve(__dirname, '../apps/api/dist/app.module'));
 const { PrismaService } = require(path.resolve(__dirname, '../apps/api/dist/database/prisma.service'));
+const { DbStoreService } = require(path.resolve(__dirname, '../apps/api/dist/database/db-store.service'));
 const { AuthService } = require(path.resolve(__dirname, '../apps/api/dist/modules/auth/auth.service'));
 
 function extractCookies(setCookieHeaders = []) {
@@ -142,6 +143,7 @@ async function runTests() {
   await app.listen(3099);
   const baseUrl = 'http://localhost:3099/api';
   const prisma = app.get(PrismaService);
+  const store = app.get(DbStoreService);
   const authService = app.get(AuthService);
 
   console.log('\n========================================================');
@@ -394,10 +396,11 @@ async function runTests() {
       'Single-use handoff code cannot be replayed'
     );
 
-    // Clean up test user created during OAuth code flow
+    // Clean up test user created during OAuth code flow (both Prisma DB and fallback store)
     if (prisma.isConnected) {
       await prisma.user.deleteMany({ where: { googleId: 'google_sub_test_user_9001' } });
     }
+    store.users = store.users.filter((u) => u.googleId !== 'google_sub_test_user_9001' && u.email !== 'ananya.test@example.com');
     process.env.GOOGLE_CALLBACK_URL = prevCb;
     process.env.FRONTEND_URL = prevFe;
 

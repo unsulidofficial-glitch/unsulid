@@ -1,6 +1,8 @@
 import React from 'react';
-import { Lock, Bell } from 'lucide-react';
+import Link from 'next/link';
+import { Lock } from 'lucide-react';
 import Container from '@/components/ui/Container';
+import { PRIVATE_VAULT_UPCOMING } from '@/data/products';
 import { cn } from '@/lib/utils';
 
 export interface ComingSoonSectionProps {
@@ -23,76 +25,52 @@ export const ComingSoonSection: React.FC<ComingSoonSectionProps> = ({ className 
             <span>THE PRIVATE VAULT</span>
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold tracking-tight mb-4">
-            Forthcoming Olfactory Archives
+            Upcoming Releases (Unpublished)
             <span className="inline-block w-2 h-2 rounded-full bg-[#CDF22B] ml-1.5" />
           </h2>
           <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed max-w-md mx-auto">
-            Currently in prolonged maturation within our atelier. Limited allocations will open exclusively to the private circle.
+            Three future editions are currently planned under {PRIVATE_VAULT_UPCOMING.collectionName} and remain unpublished until official release.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
-          {/* Vault Flacon 01 — Midnight Black Archive Card */}
-          <div className="p-8 rounded-3xl border border-[#08090B] bg-[#08090B] text-[#FAF8F3] flex flex-col justify-between shadow-2xl">
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="text-[9px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] flex items-center gap-1.5">
-                  <Lock className="w-3 h-3 text-[#CDF22B]" />
-                  ARCHIVE EXT-03
-                </span>
-                <span className="text-[9px] font-mono uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-[#CDF22B] text-[#08090B] font-bold">
-                  FALL MATURATION
-                </span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
+          {PRIVATE_VAULT_UPCOMING.editions.map((edition, index) => (
+            <div
+              key={edition}
+              className="p-7 sm:p-8 rounded-3xl border border-[#08090B] bg-[#08090B] text-[#FAF8F3] flex flex-col justify-between shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="text-[9px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] flex items-center gap-1.5">
+                    <Lock className="w-3 h-3 text-[#CDF22B]" />
+                    VAULT EDITION 0{index + 1}
+                  </span>
+                  <span className="text-[9px] font-mono uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-[#CDF22B] text-[#08090B] font-bold">
+                    UNPUBLISHED
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-2xl text-white font-semibold tracking-tight mb-2">
+                  {edition}
+                </h3>
+                <p className="font-sans text-xs text-white/70 leading-relaxed mb-6">
+                  Part of UNSULID&apos;s forthcoming {PRIVATE_VAULT_UPCOMING.collectionName}. Official composition and launch pricing will be announced upon release.
+                </p>
               </div>
 
-              <h3 className="font-serif text-2xl text-white font-semibold tracking-tight mb-2">
-                AMBRE IMPÉRIAL
-              </h3>
-              <p className="font-sans text-xs text-white/70 leading-relaxed mb-6">
-                A sumptuous meditation on golden benzoin resin, smoked labdanum, and velvety Madagascar vanilla pod.
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/50">
-                Extrait • 50ml
-              </span>
-              <span className="text-[11px] font-mono text-[#CDF22B] font-semibold uppercase tracking-wider">
-                Private Preview Soon
-              </span>
-            </div>
-          </div>
-
-          {/* Vault Flacon 02 — Midnight Black Archive Card */}
-          <div className="p-8 rounded-3xl border border-[#08090B] bg-[#08090B] text-[#FAF8F3] flex flex-col justify-between shadow-2xl">
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="text-[9px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] flex items-center gap-1.5">
-                  <Lock className="w-3 h-3 text-[#CDF22B]" />
-                  ARCHIVE EXT-04
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/50">
+                  Coming Soon
                 </span>
-                <span className="text-[9px] font-mono uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full bg-[#CDF22B] text-[#08090B] font-bold">
-                  WINTER RELEASE
-                </span>
+                <Link
+                  href="/#newsletter"
+                  className="text-[11px] font-mono text-[#CDF22B] font-semibold uppercase tracking-wider hover:underline"
+                >
+                  Notify Me
+                </Link>
               </div>
-
-              <h3 className="font-serif text-2xl text-white font-semibold tracking-tight mb-2">
-                BOIS SACRÉ
-              </h3>
-              <p className="font-sans text-xs text-white/70 leading-relaxed mb-6">
-                A sacred, austere composition of Japanese Hinoki wood, dry papyrus leaves, and white incense smoke.
-              </p>
             </div>
-
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/50">
-                Extrait • 50ml
-              </span>
-              <span className="text-[11px] font-mono text-[#CDF22B] font-semibold uppercase tracking-wider">
-                Private Preview Soon
-              </span>
-            </div>
-          </div>
+          ))}
         </div>
       </Container>
     </section>

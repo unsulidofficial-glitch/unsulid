@@ -35,7 +35,7 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({ className 
                   ATELIER DE CRÉATION
                 </span>
                 <span className="font-serif text-sm text-[#FAF8F3] block font-medium">
-                  Small-Batch Maceration • Aged in Glass
+                  Direct-to-Consumer Eau de Parfum
                 </span>
               </div>
             </div>
@@ -49,42 +49,42 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({ className 
             </span>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-[#08090B] font-semibold tracking-tight leading-[1.12] mb-6">
-              Bespoke Obsession. Refined for the Discerning
+              Modern Luxury Perfumery Without Retail Markups
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
             </h2>
 
             <p className="font-sans text-xs sm:text-sm text-[#08090B]/75 leading-relaxed mb-5">
-              UNSULID was conceived from a refusal to accept transient, diluted fragrances. We believe true luxury lies not in loud ostentation, but in intimate, unforgettable presence.
+              UNSULID HIGH CLASS was built in India with a focused conviction: fine Eau de Parfum craftsmanship should be accessible without traditional distributor and retail markups.
             </p>
 
             <p className="font-sans text-xs sm:text-sm text-[#08090B]/60 leading-relaxed mb-8">
-              By formulating exclusively at 30% Extrait de Parfum strength, every accord reveals itself with architectural clarity—from crystalline citrus top notes to the resonant, warm embers of aged amber and rare woods that linger for over 14 hours.
+              Our inaugural collection starts intentionally focused—two distinctive 50 ml Eau de Parfum expressions (<strong className="text-[#08090B]">HIGH CLASS</strong> for day at ₹1,499 and <strong className="text-[#08090B]">BLACK</strong> for night at ₹1,699), paired together in <strong className="text-[#08090B]">The Inaugural Duet</strong> at ₹2,599.
             </p>
 
             {/* 3 Crisp Contrast Metric Cards */}
             <div className="grid grid-cols-3 gap-3 w-full mb-8">
               <div className="bg-white text-[#08090B] rounded-2xl p-4 border border-[#08090B]/12">
                 <span className="font-serif text-xl sm:text-2xl text-[#08090B] block font-bold">
-                  30%
+                  50 ml
                 </span>
                 <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-[#08090B]/55">
-                  Oil Concentration
+                  Eau de Parfum
                 </span>
               </div>
               <div className="bg-[#08090B] text-[#FAF8F3] rounded-2xl p-4">
                 <span className="font-serif text-xl sm:text-2xl text-[#FAF8F3] block font-bold">
-                  60 Days
+                  2 Scents
                 </span>
                 <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-white/55">
-                  Slow Maceration
+                  Day &amp; Night EDP
                 </span>
               </div>
               <div className="bg-[#CDF22B] text-[#08090B] rounded-2xl p-4">
                 <span className="font-serif text-xl sm:text-2xl text-[#08090B] block font-bold">
-                  100%
+                  ₹2,599
                 </span>
                 <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-[#08090B]/75 font-semibold">
-                  Phthalate-Free
+                  2-Bottle Duet
                 </span>
               </div>
             </div>

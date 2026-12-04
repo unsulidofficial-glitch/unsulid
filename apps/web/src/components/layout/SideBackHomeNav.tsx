@@ -54,8 +54,8 @@ export default function SideBackHomeNav() {
     return null;
   }
 
-  // Product pages render the main Header + AnnouncementBar at top
-  const hasTopStoreHeader = pathname.startsWith('/product');
+  // Store routes share AnnouncementBar + Header; account routes do not
+  const hasTopStoreHeader = !pathname.startsWith('/account');
 
   const handleBack = () => {
     const stack = readNavStack();

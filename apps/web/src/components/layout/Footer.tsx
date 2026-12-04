@@ -29,24 +29,24 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
             </Link>
 
             <p className="font-sans text-xs text-neutral-400 leading-relaxed max-w-sm">
-              An independent fragrance maison dedicated to pure extrait compounding, architectural glass silhouettes, and enduring presence.
+              UNSULID HIGH CLASS is an Indian direct-to-consumer fragrance house dedicated to modern Eau de Parfum expressions crafted for everyday and evening wear.
             </p>
 
             <div className="mt-6 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#CDF22B]">
               <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
-              <span>Extrait de Parfum • 30% Pure Concentration</span>
+              <span>Eau de Parfum (EDP) • 50 ml Bottles</span>
             </div>
           </div>
 
           {/* Creations Column */}
           <div className="flex flex-col">
-            <h4 className="font-serif text-sm text-white tracking-[0.18em] mb-4 uppercase font-normal">
+            <h2 className="font-serif text-sm text-white tracking-[0.18em] mb-4 uppercase font-normal">
               Creations
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-2.5 text-xs font-sans text-neutral-400">
               <li>
                 <Link href="/shop" className="hover:text-white transition-colors">
-                  All Flacons
+                  All Fragrances
                 </Link>
               </li>
               <li>
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
                   href="/product/high-class"
                   className="hover:text-white transition-colors flex items-center justify-between group"
                 >
-                  <span>HIGH CLASS (Day)</span>
+                  <span>HIGH CLASS (₹1,499)</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
@@ -63,13 +63,13 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
                   href="/product/black"
                   className="hover:text-white transition-colors flex items-center justify-between group"
                 >
-                  <span>BLACK (Night)</span>
+                  <span>BLACK (₹1,699)</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
-                <Link href="/product/high-class" className="hover:text-white transition-colors">
-                  The Inaugural Duet Set
+                <Link href="/product/the-inaugural-duet" className="hover:text-white transition-colors">
+                  The Inaugural Duet (₹2,599)
                 </Link>
               </li>
             </ul>
@@ -77,33 +77,38 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
 
           {/* Collections Column */}
           <div className="flex flex-col">
-            <h4 className="font-serif text-sm text-white tracking-[0.18em] mb-4 uppercase font-normal">
-              Olfactory Worlds
-            </h4>
+            <h2 className="font-serif text-sm text-white tracking-[0.18em] mb-4 uppercase font-normal">
+              Collections &amp; Guides
+            </h2>
             <ul className="flex flex-col gap-2.5 text-xs font-sans text-neutral-400">
               <li>
                 <Link href="/collections" className="hover:text-white transition-colors">
-                  The Archives
+                  All Collections
                 </Link>
               </li>
               <li>
                 <Link href="/collections/mens" className="hover:text-white transition-colors">
-                  Woody &amp; Resinous
+                  Men&apos;s Perfumes
                 </Link>
               </li>
               <li>
                 <Link href="/collections/womens" className="hover:text-white transition-colors">
-                  Sensual Florals
+                  Women&apos;s Perfumes
                 </Link>
               </li>
               <li>
                 <Link href="/collections/unisex" className="hover:text-white transition-colors">
-                  Unisex Extraits
+                  Unisex Perfumes
+                </Link>
+              </li>
+              <li>
+                <Link href="/journal" className="hover:text-white transition-colors">
+                  Fragrance Journal (EDP Guides)
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
-                  Maison Philosophy
+                  About UNSULID
                 </Link>
               </li>
             </ul>
@@ -111,9 +116,9 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
 
           {/* Concierge Care */}
           <div className="flex flex-col">
-            <h4 className="font-serif text-sm text-white tracking-[0.18em] mb-4 uppercase font-normal">
+            <h2 className="font-serif text-sm text-white tracking-[0.18em] mb-4 uppercase font-normal">
               Client Concierge
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-2.5 text-xs font-sans text-neutral-400 mb-6">
               <li>
                 <Link href="/track-order" className="hover:text-white transition-colors">

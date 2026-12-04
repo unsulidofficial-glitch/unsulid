@@ -4,10 +4,23 @@ import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import { ShieldCheck, Lock, Eye, FileText, ArrowLeft } from 'lucide-react';
 
+import { BRAND_NAME, SITE_URL } from '@/data/products';
+
 export const metadata: Metadata = {
-  title: 'Privacy Policy | UNSULID® Fine Fragrances',
+  title: 'Privacy Policy',
   description:
-    'UNSULID Privacy Policy. Understand how we protect your customer data, secure transactions, and maintain absolute confidentiality.',
+    'UNSULID HIGH CLASS Privacy Policy detailing customer account, Google Sign-In authentication, delivery address, and payment confidentiality standards.',
+  alternates: {
+    canonical: `${SITE_URL}/privacy`,
+  },
+  openGraph: {
+    title: `Privacy Policy | ${BRAND_NAME}`,
+    description: 'How UNSULID HIGH CLASS safeguards customer data and privacy.',
+    url: `${SITE_URL}/privacy`,
+    siteName: BRAND_NAME,
+    locale: 'en_IN',
+    type: 'website',
+  },
 };
 
 export default function PrivacyPage() {

@@ -4,10 +4,23 @@ import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import { Scale, CheckCircle2, AlertCircle, ArrowLeft } from 'lucide-react';
 
+import { BRAND_NAME, SITE_URL } from '@/data/products';
+
 export const metadata: Metadata = {
-  title: 'Terms & Conditions | UNSULID® Fine Fragrances',
+  title: 'Terms & Conditions',
   description:
-    'UNSULID Terms & Conditions. Operating agreements, order acceptance, intellectual property, and luxury standards.',
+    'UNSULID HIGH CLASS Terms & Conditions covering INR pricing, promotional coupons, COD handling fee, order acceptance, and brand intellectual property in India.',
+  alternates: {
+    canonical: `${SITE_URL}/terms`,
+  },
+  openGraph: {
+    title: `Terms & Conditions | ${BRAND_NAME}`,
+    description: 'Terms and conditions governing orders on unsulid.com in India.',
+    url: `${SITE_URL}/terms`,
+    siteName: BRAND_NAME,
+    locale: 'en_IN',
+    type: 'website',
+  },
 };
 
 export default function TermsPage() {

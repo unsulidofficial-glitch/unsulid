@@ -18,26 +18,26 @@ export const ProductPoliciesSection: React.FC<ProductPoliciesSectionProps> = ({
     {
       icon: Truck,
       title: 'Pan-India Express Courier',
-      subtitle: 'Complimentary on Launch Orders',
-      desc: 'All consignments are packed in temperature-stabilized protective coffrets and dispatched via insured express couriers with live tracking.',
+      subtitle: 'Free Shipping Above ₹999',
+      desc: 'Dispatched from Surat, Gujarat with protective cushioning and live tracking across India.',
     },
     {
       icon: RotateCcw,
-      title: 'Integrity Seal Policy',
-      subtitle: 'Unopened Return Window',
-      desc: 'Due to the intimate nature of fine fragrance, returns and exchanges are honored on unopened, factory-sealed coffrets within 7 days of delivery.',
+      title: 'Unopened Return Window',
+      subtitle: '7-Day Sealed Returns',
+      desc: 'Unopened, factory-sealed bottles may be returned within 7 days of delivery; transit damage reported within 48 hours receives a free replacement.',
     },
     {
       icon: Award,
-      title: 'Direct Maison Crafting',
+      title: 'Direct-to-Consumer Pricing',
       subtitle: 'Zero Retail Markups',
-      desc: 'We bypass retail intermediaries to invest directly in 30% perfume oil concentration, weighted crystalline glass, and long maceration.',
+      desc: 'We bypass retail intermediaries so you receive full-size 50 ml Eau de Parfum craftsmanship at accessible luxury pricing.',
     },
     {
       icon: Headphones,
       title: 'Private Concierge',
       subtitle: 'Direct Advisory Desk',
-      desc: 'Have questions regarding layering rituals, batch provenance, or bespoke gifting? Our fragrance advisory team is directly accessible.',
+      desc: 'Questions on selecting HIGH CLASS vs BLACK or order tracking? Contact our Surat concierge desk.',
     },
   ];
 

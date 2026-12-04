@@ -202,7 +202,7 @@ export class AdminService {
       throw new BadRequestException(`A product with slug '${slug}' already exists`);
     }
 
-    const mrp = dto.mrp || Math.round(dto.sellingPrice * 1.35);
+    const mrp = dto.mrp || dto.sellingPrice;
     const images =
       dto.images && dto.images.length > 0
         ? dto.images.map((img, idx) => ({
@@ -214,8 +214,8 @@ export class AdminService {
         : [
             {
               id: `img_${slug}_1`,
-              url: dto.imageUrl || '/images/banners/hero-desktop-4k.jpg',
-              altText: `${dto.name} Luxury Fragrance`,
+              url: dto.imageUrl || '/images/banners/hero-quiet-luxury.jpg',
+              altText: `${dto.name} Luxury Eau de Parfum`,
               isPrimary: true,
             },
           ];
@@ -573,7 +573,17 @@ export class AdminService {
       // Restore stock once when transitioning to CANCELLED
       for (const item of order.items) {
         const prod = this.store.products.find((p) => p.id === item.productId);
-        if (prod) prod.stock += item.quantity;
+        if (prod) {
+          prod.stock += item.quantity;
+          if (this.prisma.isConnected) {
+            this.prisma.inventory
+              .updateMany({
+                where: { productId: prod.id },
+                data: { quantity: prod.stock },
+              })
+              .catch(() => {});
+          }
+        }
       }
     }
 

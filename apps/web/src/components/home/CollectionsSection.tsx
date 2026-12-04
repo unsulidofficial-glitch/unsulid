@@ -17,42 +17,42 @@ export interface CollectionRealm {
 
 const olfactoryRealms: CollectionRealm[] = [
   {
-    id: 'woody',
+    id: 'mens',
     numeral: 'I',
-    family: 'FAMILLE BOISÉE',
-    title: 'Woody & Resinous',
-    accords: 'Atlas Cedar • Smoked Birch • Dry Vetiver • Aged Patchouli',
-    signature: 'Featured in: BLACK',
+    family: 'DAY & NIGHT EDIT',
+    title: "Men's Perfumes",
+    accords: 'Confident Eau de Parfum selections for boardrooms, college, and evening presence.',
+    signature: 'Explore Men’s Edit',
     href: '/collections/mens',
     bgTone: 'bg-[#F6F5F3]',
   },
   {
-    id: 'floral',
+    id: 'womens',
     numeral: 'II',
-    family: 'FAMILLE FLORALE',
-    title: 'Luminous Aromatics',
-    accords: 'French Lavender • Italian Bergamot • Pink Pepper • Clary Sage',
-    signature: 'Featured in: HIGH CLASS',
+    family: 'SIGNATURE EDIT',
+    title: "Women's Perfumes",
+    accords: 'Sophisticated everyday and evening Eau de Parfum options suited to modern Indian styles.',
+    signature: 'Explore Women’s Edit',
     href: '/collections/womens',
     bgTone: 'bg-[#F9F8F6]',
   },
   {
-    id: 'amber',
+    id: 'unisex',
     numeral: 'III',
-    family: 'FAMILLE AMBRÉE',
-    title: 'Warm Ambers & Spices',
-    accords: 'White Ambergris • Bourbon Vanilla • Golden Benzoin • Truffle',
-    signature: 'Featured in: THE DUET',
+    family: 'WARDROBE DUET',
+    title: 'Unisex & The Duet',
+    accords: 'Pair HIGH CLASS (₹1,499) + BLACK (₹1,699) together as two full-size bottles for ₹2,599.',
+    signature: '2 Bottles • ₹2,599',
     href: '/collections/unisex',
     bgTone: 'bg-[#F5F4F1]',
   },
   {
-    id: 'extraits',
+    id: 'new',
     numeral: 'IV',
-    family: 'HAUTE CONCENTRATION',
-    title: 'The 30% Extraits',
-    accords: 'Micro-Batch Maceration • Pure Perfume Oils • French Atomizers',
-    signature: 'The Inaugural Release',
+    family: 'INAUGURAL LAUNCH',
+    title: 'Eau de Parfum Releases',
+    accords: 'Explore active 50 ml EDP releases alongside an early preview of The Private Vault.',
+    signature: 'Active Releases',
     href: '/collections/new',
     bgTone: 'bg-[#F2F1EE]',
   },
@@ -103,28 +103,28 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({ classNam
             >
               <div>
                 <div className="flex items-center justify-between mb-8">
-                  <span className="font-serif text-2xl text-neutral-400 font-light group-hover:text-neutral-900 transition-colors">
+                  <span className="font-serif text-2xl text-neutral-400 font-light group-hover:text-[#CDF22B] transition-colors">
                     {realm.numeral}
                   </span>
-                  <span className="text-[8.5px] font-sans uppercase tracking-[0.24em] text-neutral-400 font-semibold">
+                  <span className="text-[8.5px] font-sans uppercase tracking-[0.24em] text-neutral-400 group-hover:text-white/60 font-semibold transition-colors">
                     {realm.family}
                   </span>
                 </div>
 
-                <h3 className="font-serif text-xl sm:text-2xl text-neutral-950 font-normal tracking-tight mb-3 group-hover:text-black transition-colors">
+                <h3 className="font-serif text-xl sm:text-2xl text-neutral-950 font-normal tracking-tight mb-3 group-hover:text-white transition-colors">
                   {realm.title}
                 </h3>
 
-                <p className="font-sans text-[11px] text-neutral-600 leading-relaxed mb-6">
+                <p className="font-sans text-[11px] text-neutral-600 group-hover:text-white/75 leading-relaxed mb-6 transition-colors">
                   {realm.accords}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-neutral-200/60 flex items-center justify-between">
-                <span className="text-[9.5px] font-sans uppercase tracking-[0.18em] text-neutral-500 font-medium">
+              <div className="pt-4 border-t border-neutral-200/60 group-hover:border-white/15 flex items-center justify-between transition-colors">
+                <span className="text-[9.5px] font-sans uppercase tracking-[0.18em] text-neutral-500 group-hover:text-white/80 font-medium transition-colors">
                   {realm.signature}
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#CDF22B] group-hover:translate-x-1 transition-all" />
               </div>
             </Link>
           ))}

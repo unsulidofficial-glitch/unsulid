@@ -2,10 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import AnnouncementBar from '@/components/layout/AnnouncementBar';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
-import BottomNav from '@/components/layout/BottomNav';
 import Container from '@/components/ui/Container';
 import NewsletterSection from '@/components/home/NewsletterSection';
 import ProductGallery from '@/components/products/ProductGallery';
@@ -16,8 +12,13 @@ import ProductPresentationSection from '@/components/products/ProductPresentatio
 import ProductPoliciesSection from '@/components/products/ProductPoliciesSection';
 import ProductFAQSection from '@/components/products/ProductFAQSection';
 import RelatedFragranceSection from '@/components/products/RelatedFragranceSection';
-import { getProductBySlug, getAllProductSlugs } from '@/data/products';
+import JsonLd from '@/components/seo/JsonLd';
+import { BRAND_NAME, SITE_URL } from '@/data/products';
+import { getAllProductSlugs, getLiveProductBySlug } from '@/lib/catalog';
 import { ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+export const revalidate = 60;
 
 interface ProductPageProps {
   params: {
@@ -31,18 +32,22 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: ProductPageProps): Metadata {
-  const product = getProductBySlug(params.slug);
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const product = await getLiveProductBySlug(params.slug);
 
   if (!product) {
     return {
-      title: 'Product Not Found | UNSULID®',
+      title: 'Product Not Found',
+      robots: { index: false, follow: false },
     };
   }
 
-  const title = `${product.name} Eau de Parfum 50ml | UNSULID® Fine Fragrances`;
+  const title =
+    product.slug === 'the-inaugural-duet'
+      ? `The Inaugural Duet (2 × 50ml EDP Set — ₹${product.price.toLocaleString('en-IN')})`
+      : `${product.name} Eau de Parfum 50ml (₹${product.price.toLocaleString('en-IN')})`;
   const description = `${product.description} ${product.brandPositioning}`;
-  const url = `https://unsulid.com/product/${product.slug}`;
+  const url = `${SITE_URL}/product/${product.slug}`;
   const ogImage = product.gallery[0]?.src || '/images/banners/hero-quiet-luxury.jpg';
 
   return {
@@ -52,144 +57,251 @@ export function generateMetadata({ params }: ProductPageProps): Metadata {
       canonical: url,
     },
     openGraph: {
-      title,
+      title: `${title} | ${BRAND_NAME}`,
       description,
       url,
-      siteName: 'UNSULID® Fine Fragrances',
+      siteName: BRAND_NAME,
+      locale: 'en_IN',
       images: [
         {
-          url: ogImage,
+          url: `${SITE_URL}${ogImage}`,
           width: 1000,
           height: 1250,
-          alt: `${product.name} 50ml Eau de Parfum Flacon`,
+          alt: `${product.name} ${product.concentration}`,
         },
       ],
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: `${title} | ${BRAND_NAME}`,
       description,
-      images: [ogImage],
+      images: [`${SITE_URL}${ogImage}`],
     },
   };
 }
 
-export default function ProductDetailPage({ params }: ProductPageProps) {
-  const product = getProductBySlug(params.slug);
+export default async function ProductDetailPage({ params }: ProductPageProps) {
+  const product = await getLiveProductBySlug(params.slug);
 
   if (!product) {
     notFound();
   }
 
-  // Schema.org structured data
-  const jsonLd = {
+  const isDark = product.palette.themeMode === 'dark';
+  const productUrl = `${SITE_URL}/product/${product.slug}`;
+  const sku =
+    product.slug === 'the-inaugural-duet'
+      ? 'UNS-DUET-2X50ML'
+      : `UNS-${product.slug.toUpperCase()}-50ML`;
+
+  const schemaGraph = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: `UNSULID ${product.name} 50ml Eau de Parfum`,
-    image: product.gallery.map((g) => `https://unsulid.com${g.src}`),
-    description: product.description,
-    brand: {
-      '@type': 'Brand',
-      name: 'UNSULID',
-    },
-    category: product.category,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'INR',
-      price: '0',
-      priceValidUntil: '2027-12-31',
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-    },
+    '@graph': [
+      {
+        '@type': 'Product',
+        '@id': `${productUrl}#product`,
+        name:
+          product.slug === 'the-inaugural-duet'
+            ? 'UNSULID The Inaugural Duet (2 × 50 ml Eau de Parfum Set)'
+            : `UNSULID ${product.name} 50 ml Eau de Parfum`,
+        sku,
+        url: productUrl,
+        image: product.gallery.map((g) => `${SITE_URL}${g.src}`),
+        description: `${product.description} ${product.brandPositioning}`,
+        brand: {
+          '@type': 'Brand',
+          name: BRAND_NAME,
+        },
+        category: product.category,
+        additionalProperty: product.specsTable.map((row) => ({
+          '@type': 'PropertyValue',
+          name: row.label,
+          value: row.value,
+        })),
+        offers: {
+          '@type': 'Offer',
+          url: productUrl,
+          priceCurrency: 'INR',
+          price: String(product.price),
+          availability: product.isAvailable
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/OutOfStock',
+          itemCondition: 'https://schema.org/NewCondition',
+          seller: {
+            '@type': 'Organization',
+            name: BRAND_NAME,
+            url: SITE_URL,
+          },
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingDestination: {
+              '@type': 'DefinedRegion',
+              addressCountry: 'IN',
+            },
+            shippingRate: {
+              '@type': 'MonetaryAmount',
+              value: product.price >= 999 ? '0' : '99',
+              currency: 'INR',
+            },
+          },
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'IN',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 7,
+            returnMethod: 'https://schema.org/ReturnByMail',
+          },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE_URL,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Shop Fragrances',
+            item: `${SITE_URL}/shop`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: product.name,
+            item: productUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: product.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#FAF8F3] text-[#0A0A0A] selection:bg-[#0A0A0A] selection:text-[#FFFFFF] w-full max-w-full overflow-x-hidden">
-      {/* JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <div
+      className={cn(
+        'w-full',
+        isDark ? 'bg-[#0C0C0C] text-white' : 'bg-[#FAF8F3] text-[#08090B]'
+      )}
+    >
+      <JsonLd data={schemaGraph} />
 
-      {/* TOP ANNOUNCEMENT BAR */}
-      <AnnouncementBar message="COMPLIMENTARY NATIONWIDE EXPRESS COURIER • THE INAUGURAL EXTRAITS • 30% CONCENTRATION" />
+      {/* Breadcrumb Navigation Bar */}
+      <div
+        className={cn(
+          'w-full border-b py-3 text-xs font-sans',
+          isDark
+            ? 'bg-[#121212] border-neutral-800 text-neutral-400'
+            : 'bg-[#F4EDE2] border-[#E6D9C9] text-[#7A6E64]'
+        )}
+      >
+        <Container>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+            <Link href="/" className={cn('transition-colors', isDark ? 'hover:text-white' : 'hover:text-[#08090B]')}>
+              Home
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
+            <Link href="/shop" className={cn('transition-colors', isDark ? 'hover:text-white' : 'hover:text-[#08090B]')}>
+              Shop Fragrances
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
+            <span className={cn('font-semibold', isDark ? 'text-white' : 'text-[#08090B]')}>
+              {product.name}
+            </span>
+          </nav>
+        </Container>
+      </div>
 
-      {/* MINIMALIST LUXURY HEADER */}
-      <Header />
-
-      {/* MAIN VIEWPORT FLOW */}
-      <main id="main-content" className="flex-1 flex flex-col w-full max-w-full min-w-0 overflow-x-hidden">
-        {/* Breadcrumb Navigation Bar */}
-        <div className="w-full bg-white border-b border-neutral-200 py-3 text-[11px] font-sans uppercase tracking-[0.16em] text-neutral-400">
-          <Container>
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 overflow-x-auto whitespace-nowrap">
-              <Link href="/" className="hover:text-black transition-colors">
-                Maison
-              </Link>
-              <ChevronRight className="w-3 h-3 opacity-60 shrink-0" />
-              <Link href="/shop" className="hover:text-black transition-colors">
-                Creations
-              </Link>
-              <ChevronRight className="w-3 h-3 opacity-60 shrink-0" />
-              <span className="text-neutral-950 font-medium">
-                {product.name}
-              </span>
-            </nav>
-          </Container>
-        </div>
-
-        {/* PRIMARY PRODUCT SHOWCASE (2-Column Desktop Grid / Stacked Mobile) */}
-        <section aria-label="Product Showcase" className="w-full py-10 sm:py-16 bg-[#FAF8F3]">
-          <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start max-w-7xl mx-auto">
-              {/* Left Column: Interactive Product Gallery (7 cols on lg) */}
-              <div className="lg:col-span-7 w-full">
-                <ProductGallery
-                  images={product.gallery}
-                  productName={product.name}
-                />
-              </div>
-
-              {/* Right Column: Sticky Product Purchase Panel (5 cols on lg) */}
-              <div className="lg:col-span-5 w-full lg:sticky lg:top-24">
-                <ProductPurchasePanel product={product} />
-              </div>
+      {/* PRIMARY PRODUCT SHOWCASE */}
+      <section aria-label="Product Showcase" className="w-full py-8 sm:py-14">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start max-w-7xl mx-auto">
+            <div className="lg:col-span-6 lg:sticky lg:top-28">
+              <ProductGallery images={product.gallery} productName={product.name} />
             </div>
-          </Container>
-        </section>
 
-        {/* EDITORIAL OLFACTORY STORY */}
-        <ProductStorySection product={product} />
+            <div className="lg:col-span-6">
+              <ProductPurchasePanel product={product} />
+            </div>
+          </div>
+        </Container>
+      </section>
 
-        {/* CRAFTSMANSHIP & PRESENTATION */}
-        <ProductPresentationSection product={product} />
+      {/* VERIFIED SPECIFICATIONS TABLE (SEO + AI ANSWER ENGINES) */}
+      <section
+        aria-label={`${product.name} Product Specifications`}
+        className={cn(
+          'w-full py-12 sm:py-16 border-t',
+          isDark ? 'bg-[#101010] border-neutral-800 text-white' : 'bg-white border-neutral-200 text-neutral-950'
+        )}
+      >
+        <Container size="narrow">
+          <div className="mb-6 text-center">
+            <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-neutral-400 block mb-2">
+              VERIFIED PRODUCT FACTS
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal">
+              {product.name} Specifications
+            </h2>
+          </div>
+          <div
+            className={cn(
+              'overflow-hidden rounded-2xl border',
+              isDark ? 'border-neutral-800 bg-[#0A0A0A]' : 'border-neutral-200 bg-[#FAF8F3]'
+            )}
+          >
+            <dl className={cn('divide-y', isDark ? 'divide-neutral-800' : 'divide-neutral-200')}>
+              {product.specsTable.map((row) => (
+                <div
+                  key={row.label}
+                  className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-5 py-3.5 text-xs font-sans"
+                >
+                  <dt className={cn('font-semibold uppercase tracking-wider text-[10px]', isDark ? 'text-neutral-400' : 'text-neutral-500')}>
+                    {row.label}
+                  </dt>
+                  <dd className={cn('sm:col-span-2', isDark ? 'text-neutral-200' : 'text-neutral-900')}>
+                    {row.label.startsWith('Price') ? `${product.pricePlaceholder} (Inclusive of taxes)` : row.value}
+                  </dd>
+                </div>
+              ))}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-5 py-3.5 text-xs font-sans">
+                <dt className={cn('font-semibold uppercase tracking-wider text-[10px]', isDark ? 'text-neutral-400' : 'text-neutral-500')}>
+                  Availability
+                </dt>
+                <dd className={cn('sm:col-span-2 font-medium', isDark ? 'text-neutral-200' : 'text-neutral-900')}>
+                  {product.isAvailable ? 'In Stock (Ships across India)' : 'Currently Out of Stock'}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </Container>
+      </section>
 
-        {/* BRAND POLICIES & CONCIERGE ASSURANCE */}
-        <ProductPoliciesSection themeMode={product.palette.themeMode} />
-
-        {/* FREQUENTLY ASKED QUESTIONS */}
-        <ProductFAQSection
-          faqs={product.faqs}
-          productName={product.name}
-          themeMode={product.palette.themeMode}
-        />
-
-        {/* SCENT WARDROBE PARTNER (LINKING HIGH CLASS & BLACK) */}
-        <RelatedFragranceSection currentProduct={product} />
-
-        {/* VIP NEWSLETTER */}
-        <NewsletterSection />
-      </main>
-
-      {/* MOBILE STICKY ADD TO CART BAR */}
+      <ProductStorySection product={product} />
+      <ProductPresentationSection product={product} />
+      <ProductPoliciesSection themeMode={product.palette.themeMode} />
+      <ProductFAQSection
+        faqs={product.faqs}
+        productName={product.name}
+        themeMode={product.palette.themeMode}
+      />
+      <RelatedFragranceSection currentProduct={product} />
+      <NewsletterSection />
       <StickyMobileAddToCart product={product} />
-
-      {/* LUXURY FOOTER */}
-      <Footer />
-
-      {/* MOBILE BOTTOM NAVIGATION DOCK */}
-      <BottomNav />
     </div>
   );
 }

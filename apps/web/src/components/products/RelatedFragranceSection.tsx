@@ -87,10 +87,10 @@ export const RelatedFragranceSection: React.FC<RelatedFragranceSectionProps> = (
             </p>
 
             <div className="text-[10px] font-sans uppercase tracking-[0.2em] text-neutral-400 mb-8">
-              50ml • 30% Extrait de Parfum • Inaugural Batch 01
+              50 ml • Eau de Parfum • Pair both in The Inaugural Duet (₹2,599)
             </div>
 
-            <div>
+            <div className="flex flex-wrap gap-3">
               <Link
                 href={`/product/${counterpart.slug}`}
                 className={cn(
@@ -102,6 +102,17 @@ export const RelatedFragranceSection: React.FC<RelatedFragranceSectionProps> = (
               >
                 <span>Discover {counterpart.name}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/product/the-inaugural-duet"
+                className={cn(
+                  'inline-flex items-center gap-2 px-6 py-3.5 border text-[11px] font-sans font-medium tracking-[0.18em] uppercase transition-all',
+                  isDark
+                    ? 'border-neutral-700 text-neutral-200 hover:border-white'
+                    : 'border-neutral-300 text-neutral-900 hover:border-black'
+                )}
+              >
+                <span>Explore The Duet (₹2,599)</span>
               </Link>
             </div>
           </div>

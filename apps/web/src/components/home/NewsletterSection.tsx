@@ -51,7 +51,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ className 
 
           {/* Description */}
           <p className="font-sans text-xs sm:text-sm text-[#FAF8F3]/65 leading-relaxed mb-8 max-w-md">
-            Receive private batch announcements, archival previews, and invitations to our exclusive extrait releases.
+            Receive updates when The Private Vault editions launch, along with new Eau de Parfum announcements.
           </p>
 
           {/* Form / Success state */}

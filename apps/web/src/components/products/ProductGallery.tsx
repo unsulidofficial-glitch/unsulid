@@ -254,6 +254,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
               src={activeImage.src}
               alt={activeImage.alt}
               fill
+              sizes="(max-width: 768px) 100vw, 896px"
               className="object-contain"
             />
           </div>

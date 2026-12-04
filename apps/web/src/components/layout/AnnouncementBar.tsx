@@ -7,7 +7,7 @@ export interface AnnouncementBarProps {
 }
 
 export const AnnouncementBar: React.FC<AnnouncementBarProps> = ({
-  message = 'COMPLIMENTARY NATIONWIDE COURIER • THE INAUGURAL EXTRAITS • 30% PURE PERFUME CONCENTRATION',
+  message = 'FREE EXPRESS SHIPPING OVER ₹999 • HIGH CLASS & BLACK EAU DE PARFUM • INAUGURAL DUET ₹2,599',
   className,
 }) => {
   return (

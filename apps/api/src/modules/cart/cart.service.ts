@@ -3,9 +3,12 @@ import {
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
-import { DbStoreService, CartRecord } from '@/database/db-store.service';
+import { DbStoreService, CartRecord, ProductRecord } from '@/database/db-store.service';
 import { CouponsService } from '@/modules/coupons/coupons.service';
 import * as crypto from 'crypto';
+
+const DUET_BUNDLE_SLUGS = new Set(['the-inaugural-duet', 'duo-set', 'bundle_inaugural_duet']);
+const DUET_BUNDLE_PRICE = 2599;
 
 @Injectable()
 export class CartService {
@@ -13,6 +16,52 @@ export class CartService {
     private readonly store: DbStoreService,
     private readonly couponsService: CouponsService
   ) {}
+
+  private expandBundleItems(
+    items: { productId: string; quantity: number }[],
+  ): { product: ProductRecord; quantity: number }[] {
+    const qtyByProductId = new Map<string, { product: ProductRecord; quantity: number }>();
+
+    const addResolved = (product: ProductRecord, qty: number) => {
+      const existing = qtyByProductId.get(product.id);
+      if (existing) {
+        existing.quantity += qty;
+      } else {
+        qtyByProductId.set(product.id, { product, quantity: qty });
+      }
+    };
+
+    for (const item of items) {
+      const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
+      const rawKey = (item.productId || '').trim().toLowerCase();
+
+      if (DUET_BUNDLE_SLUGS.has(rawKey)) {
+        const highClass = this.store.products.find(
+          (p) => p.slug === 'high-class' && p.status === 'ACTIVE' && p.isPurchasable,
+        );
+        const black = this.store.products.find(
+          (p) => p.slug === 'black' && p.status === 'ACTIVE' && p.isPurchasable,
+        );
+        if (!highClass || !black) {
+          throw new BadRequestException('The Inaugural Duet components are currently unavailable');
+        }
+        addResolved(highClass, qty);
+        addResolved(black, qty);
+        continue;
+      }
+
+      const product = this.store.products.find(
+        (p) =>
+          p.id.toLowerCase() === rawKey || p.slug.toLowerCase() === rawKey,
+      );
+      if (!product || product.status !== 'ACTIVE' || !product.isPurchasable) {
+        throw new BadRequestException(`Product '${item.productId}' is not available`);
+      }
+      addResolved(product, qty);
+    }
+
+    return Array.from(qtyByProductId.values());
+  }
 
   async getOrCreateCart(userId?: string, sessionToken?: string): Promise<CartRecord> {
     let cart: CartRecord | undefined;
@@ -60,26 +109,24 @@ export class CartService {
       throw new BadRequestException('Product ID is required');
     }
 
-    const product = this.store.products.find((p) => p.id === productId || p.slug === productId);
-    if (!product || product.status !== 'ACTIVE' || !product.isPurchasable) {
-      throw new NotFoundException('Product is not available for purchase');
-    }
-
-    if (product.stock < quantity) {
-      throw new BadRequestException(`Only ${product.stock} units available in stock`);
-    }
-
+    const expanded = this.expandBundleItems([{ productId, quantity }]);
     const cart = await this.getOrCreateCart(userId, sessionToken);
-    const existingIndex = cart.items.findIndex((i) => i.productId === product.id);
 
-    if (existingIndex > -1) {
-      const newQty = cart.items[existingIndex].quantity + quantity;
-      if (product.stock < newQty) {
-        throw new BadRequestException(`Cannot add more than ${product.stock} units`);
+    for (const { product, quantity: addQty } of expanded) {
+      const existingIndex = cart.items.findIndex((i) => i.productId === product.id);
+      const nextQty = (existingIndex > -1 ? cart.items[existingIndex].quantity : 0) + addQty;
+      if (product.stock < nextQty) {
+        throw new BadRequestException(`Only ${product.stock} units available in stock for ${product.name}`);
       }
-      cart.items[existingIndex].quantity = newQty;
-    } else {
-      cart.items.push({ productId: product.id, quantity });
+    }
+
+    for (const { product, quantity: addQty } of expanded) {
+      const existingIndex = cart.items.findIndex((i) => i.productId === product.id);
+      if (existingIndex > -1) {
+        cart.items[existingIndex].quantity += addQty;
+      } else {
+        cart.items.push({ productId: product.id, quantity: addQty });
+      }
     }
 
     cart.updatedAt = new Date();
@@ -130,19 +177,23 @@ export class CartService {
     const userCart = await this.getOrCreateCart(userId);
 
     for (const gItem of guestItems) {
-      const product = this.store.products.find(
-        (p) => p.id === gItem.productId || p.slug === gItem.productId
-      );
-      if (!product || product.status !== 'ACTIVE' || !product.isPurchasable) continue;
+      let expanded: { product: ProductRecord; quantity: number }[] = [];
+      try {
+        expanded = this.expandBundleItems([gItem]);
+      } catch {
+        continue;
+      }
 
-      const existing = userCart.items.find((i) => i.productId === product.id);
-      if (existing) {
-        existing.quantity = Math.min(existing.quantity + gItem.quantity, product.stock);
-      } else {
-        userCart.items.push({
-          productId: product.id,
-          quantity: Math.min(gItem.quantity, product.stock),
-        });
+      for (const { product, quantity } of expanded) {
+        const existing = userCart.items.find((i) => i.productId === product.id);
+        if (existing) {
+          existing.quantity = Math.min(existing.quantity + quantity, product.stock);
+        } else {
+          userCart.items.push({
+            productId: product.id,
+            quantity: Math.min(quantity, product.stock),
+          });
+        }
       }
     }
 
@@ -164,18 +215,17 @@ export class CartService {
     pinCode?: string,
     userId?: string
   ) {
-    let subtotal = 0;
+    const resolvedItems = this.expandBundleItems(items);
+    let rawSubtotal = 0;
+    let totalBottles = 0;
+    let highClassQty = 0;
+    let highClassUnitPrice = 0;
+    let blackQty = 0;
+    let blackUnitPrice = 0;
     const detailedItems: any[] = [];
 
-    for (const item of items) {
-      const product = this.store.products.find(
-        (p) => p.id === item.productId || p.slug === item.productId
-      );
-      if (!product || product.status !== 'ACTIVE') {
-        throw new BadRequestException(`Product '${item.productId}' is not available`);
-      }
-
-      if (product.stock < item.quantity) {
+    for (const { product, quantity } of resolvedItems) {
+      if (product.stock < quantity) {
         throw new BadRequestException(
           `Insufficient stock for ${product.name}. Available: ${product.stock}`
         );
@@ -187,8 +237,17 @@ export class CartService {
           ? product.discountPrice
           : product.sellingPrice;
 
-      const itemTotal = unitPrice * item.quantity;
-      subtotal += itemTotal;
+      const itemTotal = unitPrice * quantity;
+      rawSubtotal += itemTotal;
+      totalBottles += quantity;
+
+      if (product.slug === 'high-class') {
+        highClassQty += quantity;
+        highClassUnitPrice = unitPrice;
+      } else if (product.slug === 'black') {
+        blackQty += quantity;
+        blackUnitPrice = unitPrice;
+      }
 
       detailedItems.push({
         productId: product.id,
@@ -196,12 +255,20 @@ export class CartService {
         name: product.name,
         mrp: product.mrp,
         unitPrice,
-        quantity: item.quantity,
+        quantity,
         subtotal: itemTotal,
         image: product.images[0]?.url || '',
         bottleSize: product.bottleSize,
       });
     }
+
+    // Automatically apply The Inaugural Duet bundle pricing (₹2,599 per matched pair of HIGH CLASS + BLACK)
+    const duetPairs = Math.min(highClassQty, blackQty);
+    const duetDiscount =
+      duetPairs > 0 && highClassUnitPrice > 0 && blackUnitPrice > 0
+        ? Math.max(0, duetPairs * (highClassUnitPrice + blackUnitPrice - DUET_BUNDLE_PRICE))
+        : 0;
+    const subtotal = Math.max(0, rawSubtotal - duetDiscount);
 
     // Shipping fee rules from database settings
     const settings = this.store.settings;
@@ -260,7 +327,11 @@ export class CartService {
 
     return {
       items: detailedItems,
+      rawSubtotal,
+      duetPairs,
+      duetDiscount,
       subtotal,
+      totalBottles,
       shippingFee,
       freeShippingThreshold: settings.freeShippingThreshold,
       amountNeededForFreeShipping: Math.max(0, settings.freeShippingThreshold - subtotal),

@@ -4,10 +4,23 @@ import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import { RotateCcw, PackageCheck, AlertTriangle, ArrowLeft } from 'lucide-react';
 
+import { BRAND_NAME, SITE_URL } from '@/data/products';
+
 export const metadata: Metadata = {
-  title: 'Refund & Return Policy | UNSULID® Fine Fragrances',
+  title: 'Refund & Return Policy',
   description:
-    'UNSULID Return & Replacement Policy. 100% Authenticity Guarantee and transit damage resolution charter.',
+    'UNSULID HIGH CLASS Refund & Return Policy: 7-day return window for unopened factory-sealed bottles and free replacement for transit damage reported within 48 hours.',
+  alternates: {
+    canonical: `${SITE_URL}/refund`,
+  },
+  openGraph: {
+    title: `Refund & Return Policy | ${BRAND_NAME}`,
+    description: '7-day unopened returns and 48-hour damaged delivery replacement policy in India.',
+    url: `${SITE_URL}/refund`,
+    siteName: BRAND_NAME,
+    locale: 'en_IN',
+    type: 'website',
+  },
 };
 
 export default function RefundPage() {

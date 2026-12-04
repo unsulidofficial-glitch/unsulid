@@ -44,24 +44,25 @@ export const Header: React.FC<HeaderProps> = ({
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const shopSubmenu = [
-    { label: 'All Creations', href: '/shop', desc: 'Browse the complete UNSULID olfactory archives' },
-    { label: 'HIGH CLASS', href: '/product/high-class', desc: 'The Daylight Signature • Bergamot & Ambergris • 30% Extrait' },
-    { label: 'BLACK', href: '/product/black', desc: 'The Nocturnal Statement • Smoked Vanilla & Rare Oud • 30% Extrait' },
-    { label: 'The Inaugural Duet', href: '/product/high-class', desc: 'Day-to-Night Fragrance Wardrobe • 2 x 50ml' },
+    { label: 'All Creations', href: '/shop', desc: 'Browse active UNSULID Eau de Parfum bottles' },
+    { label: 'HIGH CLASS', href: '/product/high-class', desc: 'Everyday Eau de Parfum • 50 ml • ₹1,499' },
+    { label: 'BLACK', href: '/product/black', desc: 'Evening Eau de Parfum • 50 ml • ₹1,699' },
+    { label: 'The Inaugural Duet', href: '/product/the-inaugural-duet', desc: '2 × 50 ml Eau de Parfum Bundle • ₹2,599' },
   ];
 
   const collectionsSubmenu = [
-    { label: 'All Collections', href: '/collections', desc: 'Explore curated olfactory worlds' },
-    { label: "Men's Collection", href: '/collections/mens', desc: 'Refined woods, spices, and amber accords' },
-    { label: "Women's Collection", href: '/collections/womens', desc: 'Sensual florals and luminous gourmands' },
-    { label: 'Unisex Extraits', href: '/collections/unisex', desc: 'Genderless architectural signature blends' },
-    { label: 'New Releases', href: '/collections/new', desc: 'Latest small-batch inaugural launches' },
+    { label: 'All Collections', href: '/collections', desc: 'Explore curated Eau de Parfum collections' },
+    { label: "Men's Collection", href: '/collections/mens', desc: 'Daytime & evening EDP selections for men' },
+    { label: "Women's Collection", href: '/collections/womens', desc: 'Refined everyday & evening EDP silhouettes' },
+    { label: 'Unisex Collection', href: '/collections/unisex', desc: 'Versatile day-to-night Eau de Parfum wardrobe' },
+    { label: 'New Releases', href: '/collections/new', desc: 'Inaugural HIGH CLASS & BLACK editions' },
   ];
 
   const navLinks = [
     { label: 'Maison', href: '/' },
     { label: 'Creations', href: '/shop', hasDropdown: true, dropdownKey: 'shop', items: shopSubmenu },
     { label: 'Collections', href: '/collections', hasDropdown: true, dropdownKey: 'collections', items: collectionsSubmenu },
+    { label: 'Journal', href: '/journal' },
     { label: 'Philosophy', href: '/about' },
     { label: 'Concierge', href: '/contact' },
   ];

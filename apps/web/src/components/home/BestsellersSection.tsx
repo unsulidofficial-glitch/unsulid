@@ -15,13 +15,14 @@ export interface BestsellerProduct {
   name: string;
   code: string;
   subtitle: string;
-  notes: string;
+  details: string;
   type: string;
   image: string;
   hoverImage: string;
   href: string;
   price: number;
-  originalPrice: number;
+  compareAtPrice?: number;
+  isBundle?: boolean;
 }
 
 const bestsellerProducts: BestsellerProduct[] = [
@@ -29,43 +30,42 @@ const bestsellerProducts: BestsellerProduct[] = [
     id: 'high-class',
     slug: 'high-class',
     name: 'HIGH CLASS',
-    code: 'EXT-01',
-    subtitle: 'The Daylight Aura • Luminous Presence',
-    notes: 'Italian Bergamot, French Lavender, White Ambergris, Crisp Cedarwood',
-    type: 'Extrait de Parfum • 50ml / 1.7 FL. OZ.',
+    code: 'EDP-01',
+    subtitle: 'Everyday Eau de Parfum • Daily Poise',
+    details: 'Refined daytime expression tailored for office, college, meetings, and everyday presence.',
+    type: 'Eau de Parfum • 50 ml Bottle',
     image: '/images/products/high-class-quiet-luxury.jpg',
-    hoverImage: '/images/banners/hero-quiet-luxury.jpg',
+    hoverImage: '/images/products/inaugural-duet.jpg',
     href: '/product/high-class',
     price: 1499,
-    originalPrice: 1999,
   },
   {
     id: 'black',
     slug: 'black',
     name: 'BLACK',
-    code: 'EXT-02',
-    subtitle: 'The Nocturnal Seduction • Dark Intensity',
-    notes: 'Smoked Bourbon Vanilla, Rare Oud, Black Truffle, Velvet Cedar',
-    type: 'Extrait de Parfum • 50ml / 1.7 FL. OZ.',
+    code: 'EDP-02',
+    subtitle: 'Evening Eau de Parfum • Night Presence',
+    details: 'Bold nocturnal expression crafted for parties, celebrations, nightlife, and special evenings.',
+    type: 'Eau de Parfum • 50 ml Bottle',
     image: '/images/products/black-quiet-luxury.jpg',
-    hoverImage: '/images/banners/hero-quiet-luxury.jpg',
+    hoverImage: '/images/products/inaugural-duet.jpg',
     href: '/product/black',
     price: 1699,
-    originalPrice: 2299,
   },
   {
-    id: 'duo-set',
-    slug: 'high-class',
+    id: 'the-inaugural-duet',
+    slug: 'the-inaugural-duet',
     name: 'THE INAUGURAL DUET',
-    code: 'SET-01',
-    subtitle: 'The Day-to-Night Wardrobe Set',
-    notes: 'High Class (50ml) + Black (50ml) in Bespoke Presentation Coffret',
-    type: 'Coffret Prestige • 2 x 50ml Flacons',
+    code: '2-BOTTLE SET',
+    subtitle: 'HIGH CLASS (50 ml) + BLACK (50 ml)',
+    details: 'Includes both full-size 50 ml Eau de Parfum bottles in your bag for ₹2,599 (Save ₹599).',
+    type: '2 × 50 ml Eau de Parfum Bottles',
     image: '/images/products/inaugural-duet.jpg',
     hoverImage: '/images/banners/hero-quiet-luxury.jpg',
-    href: '/product/high-class',
+    href: '/product/the-inaugural-duet',
     price: 2599,
-    originalPrice: 3499,
+    compareAtPrice: 3198,
+    isBundle: true,
   },
 ];
 
@@ -74,20 +74,24 @@ export interface BestsellersSectionProps {
 }
 
 export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ className }) => {
-  const { addToCart } = useCart();
+  const { addToCart, addDuetBundle } = useCart();
   const router = useRouter();
   const [addedSlug, setAddedSlug] = useState<string | null>(null);
 
   const handleAddToCart = (product: BestsellerProduct) => {
-    addToCart({
-      slug: product.slug,
-      name: product.name,
-      category: product.subtitle,
-      image: product.image,
-      size: '50ml',
-      quantity: 1,
-      pricePlaceholder: `₹${product.price.toLocaleString('en-IN')}`,
-    });
+    if (product.isBundle) {
+      addDuetBundle(1, true);
+    } else {
+      addToCart({
+        slug: product.slug,
+        name: product.name,
+        category: product.subtitle,
+        image: product.image,
+        size: '50 ml Eau de Parfum',
+        quantity: 1,
+        pricePlaceholder: `₹${product.price.toLocaleString('en-IN')}`,
+      });
+    }
 
     setAddedSlug(product.id);
     setTimeout(() => {
@@ -96,15 +100,19 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
   };
 
   const handleBuyNow = (product: BestsellerProduct) => {
-    addToCart({
-      slug: product.slug,
-      name: product.name,
-      category: product.subtitle,
-      image: product.image,
-      size: '50ml',
-      quantity: 1,
-      pricePlaceholder: `₹${product.price.toLocaleString('en-IN')}`,
-    });
+    if (product.isBundle) {
+      addDuetBundle(1, false);
+    } else {
+      addToCart({
+        slug: product.slug,
+        name: product.name,
+        category: product.subtitle,
+        image: product.image,
+        size: '50 ml Eau de Parfum',
+        quantity: 1,
+        pricePlaceholder: `₹${product.price.toLocaleString('en-IN')}`,
+      });
+    }
     router.push('/checkout');
   };
 
@@ -128,7 +136,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed mt-3">
-              Formulated in limited micro-batches at 30% concentration. Individually numbered, hand-poured, and inspected.
+              Signature Eau de Parfum expressions crafted for Indian daytime and evening wardrobes — individually or together in The Inaugural Duet.
             </p>
           </div>
 
@@ -159,17 +167,15 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                   >
                     <Image
                       src={product.image}
-                      alt={product.name}
+                      alt={`${product.name} ${product.type}`}
                       fill
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover object-center w-full h-full transition-all duration-700 ease-out group-hover/img:opacity-0 group-hover/img:scale-103"
                     />
                     <Image
                       src={product.hoverImage}
-                      alt={`${product.name} presentation`}
+                      alt={`${product.name} bottle duo presentation`}
                       fill
-                      unoptimized
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover object-center w-full h-full opacity-0 transition-all duration-700 ease-out group-hover/img:opacity-100 group-hover/img:scale-103"
                     />
@@ -182,7 +188,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                     </div>
                     <div className="absolute bottom-3 right-3 bg-[#08090B]/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15 z-10">
                       <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-[#CDF22B] font-bold">
-                        30% EXTRAIT
+                        {product.isBundle ? '2 BOTTLES EDP' : 'EAU DE PARFUM'}
                       </span>
                     </div>
                   </Link>
@@ -201,13 +207,13 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                       {product.type}
                     </span>
 
-                    {/* Olfactory Notes Capsule */}
+                    {/* Profile Overview */}
                     <div className="py-2.5 border-t border-b border-neutral-100 mb-4">
                       <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-neutral-400 block mb-1">
-                        ACCORDS
+                        {product.isBundle ? 'INCLUDED IN SET' : 'CHARACTER'}
                       </span>
                       <p className="text-[11px] font-sans text-neutral-600 leading-snug line-clamp-2">
-                        {product.notes}
+                        {product.details}
                       </p>
                     </div>
                   </div>
@@ -220,12 +226,14 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                       <span className="font-serif text-xl sm:text-2xl font-normal text-neutral-950">
                         ₹{product.price.toLocaleString('en-IN')}
                       </span>
-                      <span className="text-xs text-neutral-400 font-sans line-through">
-                        ₹{product.originalPrice.toLocaleString('en-IN')}
-                      </span>
+                      {product.compareAtPrice && product.compareAtPrice > product.price && (
+                        <span className="text-xs text-neutral-400 font-sans line-through">
+                          ₹{product.compareAtPrice.toLocaleString('en-IN')}
+                        </span>
+                      )}
                     </div>
                     <span className="text-[10px] font-sans uppercase tracking-[0.16em] text-neutral-500 font-medium">
-                      Complimentary Courier
+                      Free Delivery &gt; ₹999
                     </span>
                   </div>
 

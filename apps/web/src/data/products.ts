@@ -11,10 +11,11 @@ export interface ProductStoryPillar {
 
 export interface ProductDetailData {
   id: string;
-  slug: 'high-class' | 'black';
+  slug: 'high-class' | 'black' | 'the-inaugural-duet';
   name: string;
   brand: string;
   category: string;
+  concentration: string;
   tagline: string;
   headline: string;
   description: string;
@@ -25,11 +26,14 @@ export interface ProductDetailData {
   personality: string[];
   bottleDetails: string;
   availableSizes: string[];
-  price?: number;
-  originalPrice?: number;
+  price: number;
+  mrp?: number;
   pricePlaceholder: string;
   stockStatus: string;
+  stock?: number;
   isAvailable: boolean;
+  isBundle?: boolean;
+  bundleProductSlugs?: ('high-class' | 'black')[];
   palette: {
     primary: string;
     accent: string;
@@ -39,7 +43,7 @@ export interface ProductDetailData {
   };
   gallery: ProductGalleryItem[];
   counterpart: {
-    slug: string;
+    slug: 'high-class' | 'black' | 'the-inaugural-duet';
     name: string;
     relation: string;
     category: string;
@@ -59,133 +63,148 @@ export interface ProductDetailData {
     packagingSpecs: string;
     batchNote: string;
   };
+  specsTable: {
+    label: string;
+    value: string;
+  }[];
   faqs: {
     question: string;
     answer: string;
   }[];
 }
 
-export const productsData: Record<'high-class' | 'black', ProductDetailData> = {
+export const SITE_URL = 'https://unsulid.com';
+export const BRAND_NAME = 'UNSULID HIGH CLASS';
+export const HOUSE_NAME = 'UNSULID® Fine Fragrances';
+export const DUET_BUNDLE_PRICE = 2599;
+
+export const PRIVATE_VAULT_UPCOMING = {
+  collectionName: 'The Private Vault',
+  status: 'Unpublished • Forthcoming Collection',
+  editions: ['ROYAL OUD', 'VELVET ROSE', 'IMPERIAL AMBER'],
+} as const;
+
+export const productsData: Record<'high-class' | 'black' | 'the-inaugural-duet', ProductDetailData> = {
   'high-class': {
     id: 'prod_high_class',
     slug: 'high-class',
     name: 'HIGH CLASS',
-    brand: 'UNSULID',
-    category: 'Everyday Fragrance',
-    tagline: 'Everyday Fragrance • Daily Wear',
+    brand: BRAND_NAME,
+    category: 'Everyday Eau de Parfum',
+    concentration: 'Eau de Parfum (EDP)',
+    tagline: 'Everyday Eau de Parfum • Daily Wear',
     headline: 'Make Every Day Your Signature.',
     description:
-      'Meet HIGH CLASS, an everyday fragrance expression created for moments that deserve a little more sophistication.',
+      'Meet HIGH CLASS, a refined Eau de Parfum expression crafted for moments that deserve quiet elegance across your everyday routine.',
     brandPositioning:
-      'A sophisticated everyday fragrance identity designed for people who want to express confidence and elegance in their daily routine.',
+      'A sophisticated everyday Eau de Parfum identity designed for college, office, meetings, and daily refinement across India.',
     badge: 'LAUNCH EDITION',
     occasions: ['College', 'Office', 'Daily Wear', 'Casual Outings', 'Meetings'],
     targetAudience: [
-      'College & university scholars',
-      'Corporate executives & professionals',
-      'Daily fragrance wearers seeking effortless refinement',
+      'Students & campus wearers seeking a refined daily signature',
+      'Corporate professionals & executives in enclosed workspaces',
+      'Everyday fragrance enthusiasts in India seeking accessible luxury',
     ],
-    personality: ['Sophisticated', 'Fresh', 'Elegant', 'Modern', 'Confident', 'Classy'],
+    personality: ['Sophisticated', 'Refined', 'Modern', 'Confident', 'Clean', 'Daytime Ready'],
     bottleDetails:
-      'Heavy transparent glass flacon with luminous crimson ruby refraction, weighted gold collar, and metallic gold-embossed typography.',
+      'Frosted architectural glass flacon with matte black cap, textured ivory front label bearing the UN monogram, and black side spine.',
     availableSizes: ['50 ml Eau de Parfum'],
     price: 1499,
-    originalPrice: 1999,
+    mrp: 1499,
     pricePlaceholder: '₹1,499',
-    stockStatus: 'Launch Edition • In Stock',
+    stockStatus: 'In Stock • Launch Edition',
     isAvailable: true,
     palette: {
-      primary: '#5B0F18',
-      accent: '#C6A15B',
-      badgeBg: 'bg-[#5B0F18]',
-      badgeText: 'text-[#F8F1E7]',
+      primary: '#08090B',
+      accent: '#CDF22B',
+      badgeBg: 'bg-[#08090B]',
+      badgeText: 'text-[#FAF8F3]',
       themeMode: 'burgundy',
     },
     gallery: [
       {
         src: '/images/products/high-class-quiet-luxury.jpg',
-        alt: 'UNSULID HIGH CLASS 50ml Extrait de Parfum Front View',
+        alt: 'UNSULID HIGH CLASS 50ml Eau de Parfum frosted architectural bottle front view',
         label: 'Front View',
       },
       {
-        src: '/images/products/high-class-quiet-luxury.jpg',
-        alt: 'UNSULID HIGH CLASS Architectural Glass Bevel and Facet Profile',
-        label: 'Profile',
-      },
-      {
-        src: '/images/banners/hero-quiet-luxury.jpg',
-        alt: 'UNSULID HIGH CLASS and BLACK Duo on Travertine',
-        label: 'The Duet',
-      },
-      {
         src: '/images/products/inaugural-duet.jpg',
-        alt: 'UNSULID Coffret Presentation',
-        label: 'Coffret Box',
+        alt: 'UNSULID HIGH CLASS alongside BLACK 50ml Eau de Parfum bottles',
+        label: 'The Duet View',
       },
     ],
     counterpart: {
       slug: 'black',
       name: 'BLACK',
       relation: 'The Evening Counterpart',
-      category: 'Evening Fragrance • Nocturnal Extrait',
+      category: 'Evening Eau de Parfum',
       description:
-        'A bold fragrance identity for evenings, celebrations, and unforgettable moments.',
+        'A bold Eau de Parfum identity tailored for evenings, celebrations, and memorable nocturnal entrances.',
       image: '/images/products/black-quiet-luxury.jpg',
     },
     story: {
       eyebrow: 'DAYTIME SOPHISTICATION',
       title: 'Poise in Motion, Composure in Presence',
       paragraphs: [
-        'HIGH CLASS was formulated to challenge the mundane daytime compromise between ephemeral body mists and inaccessible designer markups. It is engineered as an elevated daily companion that speaks before you do and lingers with quiet assurance.',
-        'Whether navigating university lecture halls, boardroom presentations, or relaxed midday rendezvous across India, HIGH CLASS projects crisp authority, immaculate freshness, and authentic personal elegance.',
+        'HIGH CLASS is formulated as an accessible luxury Eau de Parfum created specifically for daily routines—bridging the gap between fleeting everyday sprays and high-markup imported designer bottles.',
+        'Whether stepping into university classrooms, corporate boardrooms, or daytime social plans across India, HIGH CLASS offers balanced everyday refinement designed to sit comfortably in close spaces.',
       ],
       pillars: [
         {
           title: 'Office & Boardroom',
-          desc: 'Refined, discreetly magnetic, and designed not to overpower enclosed executive spaces.',
+          desc: 'Composure-first daytime character suited to structured workdays and professional meetings.',
         },
         {
-          title: 'University & Campus',
-          desc: 'Youthful poise with modern sophistication that elevates daily style effortlessly.',
+          title: 'College & Daily Wear',
+          desc: 'Modern, approachable elegance that complements everyday wardrobe essentials effortlessly.',
         },
         {
-          title: 'Casual Encounters',
-          desc: 'Warm, approachable elegance that leaves an inviting and memorable trail.',
+          title: 'Casual Gatherings',
+          desc: 'Clean, confident presence designed for daytime outings, travel, and daytime events.',
         },
       ],
       quote:
-        '“True high class never shouts. It is the subtle, undeniable certainty of your presence.”',
+        '“True poise never rushes for attention. It settles naturally into how you carry the room.”',
     },
     presentation: {
       flaconSpecs:
-        'Weighted high-density European architectural glass with polished ruby interior walls and hand-buffed bevels.',
+        'Architectural rectangular frosted glass flacon finished with a weighted matte black cap and minimalist UN monogram typography.',
       atomiserSpecs:
-        'Custom electroplated gold micro-diffusion pump engineered for a continuous 0.12ml ultra-fine mist.',
+        'Precision fine-mist pump engineered for even, controlled dispersion across pulse points.',
       packagingSpecs:
-        'Rigid velvet-lined burgundy slide-coffret stamped with gold foil certification and individual batch serial.',
+        'Protective minimalist outer presentation housing designed for safe pan-India transit from our Surat dispatch hub.',
       batchNote:
-        'Inaugural Batch 01 — strictly numbered and limited for the initial direct-to-consumer launch edition.',
+        'Dispatched directly to customers across India without retail middlemen markups.',
     },
+    specsTable: [
+      { label: 'Brand', value: BRAND_NAME },
+      { label: 'Product Name', value: 'HIGH CLASS' },
+      { label: 'Concentration', value: 'Eau de Parfum (EDP)' },
+      { label: 'Bottle Volume', value: '50 ml' },
+      { label: 'Recommended Wear', value: 'Daytime • Office • College • Daily Wear' },
+      { label: 'Price (INR)', value: '₹1,499 (Inclusive of taxes)' },
+      { label: 'Dispatch Origin', value: 'Surat, Gujarat, India' },
+    ],
     faqs: [
       {
-        question: 'What is the character and wear-time of HIGH CLASS?',
+        question: 'What concentration and bottle size is UNSULID HIGH CLASS?',
         answer:
-          'HIGH CLASS is developed as an all-day Eau de Parfum formulation. Designed for daytime longevity, it provides a balanced, refined sillage that accompanies you seamlessly from early morning meetings through late afternoon engagements.',
+          'UNSULID HIGH CLASS is bottled as a 50 ml Eau de Parfum (EDP), designed as an everyday signature fragrance for Indian daytime wear.',
       },
       {
-        question: 'When should I choose HIGH CLASS over BLACK?',
+        question: 'When should I wear HIGH CLASS compared to BLACK?',
         answer:
-          'HIGH CLASS is your daytime signature—tailored for professional environments, campus life, daily meetings, and casual outings where clean, approachable sophistication is desired. BLACK is its nocturnal counterpart, designed for bold parties, celebrations, and evening events.',
+          'HIGH CLASS is built for daytime settings—office, college, meetings, and casual outings. BLACK is our evening Eau de Parfum crafted for parties, celebrations, and night occasions.',
       },
       {
-        question: 'How should HIGH CLASS be applied for optimal presence?',
+        question: 'How should I apply HIGH CLASS Eau de Parfum?',
         answer:
-          'Apply 2-3 sprays directly onto clean, moisturized pulse points: the base of the throat, inner wrists, and behind the ears. To extend sillage on warm Indian days, a light mist over your collar or jacket fabric will hold the fragrance longer without staining.',
+          'Spray cleanly onto moisturized pulse points such as the sides of the neck, collarbones, and inner wrists without rubbing the skin afterward so the fragrance settles naturally.',
       },
       {
-        question: 'What is included in the Launch Edition packaging?',
+        question: 'Can I buy HIGH CLASS and BLACK together as a two-bottle set?',
         answer:
-          'Each 50ml flacon arrives housed in a bespoke velvet-lined presentation coffret with gold foil lettering, an embossed authenticity certificate, and temperature-controlled protective outer shipping packaging.',
+          'Yes. The Inaugural Duet bundles one 50 ml bottle of HIGH CLASS and one 50 ml bottle of BLACK for ₹2,599 (saving ₹599 compared to purchasing both individually at ₹3,198).',
       },
     ],
   },
@@ -194,132 +213,256 @@ export const productsData: Record<'high-class' | 'black', ProductDetailData> = {
     id: 'prod_black',
     slug: 'black',
     name: 'BLACK',
-    brand: 'UNSULID',
-    category: 'Evening Fragrance',
-    tagline: 'Evening Fragrance • Party Wear',
+    brand: BRAND_NAME,
+    category: 'Evening Eau de Parfum',
+    concentration: 'Eau de Parfum (EDP)',
+    tagline: 'Evening Eau de Parfum • Party & Night Wear',
     headline: 'Own Every Entrance.',
     description:
-      'Meet BLACK, a bold fragrance expression designed for evenings, celebrations, and unforgettable moments.',
+      'Meet BLACK, a bold Eau de Parfum expression created for evenings, celebrations, nightlife, and memorable entrances.',
     brandPositioning:
-      'A bold fragrance identity for people who want to express confidence and individuality.',
+      'A bold evening Eau de Parfum identity built for celebrations, night events, and confident individuality across India.',
     badge: 'NOCTURNAL STATEMENT',
     occasions: ['Parties', 'Evening Outings', 'Celebrations', 'Special Occasions', 'Nightlife'],
     targetAudience: [
-      'Young adults & nightlife trendsetters',
-      'Ambitious professionals attending evening events',
-      'Individuals who demand an unmistakable, magnetic presence',
+      'Young adults and style-forward wearers heading out after dusk',
+      'Professionals transitioning from evening dinners to celebrations',
+      'Individuals seeking a confident signature for night occasions',
     ],
-    personality: ['Bold', 'Mysterious', 'Powerful', 'Attractive', 'Confident', 'Presence-driven'],
+    personality: ['Bold', 'Nocturnal', 'Confident', 'Modern', 'Structured', 'Presence-Driven'],
     bottleDetails:
-      'Opaque obsidian black lacquered architectural glass flacon, mirror-finished gold sprayer collar and cap, with embossed gold typography.',
+      'Dark smoked obsidian architectural glass flacon with matte black cylindrical cap and stark monochrome UN monogram label.',
     availableSizes: ['50 ml Eau de Parfum'],
     price: 1699,
-    originalPrice: 2299,
+    mrp: 1699,
     pricePlaceholder: '₹1,699',
-    stockStatus: 'Launch Edition • In Stock',
+    stockStatus: 'In Stock • Launch Edition',
     isAvailable: true,
     palette: {
-      primary: '#0B0B0B',
-      accent: '#C6A15B',
-      badgeBg: 'bg-[#0B0B0B]',
-      badgeText: 'text-[#C6A15B]',
+      primary: '#08090B',
+      accent: '#CDF22B',
+      badgeBg: 'bg-[#08090B]',
+      badgeText: 'text-[#FAF8F3]',
       themeMode: 'dark',
     },
     gallery: [
       {
         src: '/images/products/black-quiet-luxury.jpg',
-        alt: 'UNSULID BLACK 50ml Extrait de Parfum Front View',
+        alt: 'UNSULID BLACK 50ml Eau de Parfum dark obsidian glass bottle front view',
         label: 'Front View',
       },
       {
-        src: '/images/products/black-quiet-luxury.jpg',
-        alt: 'UNSULID BLACK Lacquered Obsidian Silhouette and Profile',
-        label: 'Profile',
-      },
-      {
-        src: '/images/banners/hero-quiet-luxury.jpg',
-        alt: 'UNSULID HIGH CLASS and BLACK Duo on Travertine',
-        label: 'The Duet',
-      },
-      {
         src: '/images/products/inaugural-duet.jpg',
-        alt: 'UNSULID Coffret Presentation',
-        label: 'Coffret Box',
+        alt: 'UNSULID BLACK paired with HIGH CLASS 50ml Eau de Parfum bottles',
+        label: 'The Duet View',
       },
     ],
     counterpart: {
       slug: 'high-class',
       name: 'HIGH CLASS',
       relation: 'The Daytime Counterpart',
-      category: 'Daylight Fragrance • Luminous Extrait',
+      category: 'Everyday Eau de Parfum',
       description:
-        'An expression of effortless sophistication, designed for your everyday moments.',
+        'A refined everyday Eau de Parfum crafted for office, campus, and daytime composure.',
       image: '/images/products/high-class-quiet-luxury.jpg',
     },
     story: {
       eyebrow: 'NOCTURNAL STATEMENT',
-      title: 'Hypnotic Depth for Unforgettable Nights',
+      title: 'Dark Poise for Unforgettable Evenings',
       paragraphs: [
-        'BLACK was engineered for the hours after sunset when ambiance darkens, music quickens, and an uncompromising olfactory signature is required. It is an exploration of nocturnal magnetism and bold individuality.',
-        'Created for gala celebrations, rooftop soirées, and high-energy nightlife across India, BLACK wraps the wearer in an intoxicating aura of deep charisma and dark architectural allure that commands the entire room.',
+        'BLACK was shaped for hours after sunset—when lighting dims, celebrations gather momentum, and your evening presence deserves a focused Eau de Parfum signature.',
+        'Built as the deliberate nocturnal counterpart to HIGH CLASS, BLACK pairs dark architectural glass with an expressive evening profile tailored for parties, weddings, dinners, and special nights across India.',
       ],
       pillars: [
         {
           title: 'Parties & Nightlife',
-          desc: 'A robust sillage built to project through ambient indoor and outdoor energy.',
+          desc: 'Designed to stand out comfortably across vibrant indoor and evening social settings.',
         },
         {
           title: 'Celebrations & Galas',
-          desc: 'Black-tie authority that pairs seamlessly with structured evening tailoring.',
+          desc: 'Monochrome poise that complements structured evening attire and festive occasions.',
         },
         {
-          title: 'Intimate Evenings',
-          desc: 'A magnetic, warm closeness that leaves a hypnotic impression long after departure.',
+          title: 'After-Hours Transition',
+          desc: 'Crafted to follow HIGH CLASS seamlessly from weekday twilight into late evening.',
         },
       ],
       quote:
-        '“In a room full of noise, BLACK is the silence that everyone turns to look at.”',
+        '“Where daytime asks for clarity, the night rewards unmistakable conviction.”',
     },
     presentation: {
       flaconSpecs:
-        'Jet black UV-blocking opaque lacquered glass engineered to preserve perfume oil potency against ambient light degradation.',
+        'Dark tinted architectural rectangular glass bottle with matte black cap and embossed UN BLACK label.',
       atomiserSpecs:
-        'Mirror-polished gold micro-atomiser with tactile resistance for measured, ceremonial dosage.',
+        'Fine-mist precision atomiser calibrated for clean, consistent evening application.',
       packagingSpecs:
-        'Matte obsidian presentation coffret lined with black velvet and sealed with metallic gold security ribbon.',
+        'Secure cushioned packaging dispatched directly from UNSULID’s Surat logistics hub across India.',
       batchNote:
-        'Inaugural Batch 01 — individually inspected, numbered, and held in climate-controlled reserve.',
+        'Packaged direct-to-consumer at ₹1,699 without traditional luxury retail markups.',
     },
+    specsTable: [
+      { label: 'Brand', value: BRAND_NAME },
+      { label: 'Product Name', value: 'BLACK' },
+      { label: 'Concentration', value: 'Eau de Parfum (EDP)' },
+      { label: 'Bottle Volume', value: '50 ml' },
+      { label: 'Recommended Wear', value: 'Evening • Parties • Celebrations • Nightlife' },
+      { label: 'Price (INR)', value: '₹1,699 (Inclusive of taxes)' },
+      { label: 'Dispatch Origin', value: 'Surat, Gujarat, India' },
+    ],
     faqs: [
       {
-        question: 'What makes BLACK the ideal evening fragrance?',
+        question: 'What is the concentration and bottle size of UNSULID BLACK?',
         answer:
-          'BLACK is formulated with a higher oil concentration specifically designed for evening projection. It creates a bold, magnetic sillage that cuts through cool evening air and vibrant social environments without becoming cloying.',
+          'UNSULID BLACK is a 50 ml Eau de Parfum (EDP) specifically styled for evening wear, parties, celebrations, and night occasions.',
       },
       {
-        question: 'Can BLACK and HIGH CLASS be worn together or layered?',
+        question: 'Can I pair BLACK with HIGH CLASS as a day-to-night wardrobe?',
         answer:
-          'While each fragrance is designed as a standalone masterpiece, many connoisseurs transition from HIGH CLASS during the work day directly into BLACK for evening celebrations, as their warm gold bases harmonize naturally.',
+          'Yes. HIGH CLASS is designed for daytime routines and BLACK is built for evenings. Ordering The Inaugural Duet gives you both full-size 50 ml Eau de Parfum bottles together for ₹2,599.',
       },
       {
-        question: 'How should BLACK be applied for evening longevity?',
+        question: 'How should BLACK be stored in Indian weather?',
         answer:
-          'Apply 3-4 sprays to warm pulse points: the neck, clavicle, and chest. Spraying onto the lapels or shoulders of your evening jacket or blazer provides exceptional projection in air-conditioned party venues.',
+          'Store your Eau de Parfum bottle upright in a cool, dry place away from direct sunlight and bathroom humidity to keep the fragrance stable over time.',
       },
       {
-        question: 'What is the volume and concentration of BLACK?',
+        question: 'What shipping and return terms apply in India?',
         answer:
-          'BLACK is bottled exclusively in a 50ml high-concentration Eau de Parfum flacon, delivering months of daily or ceremonial evening wear.',
+          'Orders above ₹999 qualify for complimentary Pan-India express shipping from Surat, Gujarat. Unopened, factory-sealed bottles can be returned within 7 days, and any transit damage reported within 48 hours receives a free replacement.',
+      },
+    ],
+  },
+
+  'the-inaugural-duet': {
+    id: 'bundle_inaugural_duet',
+    slug: 'the-inaugural-duet',
+    name: 'THE INAUGURAL DUET',
+    brand: BRAND_NAME,
+    category: '2-Bottle Eau de Parfum Set',
+    concentration: 'Eau de Parfum (EDP) • 2 × 50 ml',
+    tagline: 'HIGH CLASS (50 ml) + BLACK (50 ml) • Complete Wardrobe',
+    headline: 'Daytime Composure Meets Nocturnal Presence.',
+    description:
+      'The Inaugural Duet pairs both full-size UNSULID 50 ml Eau de Parfum bottles—HIGH CLASS for everyday wear and BLACK for evening occasions—together at ₹2,599.',
+    brandPositioning:
+      'Two full-size 50 ml Eau de Parfum bottles (HIGH CLASS + BLACK) packaged for a complete day-to-night Indian fragrance wardrobe and luxury gifting.',
+    badge: '2-BOTTLE BUNDLE • SAVE ₹599',
+    occasions: ['Day to Night', 'Corporate Gifting', 'Weddings', 'Everyday & Party', 'Travel'],
+    targetAudience: [
+      'Shoppers building a versatile 2-bottle daytime and evening wardrobe',
+      'Gift buyers looking for two full-size luxury Eau de Parfum bottles under ₹3,000',
+      'Existing HIGH CLASS or BLACK fans upgrading to both inaugural editions',
+    ],
+    personality: ['Versatile', 'Gift-Ready', 'Balanced', 'Day & Night'],
+    bottleDetails:
+      'Includes two separate full-size 50 ml architectural Eau de Parfum bottles: 1 × UNSULID HIGH CLASS (50 ml EDP) and 1 × UNSULID BLACK (50 ml EDP).',
+    availableSizes: ['2 × 50 ml Eau de Parfum (HIGH CLASS + BLACK)'],
+    price: DUET_BUNDLE_PRICE,
+    mrp: 3198,
+    pricePlaceholder: '₹2,599',
+    stockStatus: 'In Stock • 2 Bottles Included',
+    isAvailable: true,
+    isBundle: true,
+    bundleProductSlugs: ['high-class', 'black'],
+    palette: {
+      primary: '#08090B',
+      accent: '#CDF22B',
+      badgeBg: 'bg-[#08090B]',
+      badgeText: 'text-[#FAF8F3]',
+      themeMode: 'dark',
+    },
+    gallery: [
+      {
+        src: '/images/products/inaugural-duet.jpg',
+        alt: 'UNSULID The Inaugural Duet two-bottle set: HIGH CLASS 50ml EDP and BLACK 50ml EDP',
+        label: '2-Bottle Set',
+      },
+      {
+        src: '/images/products/high-class-quiet-luxury.jpg',
+        alt: 'UNSULID HIGH CLASS 50ml Eau de Parfum bottle included in The Inaugural Duet',
+        label: 'HIGH CLASS (50 ml)',
+      },
+      {
+        src: '/images/products/black-quiet-luxury.jpg',
+        alt: 'UNSULID BLACK 50ml Eau de Parfum bottle included in The Inaugural Duet',
+        label: 'BLACK (50 ml)',
+      },
+    ],
+    counterpart: {
+      slug: 'high-class',
+      name: 'HIGH CLASS',
+      relation: 'Also Available Individually',
+      category: 'Everyday Eau de Parfum',
+      description:
+        'Prefer just the daytime signature? Order HIGH CLASS individually in a single 50 ml Eau de Parfum flacon.',
+      image: '/images/products/high-class-quiet-luxury.jpg',
+    },
+    story: {
+      eyebrow: 'THE COMPLETE WARDROBE',
+      title: 'Two Distinct Expressions, One Cohesive Set',
+      paragraphs: [
+        'Your fragrance needs shift between 9:00 AM meetings and 9:00 PM celebrations. The Inaugural Duet brings both UNSULID Eau de Parfum expressions—HIGH CLASS (50 ml, ₹1,499 individually) and BLACK (50 ml, ₹1,699 individually)—together for ₹2,599.',
+        'Adding The Inaugural Duet places both individual 50 ml bottles into your cart and deducts inventory from each bottle honestly, automatically saving ₹599 on the pair.',
+      ],
+      pillars: [
+        {
+          title: 'Two Full 50 ml Bottles',
+          desc: 'Includes 1 × HIGH CLASS 50 ml EDP and 1 × BLACK 50 ml EDP — never a miniature or single bottle.',
+        },
+        {
+          title: 'Verified Bundle Value',
+          desc: 'Individual combined price is ₹3,198 (₹1,499 + ₹1,699); the bundle is priced at ₹2,599.',
+        },
+        {
+          title: 'Ready for Gifting',
+          desc: 'Ideal for weddings, festive gifting, corporate milestones, or your own day-to-night rotation.',
+        },
+      ],
+      quote:
+        '“One bottle anchors your day; the second defines your night.”',
+    },
+    presentation: {
+      flaconSpecs:
+        'Two full-size 50 ml architectural glass bottles: frosted HIGH CLASS and smoked obsidian BLACK.',
+      atomiserSpecs:
+        'Precision fine-mist pumps fitted on both 50 ml Eau de Parfum bottles.',
+      packagingSpecs:
+        'Safely cushioned for insured pan-India courier dispatch from our Surat facility.',
+      batchNote:
+        'Bundle discount of ₹599 applies automatically whenever matched pairs of HIGH CLASS + BLACK are in your cart.',
+    },
+    specsTable: [
+      { label: 'Brand', value: BRAND_NAME },
+      { label: 'Set Name', value: 'THE INAUGURAL DUET' },
+      { label: 'Contents', value: '1 × HIGH CLASS (50 ml EDP) + 1 × BLACK (50 ml EDP)' },
+      { label: 'Total Volume', value: '100 ml across 2 bottles' },
+      { label: 'Bundle Price (INR)', value: '₹2,599 (Save ₹599 vs. ₹3,198 separately)' },
+      { label: 'Availability', value: 'Ships across India (Complimentary Express Courier)' },
+    ],
+    faqs: [
+      {
+        question: 'What exactly do I receive when ordering The Inaugural Duet for ₹2,599?',
+        answer:
+          'You receive two full-size 50 ml Eau de Parfum bottles: one bottle of UNSULID HIGH CLASS and one bottle of UNSULID BLACK (100 ml total across 2 bottles).',
+      },
+      {
+        question: 'How does The Inaugural Duet show up in my cart and order summary?',
+        answer:
+          'Both individual 50 ml bottles (HIGH CLASS at ₹1,499 and BLACK at ₹1,699) are added to your cart so inventory is accurately reserved for each scent, and a ₹599 bundle savings is automatically applied so your subtotal is ₹2,599.',
+      },
+      {
+        question: 'Are shipping charges included on The Inaugural Duet?',
+        answer:
+          'Yes. Since ₹2,599 exceeds the ₹999 complimentary shipping threshold, Prepaid express courier delivery across India is free (optional COD carries the standard ₹50 COD handling fee).',
       },
     ],
   },
 };
 
 export const getProductBySlug = (slug: string): ProductDetailData | undefined => {
-  return productsData[slug as 'high-class' | 'black'];
+  return productsData[slug as 'high-class' | 'black' | 'the-inaugural-duet'];
 };
 
 export const getAllProductSlugs = (): string[] => {
   return Object.keys(productsData);
 };
-

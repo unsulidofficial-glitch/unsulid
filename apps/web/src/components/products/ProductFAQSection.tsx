@@ -86,16 +86,16 @@ export const ProductFAQSection: React.FC<ProductFAQSectionProps> = ({
                   />
                 </button>
 
-                {isOpen && (
-                  <div
-                    className={cn(
-                      'px-5 sm:px-6 pb-5 pt-3 text-xs sm:text-sm font-sans leading-relaxed border-t',
-                      isDark ? 'border-neutral-800 text-neutral-300' : 'border-neutral-100 text-neutral-600'
-                    )}
-                  >
-                    <p>{faq.answer}</p>
-                  </div>
-                )}
+                <div
+                  aria-hidden={!isOpen}
+                  className={cn(
+                    'px-5 sm:px-6 pb-5 pt-3 text-xs sm:text-sm font-sans leading-relaxed border-t',
+                    isDark ? 'border-neutral-800 text-neutral-300' : 'border-neutral-100 text-neutral-600',
+                    !isOpen && 'hidden'
+                  )}
+                >
+                  <p>{faq.answer}</p>
+                </div>
               </div>
             );
           })}

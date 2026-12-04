@@ -47,15 +47,15 @@ export const ShopByOccasion: React.FC<ShopByOccasionProps> = ({ className }) => 
                 HIGH CLASS
               </h3>
               <p className="font-sans text-xs sm:text-[13px] text-[#08090B]/70 leading-relaxed mb-6">
-                Engineered for daytime presence, executive clarity, and effortless allure. Uplifting Italian citrus and French aromatics resting upon a crystalline white amber bed.
+                Crafted for daytime composure, workplace poise, university schedules, and casual outings. A 50 ml Eau de Parfum built to feel refined and effortless all day.
               </p>
 
               <div className="py-3 border-t border-[#08090B]/10 mb-8">
                 <span className="text-[9px] font-mono uppercase tracking-[0.24em] text-[#08090B]/45 block mb-1">
-                  CHARACTER
+                  IDEAL SETTINGS
                 </span>
                 <span className="text-xs font-sans text-[#08090B] font-medium">
-                  Luminous • Architectural • Clean Elegance
+                  Office • College • Meetings • ₹1,499
                 </span>
               </div>
             </div>
@@ -83,15 +83,15 @@ export const ShopByOccasion: React.FC<ShopByOccasionProps> = ({ className }) => 
                 BLACK
               </h3>
               <p className="font-sans text-xs sm:text-[13px] text-white/75 leading-relaxed mb-6">
-                Formulated for evening mystery, intimate dinners, and celebratory twilight. An addictive, smoky confection of dark vanilla, rare woods, and earthy truffle.
+                Shaped for evening presence, parties, dinners, and special celebrations. A bold 50 ml Eau de Parfum crafted to make an unmistakable after-hours impression.
               </p>
 
               <div className="py-3 border-t border-white/10 mb-8">
                 <span className="text-[9px] font-mono uppercase tracking-[0.24em] text-white/45 block mb-1">
-                  CHARACTER
+                  IDEAL SETTINGS
                 </span>
                 <span className="text-xs font-sans text-white font-medium">
-                  Hypnotic • Seductive • Magnetic Shadow
+                  Parties • Evenings • Celebrations • ₹1,699
                 </span>
               </div>
             </div>

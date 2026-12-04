@@ -12,24 +12,24 @@ export interface CraftsmanshipPillar {
 const craftsmanshipPillars: CraftsmanshipPillar[] = [
   {
     number: '01',
-    title: '30% Extrait Concentration',
-    subtitle: 'Macerated For 60 Days',
+    title: 'Eau de Parfum Focus',
+    subtitle: '50 ml Launch Format',
     description:
-      'Compounded at pure Extrait de Parfum strength. Macerated extensively in temperature-controlled glass carboys to allow rich amber, woods, and top resins to fuse seamlessly into a persistent, second-skin sillage.',
+      'Every active UNSULID release is offered in Eau de Parfum (EDP) strength, thoughtfully balanced for daily schedules and evening events across India.',
   },
   {
     number: '02',
-    title: 'Architectural Flacon',
-    subtitle: 'Optical-Grade Weighted Glass',
+    title: 'Architectural Flacons',
+    subtitle: 'Frosted & Obsidian Glass',
     description:
-      'Engineered with tactile permanence: heavy crystalline glass, an invisible dip tube, weighted magnetic closure, and a French micro-crimp pump that disperses an ultra-fine atmospheric mist.',
+      'Minimalist rectangular glass bottles topped with weighted matte caps, crisp typography, and fine-mist atomizers built for everyday vanity display.',
   },
   {
     number: '03',
-    title: 'Clean Olfactory Formulation',
-    subtitle: 'Grasse & Italian Extracts',
+    title: 'Direct Indian Pricing',
+    subtitle: 'No Retail Markups',
     description:
-      'Crafted strictly with IFRA-certified botanical essences, cruelty-free synthetic ambers, and clean fixatives. Formulated entirely without phthalates, synthetic colorants, or heavy stabilizers.',
+      'HIGH CLASS (₹1,499), BLACK (₹1,699), and The Inaugural Duet (₹2,599 for 2 bottles) ship directly from our Surat hub with free delivery over ₹999.',
   },
 ];
 

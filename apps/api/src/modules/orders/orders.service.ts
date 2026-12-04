@@ -106,12 +106,20 @@ export class OrdersService {
       userId
     );
 
-    // 4. Reserve/Deduct Stock from inventory
+    // 4. Reserve/Deduct Stock from inventory (both in-memory and PostgreSQL)
     for (const item of calc.items) {
       const product = this.store.products.find((p) => p.id === item.productId);
       if (product) {
         product.stock -= item.quantity;
         this.logger.log(`Stock deducted: ${product.name} remaining stock: ${product.stock}`);
+        if (this.prisma.isConnected) {
+          await this.prisma.inventory
+            .updateMany({
+              where: { productId: product.id },
+              data: { quantity: product.stock },
+            })
+            .catch(() => {});
+        }
       }
     }
 
@@ -131,6 +139,12 @@ export class OrdersService {
       image: i.image,
     }));
 
+    const bundleNote =
+      calc.duetPairs > 0 && calc.duetDiscount > 0
+        ? `The Inaugural Duet Bundle (${calc.duetPairs} pair${calc.duetPairs > 1 ? 's' : ''}: -₹${calc.duetDiscount})`
+        : '';
+    const combinedNotes = [dto.notes?.trim(), bundleNote].filter(Boolean).join(' | ') || undefined;
+
     const now = new Date();
     const orderId = 'ord_' + crypto.randomUUID();
 
@@ -148,13 +162,13 @@ export class OrdersService {
       },
       addressSnapshot,
       items: orderItems,
-      subtotal: calc.subtotal,
-      discountTotal: calc.discountTotal,
+      subtotal: calc.rawSubtotal,
+      discountTotal: calc.duetDiscount + calc.discountTotal,
       shippingFee: calc.shippingFee,
       codFee: calc.codFee,
       grandTotal: calc.grandTotal,
       couponCode: dto.couponCode?.trim().toUpperCase(),
-      notes: dto.notes?.trim(),
+      notes: combinedNotes,
       createdAt: now,
       updatedAt: now,
     };
@@ -334,11 +348,19 @@ export class OrdersService {
         .catch(() => { });
     }
 
-    // Restore inventory stock
+    // Restore inventory stock (both in-memory and PostgreSQL)
     for (const item of order.items) {
       const product = this.store.products.find((p) => p.id === item.productId);
       if (product) {
         product.stock += item.quantity;
+        if (this.prisma.isConnected) {
+          await this.prisma.inventory
+            .updateMany({
+              where: { productId: product.id },
+              data: { quantity: product.stock },
+            })
+            .catch(() => {});
+        }
       }
     }
 

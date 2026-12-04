@@ -7,6 +7,7 @@ import CartDrawer from '@/components/cart/CartDrawer';
 import GoogleAuthModal from '@/components/auth/GoogleAuthModal';
 import SideBackHomeNav from '@/components/layout/SideBackHomeNav';
 import VisitorTracker from '@/components/analytics/VisitorTracker';
+import { SITE_URL, BRAND_NAME } from '@/data/products';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -32,35 +33,45 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'UNSULID® | Haute Parfumerie & Fine Fragrances',
-    template: '%s | UNSULID®',
+    default: `${BRAND_NAME} | Luxury Eau de Parfum India`,
+    template: '%s | UNSULID HIGH CLASS',
   },
   description:
-    'UNSULID® is an independent fragrance maison crafting pure, architectural extraits with 30% oil concentration. Discover HIGH CLASS and BLACK.',
+    'UNSULID HIGH CLASS is a direct-to-consumer luxury perfume brand in India offering 50 ml Eau de Parfum editions: HIGH CLASS (₹1,499), BLACK (₹1,699), and The Inaugural Duet (₹2,599).',
   keywords: [
-    'UNSULID',
-    'Haute Parfumerie',
-    'Luxury Perfumes',
-    'HIGH CLASS Fragrance',
-    'BLACK Extrait de Parfum',
-    'Fine Fragrance Maison',
+    'UNSULID HIGH CLASS',
+    'UNSULID perfume',
+    'Luxury perfume India',
+    'Eau de Parfum India',
+    'HIGH CLASS EDP 50ml',
+    'BLACK EDP 50ml',
+    'The Inaugural Duet perfume set',
   ],
-  authors: [{ name: 'UNSULID' }],
-  metadataBase: new URL('https://unsulid.com'),
+  authors: [{ name: BRAND_NAME }],
+  metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: 'UNSULID® | Haute Parfumerie & Fine Fragrances',
+    title: `${BRAND_NAME} | Luxury Eau de Parfum India`,
     description:
-      'Architectural olfactory extraits crafted with 30% pure perfume concentration. Discover HIGH CLASS and BLACK.',
-    url: 'https://unsulid.com',
-    siteName: 'UNSULID',
+      'Discover UNSULID HIGH CLASS (₹1,499), BLACK (₹1,699), and The Inaugural Duet (₹2,599 for 2 bottles) — 50 ml Eau de Parfum expressions crafted for India.',
+    url: SITE_URL,
+    siteName: BRAND_NAME,
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: '/images/banners/hero-quiet-luxury.jpg',
+        width: 1200,
+        height: 675,
+        alt: 'UNSULID HIGH CLASS and BLACK 50ml Eau de Parfum bottles',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UNSULID® | Fine Fragrances',
+    title: `${BRAND_NAME} | Luxury Eau de Parfum India`,
     description:
-      'Architectural olfactory extraits crafted with 30% pure perfume concentration. Discover HIGH CLASS and BLACK.',
+      'Direct-to-consumer 50 ml Eau de Parfum fragrances in India: HIGH CLASS (₹1,499), BLACK (₹1,699), and The Inaugural Duet (₹2,599).',
+    images: ['/images/banners/hero-quiet-luxury.jpg'],
   },
   icons: {
     icon: [
@@ -77,8 +88,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
-      <body className="font-sans bg-[#060606] text-white antialiased selection:bg-white selection:text-black">
+    <html lang="en-IN" className={`${cormorant.variable} ${manrope.variable}`}>
+      <body className="font-sans bg-[#FAF8F3] text-[#08090B] antialiased selection:bg-[#08090B] selection:text-[#FAF8F3]">
         <AuthProvider>
           <CartProvider>
             <VisitorTracker />

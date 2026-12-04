@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 type FlaconKey = 'high-class' | 'black';
 
-interface OlfactoryProfile {
+interface EdpProfile {
   slug: FlaconKey;
   code: string;
   name: string;
@@ -18,90 +18,80 @@ interface OlfactoryProfile {
   price: number;
   image: string;
   concentration: string;
-  longevity: string;
-  sillage: string;
-  longevityPct: number;
-  sillagePct: number;
+  volume: string;
+  wearWindow: string;
+  bottleStyle: string;
   moodLabel: string;
   summary: string;
-  pyramid: {
-    tier: string;
-    window: string;
-    notes: string[];
-    impression: string;
+  highlights: {
+    label: string;
+    value: string;
+    detail: string;
   }[];
 }
 
-const profiles: Record<FlaconKey, OlfactoryProfile> = {
+const profiles: Record<FlaconKey, EdpProfile> = {
   'high-class': {
     slug: 'high-class',
-    code: 'EXT-01',
+    code: 'EDP-01',
     name: 'HIGH CLASS',
-    tagline: 'Luminous Aromatic • Daylight Authority',
+    tagline: 'Everyday Eau de Parfum • Daytime Presence',
     price: 1499,
     image: '/images/products/high-class-quiet-luxury.jpg',
-    concentration: '30% Extrait de Parfum',
-    longevity: '12–14 Hours',
-    sillage: 'Crisp & Architectural',
-    longevityPct: 88,
-    sillagePct: 82,
-    moodLabel: 'Daylight Composure & Boardroom Clarity',
+    concentration: 'Eau de Parfum (EDP)',
+    volume: '50 ml',
+    wearWindow: 'Daytime • Office • College • Daily Routine',
+    bottleStyle: 'Frosted translucent glass flacon with matte black cap & ivory UN label',
+    moodLabel: 'Daytime Composure & Workplace Clarity',
     summary:
-      'Engineered to project effortless authority without overwhelming enclosed spaces. Sparkling Calabrian citrus and aromatic lavender settle into a dry, luminous mineral amber trail.',
-    pyramid: [
+      'Designed as your everyday Eau de Parfum signature—clean, balanced, and composed for structured workdays, lectures, meetings, and daytime outings across India.',
+    highlights: [
       {
-        tier: 'TOP NOTES',
-        window: '0 – 30 Minutes',
-        notes: ['Italian Bergamot', 'French Lavender', 'Pink Peppercorn'],
-        impression: 'Crisp, sun-drenched citrus lift with cool botanical spice.',
+        label: 'CONCENTRATION',
+        value: 'Eau de Parfum (EDP)',
+        detail: 'Formulated for reliable daytime wear without feeling heavy in enclosed rooms.',
       },
       {
-        tier: 'HEART NOTES',
-        window: '1 – 5 Hours',
-        notes: ['Florentine Iris', 'Green Cardamom', 'Clary Sage'],
-        impression: 'Powdery tailoring, quiet poise, and herbal precision.',
+        label: 'PRIMARY OCCASIONS',
+        value: 'Office, College & Daily Wear',
+        detail: 'Built to pair smoothly with formal tailoring, campus attire, and smart casual looks.',
       },
       {
-        tier: 'BASE NOTES',
-        window: '6 – 14 Hours',
-        notes: ['White Ambergris', 'Virginia Cedarwood', 'Cashmere Musk'],
-        impression: 'Clean, skin-hugging warmth with refined mineral depth.',
+        label: 'BOTTLE & PRICING',
+        value: '50 ml Bottle • ₹1,499',
+        detail: 'Shipped pan-India with free express delivery on orders above ₹999.',
       },
     ],
   },
   black: {
     slug: 'black',
-    code: 'EXT-02',
+    code: 'EDP-02',
     name: 'BLACK',
-    tagline: 'Smoked Oriental Wood • Nocturnal Presence',
+    tagline: 'Evening Eau de Parfum • Nocturnal Presence',
     price: 1699,
     image: '/images/products/black-quiet-luxury.jpg',
-    concentration: '30% Extrait de Parfum',
-    longevity: '14–18 Hours',
-    sillage: 'Commanding & Magnetic',
-    longevityPct: 96,
-    sillagePct: 92,
-    moodLabel: 'Midnight Celebrations & Intimate Evenings',
+    concentration: 'Eau de Parfum (EDP)',
+    volume: '50 ml',
+    wearWindow: 'Evening • Parties • Celebrations • Nightlife',
+    bottleStyle: 'Dark smoked obsidian glass flacon with matte black cap & monochrome UN label',
+    moodLabel: 'Evening Occasions & Confident Entrances',
     summary:
-      'A nocturnal study in shadow and smoke. Crushed black pepper and charred woods ignite over dark Madagascar vanilla, rare oud, and supple Tuscan leather.',
-    pyramid: [
+      'Crafted as the nocturnal counterpart to HIGH CLASS—focused on rich evening poise for parties, weddings, dinners, and after-hours social events.',
+    highlights: [
       {
-        tier: 'TOP NOTES',
-        window: '0 – 30 Minutes',
-        notes: ['Crushed Black Pepper', 'Smoked Bergamot', 'Spiced Nutmeg'],
-        impression: 'Sharp nocturnal intrigue with dark, spiced brilliance.',
+        label: 'CONCENTRATION',
+        value: 'Eau de Parfum (EDP)',
+        detail: 'Built with a confident evening profile suited to cool nights and social venues.',
       },
       {
-        tier: 'HEART NOTES',
-        window: '1 – 6 Hours',
-        notes: ['Omani Frankincense', 'Black Truffle', 'Smoked Vanilla'],
-        impression: 'Velvety incense haze laced with rich dark gourmand depth.',
+        label: 'PRIMARY OCCASIONS',
+        value: 'Parties, Celebrations & Nightlife',
+        detail: 'Follows daytime HIGH CLASS seamlessly when evening invitations begin.',
       },
       {
-        tier: 'BASE NOTES',
-        window: '6 – 18 Hours',
-        notes: ['Rare Agarwood (Oud)', 'Tuscan Leather', 'Dark Amber Resin'],
-        impression: 'Unforgettable, skin-deep trail that commands the room.',
+        label: 'BOTTLE & PRICING',
+        value: '50 ml Bottle • ₹1,699',
+        detail: 'Available individually or paired with HIGH CLASS in The Inaugural Duet for ₹2,599.',
       },
     ],
   },
@@ -126,7 +116,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
       name: active.name,
       category: active.tagline,
       image: active.image,
-      size: '50ml',
+      size: '50 ml Eau de Parfum',
       quantity: 1,
       pricePlaceholder: `₹${active.price.toLocaleString('en-IN')}`,
     });
@@ -136,32 +126,30 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
 
   return (
     <section
-      aria-label="Olfactory Pyramid & Scent Architecture"
+      aria-label="Signature Eau de Parfum Comparison"
       className={cn(
         'w-full py-16 sm:py-24 bg-[#FAF8F3] text-[#08090B] border-b border-[#08090B]/10',
         className
       )}
     >
       <Container>
-        {/* Header + Interactive Mood Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-16">
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-2.5">
               <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
               <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold">
-                OLFACTORY ARCHITECTURE
+                EAU DE PARFUM WARDROBE
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-[#08090B] font-semibold tracking-tight">
-              Deconstruct the Scent
+              Compare HIGH CLASS &amp; BLACK
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed mt-3">
-              Select a flacon below to inspect its three-act evolution on skin — from the opening mist to the lingering 14-hour dry-down.
+              Inspect verified specifications for both active 50 ml Eau de Parfum expressions — choose the edition tailored to your schedule, or pair both in The Inaugural Duet.
             </p>
           </div>
 
-          {/* Minimalist Flacon / Mood Toggle */}
           <div className="inline-flex rounded-full border border-[#08090B]/15 bg-white p-1 self-start lg:self-end">
             {(['high-class', 'black'] as FlaconKey[]).map((key) => {
               const item = profiles[key];
@@ -195,144 +183,99 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
           </div>
         </div>
 
-        {/* Interactive Split Grid — Balanced Ivory & Midnight Black */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* LEFT: Flacon Portrait & Performance Specs */}
           <div className="lg:col-span-5 flex flex-col justify-between bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 overflow-hidden shadow-[0_12px_40px_rgba(8,9,11,0.06)]">
             <div>
               <div className="relative w-full aspect-[4/4.5] bg-[#08090B] overflow-hidden">
                 <Image
                   src={active.image}
-                  alt={`UNSULID ${active.name} Olfactory Profile`}
+                  alt={`UNSULID ${active.name} 50ml Eau de Parfum Bottle`}
                   fill
-                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center w-full h-full transition-all duration-500"
                 />
                 <div className="absolute top-3 left-3 bg-[#FAF8F3]/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#08090B]/15">
                   <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#08090B] font-semibold">
-                    {active.code} • 50ML
+                    {active.code} • 50 ML EDP
                   </span>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 pb-0">
+              <div className="p-6 sm:p-8">
                 <span className="text-[9.5px] font-sans uppercase tracking-[0.25em] text-neutral-400 block mb-1">
                   {active.moodLabel}
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl text-neutral-950 font-normal mb-2">
                   {active.name}
                 </h3>
-                <p className="font-sans text-xs text-neutral-600 leading-relaxed mb-6">
+                <p className="font-sans text-xs text-neutral-600 leading-relaxed mb-4">
                   {active.summary}
                 </p>
-              </div>
-            </div>
-
-            {/* Performance Gauges */}
-            <div className="space-y-4 p-6 sm:p-8 pt-5 border-t border-neutral-200">
-              <div>
-                <div className="flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.2em] mb-1.5">
-                  <span className="text-neutral-500">Skin Longevity</span>
-                  <span className="text-neutral-950 font-semibold">{active.longevity}</span>
-                </div>
-                <div className="w-full h-[2px] bg-neutral-200">
-                  <div
-                    className="h-full bg-neutral-950 transition-all duration-500"
-                    style={{ width: `${active.longevityPct}%` }}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.2em] mb-1.5">
-                  <span className="text-neutral-500">Sillage &amp; Projection</span>
-                  <span className="text-neutral-950 font-semibold">{active.sillage}</span>
-                </div>
-                <div className="w-full h-[2px] bg-neutral-200">
-                  <div
-                    className="h-full bg-neutral-950 transition-all duration-500"
-                    style={{ width: `${active.sillagePct}%` }}
-                  />
+                <div className="pt-4 border-t border-neutral-200 space-y-2 text-[11px] font-sans text-neutral-700">
+                  <div className="flex justify-between gap-2">
+                    <span className="text-neutral-500">Recommended Wear</span>
+                    <span className="font-medium text-right">{active.wearWindow}</span>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-neutral-500">Bottle Design</span>
+                    <span className="font-medium text-right max-w-[60%]">{active.bottleStyle}</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* RIGHT: Three-Act Olfactory Pyramid */}
-          <div className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-[#08090B]/12 bg-white text-[#08090B] p-6 sm:p-10 shadow-[0_12px_40px_rgba(8,9,11,0.06)]">
-            <div>
-              <div className="flex items-center justify-between pb-5 mb-6 border-b border-neutral-150">
-                <span className="text-[10px] font-sans uppercase tracking-[0.28em] text-neutral-400 font-medium">
-                  OLFACTORY PYRAMID • {active.concentration}
+          <div className="lg:col-span-7 flex flex-col justify-between bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] p-6 sm:p-10 shadow-2xl">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-white/15">
+                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] font-semibold">
+                  {active.concentration} • {active.volume}
                 </span>
-                <span className="font-serif text-xl text-neutral-950">
+                <span className="font-serif text-2xl text-white">
                   ₹{active.price.toLocaleString('en-IN')}
                 </span>
               </div>
 
-              <div className="divide-y divide-neutral-150">
-                {active.pyramid.map((layer, index) => (
-                  <div key={layer.tier} className="py-6 first:pt-2 last:pb-2">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
-                      <div className="flex items-center gap-3">
-                        <span className="font-serif text-lg text-neutral-300 font-light">
-                          0{index + 1}
-                        </span>
-                        <span className="text-[11px] font-sans uppercase tracking-[0.24em] text-neutral-950 font-semibold">
-                          {layer.tier}
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-sans uppercase tracking-[0.18em] text-neutral-400">
-                        Evolution: {layer.window}
-                      </span>
-                    </div>
-
-                    {/* Note Chips */}
-                    <div className="flex flex-wrap gap-2 mb-2.5">
-                      {layer.notes.map((note) => (
-                        <span
-                          key={note}
-                          className="px-3 py-1.5 bg-[#FBFBFA] border border-neutral-200 text-xs font-sans text-neutral-800"
-                        >
-                          {note}
-                        </span>
-                      ))}
-                    </div>
-
-                    <p className="font-sans text-xs text-neutral-500 leading-relaxed">
-                      {layer.impression}
-                    </p>
+              <div className="space-y-4">
+                {active.highlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="p-5 rounded-2xl bg-white/[0.04] border border-white/10"
+                  >
+                    <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-[#CDF22B] block mb-1">
+                      {item.label}
+                    </span>
+                    <h4 className="font-serif text-xl text-white mb-1">{item.value}</h4>
+                    <p className="font-sans text-xs text-white/70 leading-relaxed">{item.detail}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Bottom Actions */}
-            <div className="pt-8 mt-6 border-t border-neutral-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="pt-6 mt-6 border-t border-white/15 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 onClick={handleReserve}
-                className="flex-1 py-4 px-6 bg-neutral-950 text-white text-[11px] font-sans uppercase tracking-[0.22em] font-medium hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3.5 px-6 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-xs uppercase tracking-[0.18em] font-bold hover:bg-[#d8f653] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 {added ? (
                   <>
-                    <Check className="w-3.5 h-3.5" />
-                    <span>Added to Your Bag</span>
+                    <Check className="w-4 h-4" />
+                    <span>Added to Bag</span>
                   </>
                 ) : (
                   <>
-                    <ShoppingBag className="w-3.5 h-3.5" />
-                    <span>Reserve {active.name} — ₹{active.price.toLocaleString('en-IN')}</span>
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>Add {active.name} (₹{active.price.toLocaleString('en-IN')})</span>
                   </>
                 )}
               </button>
 
               <Link
                 href={`/product/${active.slug}`}
-                className="py-4 px-7 border border-neutral-300 text-neutral-900 text-[11px] font-sans uppercase tracking-[0.2em] font-medium hover:border-black transition-colors flex items-center justify-center gap-2"
+                className="py-3.5 px-6 rounded-full border border-white/25 text-white font-mono text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white hover:text-[#08090B] transition-colors inline-flex items-center justify-center gap-2"
               >
-                <span>Full Dossier</span>
+                <span>Inspect Flacon</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

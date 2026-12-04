@@ -616,6 +616,7 @@ export default function OrderDetailPage() {
                       src={item.image || `/images/products/high-class-quiet-luxury.jpg`}
                       alt={item.productName}
                       fill
+                      sizes="56px"
                       className="object-cover"
                     />
                   </div>

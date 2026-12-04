@@ -264,7 +264,7 @@ export class DbStoreService implements OnModuleInit {
     if (!this.prisma.isConnected) return;
 
     try {
-      // 1. Seed default products to PostgreSQL if empty
+      // 1. Sync products from PostgreSQL or seed verified defaults if empty
       const dbProductCount = await this.prisma.product.count();
       if (dbProductCount === 0) {
         for (const p of this.products) {
@@ -300,6 +300,76 @@ export class DbStoreService implements OnModuleInit {
               },
             },
           });
+        }
+      } else {
+        const dbProducts = await this.prisma.product.findMany({
+          include: { images: { orderBy: { displayOrder: 'asc' } }, inventory: true },
+        });
+        for (const dbProd of dbProducts) {
+          const verifiedSeed = this.products.find(
+            (s) => s.id === dbProd.id || s.slug === dbProd.slug
+          );
+          if (verifiedSeed) {
+            // Reconcile core verified attributes and live DB stock
+            if (dbProd.inventory) {
+              verifiedSeed.stock = dbProd.inventory.quantity;
+            }
+            if (
+              Number(dbProd.sellingPrice) !== verifiedSeed.sellingPrice ||
+              Number(dbProd.mrp) !== verifiedSeed.mrp ||
+              dbProd.bottleSize !== verifiedSeed.bottleSize
+            ) {
+              await this.prisma.product.update({
+                where: { id: dbProd.id },
+                data: {
+                  mrp: verifiedSeed.mrp,
+                  sellingPrice: verifiedSeed.sellingPrice,
+                  bottleSize: verifiedSeed.bottleSize,
+                  description: verifiedSeed.description,
+                },
+              });
+            }
+            if (
+              dbProd.images.length > 0 &&
+              dbProd.images[0]?.url !== verifiedSeed.images[0]?.url
+            ) {
+              await this.prisma.productImage.deleteMany({ where: { productId: dbProd.id } });
+              await this.prisma.productImage.createMany({
+                data: verifiedSeed.images.map((img, i) => ({
+                  productId: dbProd.id,
+                  url: img.url,
+                  altText: img.altText,
+                  displayOrder: i,
+                  isPrimary: img.isPrimary,
+                })),
+              });
+            }
+          } else {
+            this.products.push({
+              id: dbProd.id,
+              name: dbProd.name,
+              slug: dbProd.slug,
+              description: dbProd.description,
+              mrp: Number(dbProd.mrp),
+              sellingPrice: Number(dbProd.sellingPrice),
+              discountPrice: dbProd.discountPrice ? Number(dbProd.discountPrice) : undefined,
+              status: dbProd.status as ProductRecord['status'],
+              category: dbProd.category,
+              occasion: dbProd.occasion ?? undefined,
+              brandPersonality: dbProd.brandPersonality ?? undefined,
+              bottleSize: dbProd.bottleSize,
+              isPurchasable: dbProd.isPurchasable,
+              stock: dbProd.inventory?.quantity ?? 0,
+              images: dbProd.images.map((img) => ({
+                id: img.id,
+                url: img.url,
+                altText: img.altText ?? dbProd.name,
+                isPrimary: img.isPrimary,
+              })),
+              createdAt: dbProd.createdAt,
+              updatedAt: dbProd.updatedAt,
+            });
+          }
         }
       }
 
@@ -448,40 +518,28 @@ export class DbStoreService implements OnModuleInit {
         name: 'HIGH CLASS',
         slug: 'high-class',
         description:
-          'Meet HIGH CLASS, an everyday fragrance expression created for moments that deserve a little more sophistication.',
-        mrp: 2499,
+          'Meet HIGH CLASS, a refined Eau de Parfum crafted for everyday confidence, daytime meetings, campus, and effortless sophistication.',
+        mrp: 1499,
         sellingPrice: 1499,
         discountPrice: undefined,
         status: 'ACTIVE',
-        category: 'Everyday Fragrance',
+        category: 'Everyday Eau de Parfum',
         occasion: 'College, Office, Daily Wear, Casual Outings',
-        brandPersonality: 'Sophisticated, Fresh, Elegant, Modern',
+        brandPersonality: 'Sophisticated, Refined, Modern, Confident',
         bottleSize: '50ml Eau de Parfum',
         isPurchasable: true,
         stock: 250,
         images: [
           {
             id: 'img_hc_1',
-            url: '/images/products/high-class-front.jpg',
-            altText: 'UNSULID HIGH CLASS Front View',
+            url: '/images/products/high-class-quiet-luxury.jpg',
+            altText: 'UNSULID HIGH CLASS 50ml Eau de Parfum frosted glass bottle front view',
             isPrimary: true,
           },
           {
             id: 'img_hc_2',
-            url: '/images/products/high-class-side.jpg',
-            altText: 'UNSULID HIGH CLASS Profile',
-            isPrimary: false,
-          },
-          {
-            id: 'img_hc_3',
-            url: '/images/products/high-class-closeup.jpg',
-            altText: 'UNSULID HIGH CLASS Cap Detail',
-            isPrimary: false,
-          },
-          {
-            id: 'img_hc_4',
-            url: '/images/products/high-class-lifestyle.jpg',
-            altText: 'UNSULID HIGH CLASS Ritual Scene',
+            url: '/images/products/inaugural-duet.jpg',
+            altText: 'UNSULID HIGH CLASS and BLACK 50ml Eau de Parfum bottles side by side',
             isPrimary: false,
           },
         ],
@@ -493,40 +551,28 @@ export class DbStoreService implements OnModuleInit {
         name: 'BLACK',
         slug: 'black',
         description:
-          'A bold fragrance identity for evenings, celebrations, and unforgettable moments.',
-        mrp: 2799,
+          'Meet BLACK, a bold Eau de Parfum created for evening presence, celebrations, and memorable nocturnal occasions.',
+        mrp: 1699,
         sellingPrice: 1699,
         discountPrice: undefined,
         status: 'ACTIVE',
-        category: 'Evening Fragrance',
+        category: 'Evening Eau de Parfum',
         occasion: 'Parties, Celebrations, Nightlife, Galas',
-        brandPersonality: 'Nocturnal, Magnetic, Deep, Charismatic',
+        brandPersonality: 'Bold, Nocturnal, Confident, Presence-Driven',
         bottleSize: '50ml Eau de Parfum',
         isPurchasable: true,
         stock: 180,
         images: [
           {
             id: 'img_bl_1',
-            url: '/images/products/black-front.jpg',
-            altText: 'UNSULID BLACK Front View',
+            url: '/images/products/black-quiet-luxury.jpg',
+            altText: 'UNSULID BLACK 50ml Eau de Parfum dark glass bottle front view',
             isPrimary: true,
           },
           {
             id: 'img_bl_2',
-            url: '/images/products/black-side.jpg',
-            altText: 'UNSULID BLACK Profile',
-            isPrimary: false,
-          },
-          {
-            id: 'img_bl_3',
-            url: '/images/products/black-closeup.jpg',
-            altText: 'UNSULID BLACK Cap Detail',
-            isPrimary: false,
-          },
-          {
-            id: 'img_bl_4',
-            url: '/images/products/black-lifestyle.jpg',
-            altText: 'UNSULID BLACK Ritual Scene',
+            url: '/images/products/inaugural-duet.jpg',
+            altText: 'UNSULID HIGH CLASS and BLACK 50ml Eau de Parfum bottles side by side',
             isPrimary: false,
           },
         ],
@@ -663,10 +709,10 @@ export class DbStoreService implements OnModuleInit {
           productName: 'HIGH CLASS',
           productSku: 'HIGH-CLASS-50ML',
           unitPrice: 1499,
-          mrp: 2499,
+          mrp: 1499,
           quantity: 1,
           subtotal: 1499,
-          image: '/images/products/high-class-front.jpg',
+          image: '/images/products/high-class-quiet-luxury.jpg',
         },
       ],
       subtotal: 1499,
@@ -798,7 +844,7 @@ export class DbStoreService implements OnModuleInit {
       paymentMethod: o.paymentMethod,
       grandTotal: o.grandTotal,
       itemsCount,
-      itemsSummary: itemsSummary || 'UNSULID Extrait',
+      itemsSummary: itemsSummary || 'UNSULID Eau de Parfum',
       createdAt: o.createdAt,
     };
   }

@@ -59,7 +59,7 @@ export const ProductStorySection: React.FC<ProductStorySectionProps> = ({
               <div className={cn('absolute bottom-5 left-5 right-5 p-3.5 backdrop-blur-md border flex items-center gap-2.5 text-xs', isBlack ? 'bg-black/80 border-neutral-700 text-neutral-200' : 'bg-white/95 border-neutral-200 text-neutral-800')}>
                 <Sparkles className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                 <span className="font-sans tracking-wide text-[11px]">
-                  {product.category} • 30% Extrait de Parfum
+                  {product.category} • {product.concentration}
                 </span>
               </div>
             </div>

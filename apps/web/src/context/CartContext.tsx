@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { api } from '@/lib/api';
+import { DUET_BUNDLE_PRICE, productsData } from '@/data/products';
 
 export interface CartItem {
   id: string;
@@ -15,6 +16,10 @@ export interface CartItem {
 }
 
 export interface CartBreakdown {
+  rawSubtotal?: number;
+  duetPairs?: number;
+  duetDiscount?: number;
+  totalBottles?: number;
   subtotal: number;
   shippingFee: number;
   freeShippingThreshold: number;
@@ -26,10 +31,17 @@ export interface CartBreakdown {
   couponDetails?: any;
 }
 
+export function getUnitPriceBySlug(slug: string): number {
+  const normalized = (slug || '').toLowerCase();
+  if (normalized === 'black') return productsData.black.price;
+  return productsData['high-class'].price;
+}
+
 interface CartContextType {
   items: CartItem[];
   cartCount: number;
   addToCart: (item: Omit<CartItem, 'id'>) => void;
+  addDuetBundle: (quantity?: number, openDrawer?: boolean) => void;
   removeFromCart: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -49,6 +61,10 @@ interface CartContextType {
 }
 
 const initialBreakdown: CartBreakdown = {
+  rawSubtotal: 0,
+  duetPairs: 0,
+  duetDiscount: 0,
+  totalBottles: 0,
   subtotal: 0,
   shippingFee: 0,
   freeShippingThreshold: 999,
@@ -58,6 +74,47 @@ const initialBreakdown: CartBreakdown = {
   discountTotal: 0,
   grandTotal: 0,
 };
+
+function mergeOrAddBottle(
+  list: CartItem[],
+  slug: 'high-class' | 'black',
+  qty: number,
+): CartItem[] {
+  const prod = productsData[slug];
+  const size = prod.availableSizes[0] || '50 ml Eau de Parfum';
+  const itemId = `${prod.slug}-${size}`;
+  const existing = list.find((i) => i.id === itemId);
+  if (existing) {
+    return list.map((i) => (i.id === itemId ? { ...i, quantity: i.quantity + qty } : i));
+  }
+  return [
+    ...list,
+    {
+      id: itemId,
+      slug: prod.slug,
+      name: prod.name,
+      category: prod.category,
+      image: prod.gallery[0].src,
+      size,
+      quantity: qty,
+      pricePlaceholder: prod.pricePlaceholder,
+    },
+  ];
+}
+
+function normalizeLoadedItems(raw: CartItem[]): CartItem[] {
+  let normalized: CartItem[] = [];
+  for (const item of raw) {
+    const qty = Math.max(1, Number(item.quantity) || 1);
+    if (item.slug === 'duo-set' || item.slug === 'the-inaugural-duet') {
+      normalized = mergeOrAddBottle(normalized, 'high-class', qty);
+      normalized = mergeOrAddBottle(normalized, 'black', qty);
+    } else if (item.slug === 'high-class' || item.slug === 'black') {
+      normalized = mergeOrAddBottle(normalized, item.slug, qty);
+    }
+  }
+  return normalized;
+}
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -75,7 +132,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const savedItems = localStorage.getItem('unsulid_cart');
       if (savedItems) {
-        setItems(JSON.parse(savedItems));
+        const parsed = JSON.parse(savedItems);
+        if (Array.isArray(parsed)) {
+          setItems(normalizeLoadedItems(parsed));
+        }
       }
       const savedWishlist = localStorage.getItem('unsulid_wishlist');
       if (savedWishlist) {
@@ -138,14 +198,30 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return res.breakdown;
         }
       } catch (err: any) {
-        // Fallback calculation if offline
-        const subtotal = items.reduce((acc, i) => {
-          const price = i.slug === 'black' ? 1699 : 1499;
-          return acc + price * i.quantity;
-        }, 0);
+        // Offline / fallback calculation matching backend Duet bundle rules
+        let rawSubtotal = 0;
+        let hcQty = 0;
+        let blackQty = 0;
+        let totalBottles = 0;
+        for (const i of items) {
+          const price = getUnitPriceBySlug(i.slug);
+          rawSubtotal += price * i.quantity;
+          totalBottles += i.quantity;
+          if (i.slug === 'high-class') hcQty += i.quantity;
+          if (i.slug === 'black') blackQty += i.quantity;
+        }
+        const duetPairs = Math.min(hcQty, blackQty);
+        const perPairSavings =
+          productsData['high-class'].price + productsData.black.price - DUET_BUNDLE_PRICE;
+        const duetDiscount = Math.max(0, duetPairs * perPairSavings);
+        const subtotal = Math.max(0, rawSubtotal - duetDiscount);
         const shippingFee = subtotal >= 999 ? 0 : 99;
         const codFee = paymentMethod === 'COD' ? 50 : 0;
         const fallback: CartBreakdown = {
+          rawSubtotal,
+          duetPairs,
+          duetDiscount,
+          totalBottles,
           subtotal,
           shippingFee,
           freeShippingThreshold: 999,
@@ -173,7 +249,38 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const cartCount = items.reduce((acc, item) => acc + item.quantity, 0);
 
+  const addDuetBundle = useCallback((quantity: number = 1, openDrawer: boolean = true) => {
+    const qty = Math.max(1, Math.floor(quantity));
+    setItems((prevItems) => {
+      let next = mergeOrAddBottle(prevItems, 'high-class', qty);
+      next = mergeOrAddBottle(next, 'black', qty);
+      return next;
+    });
+
+    const duet = productsData['the-inaugural-duet'];
+    const toastId = `duet-${Date.now()}`;
+    setLastAddedItem({
+      id: toastId,
+      slug: duet.slug,
+      name: `${duet.name} (2 Bottles)`,
+      category: duet.category,
+      image: duet.gallery[0].src,
+      size: 'HIGH CLASS 50ml + BLACK 50ml EDP',
+      quantity: qty,
+      pricePlaceholder: duet.pricePlaceholder,
+    });
+    if (openDrawer) setIsCartDrawerOpen(true);
+    setTimeout(() => {
+      setLastAddedItem((current) => (current?.id === toastId ? null : current));
+    }, 4000);
+  }, []);
+
   const addToCart = (newItem: Omit<CartItem, 'id'>) => {
+    if (newItem.slug === 'the-inaugural-duet' || newItem.slug === 'duo-set') {
+      addDuetBundle(newItem.quantity || 1, true);
+      return;
+    }
+
     const itemId = `${newItem.slug}-${newItem.size}`;
     setItems((prevItems) => {
       const existing = prevItems.find((i) => i.id === itemId);
@@ -253,6 +360,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         items,
         cartCount,
         addToCart,
+        addDuetBundle,
         removeFromCart,
         updateQuantity,
         clearCart,

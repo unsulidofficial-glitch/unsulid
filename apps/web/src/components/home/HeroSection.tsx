@@ -24,15 +24,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
           <div className="lg:col-span-6 flex flex-col items-start text-left">
             <div className="flex items-center gap-3 mb-6">
               <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.26em] text-[#08090B]/70 font-semibold">
-                HAUTE PARFUMERIE • 30% EXTRAIT
+                UNSULID HIGH CLASS • EAU DE PARFUM
               </span>
               <span className="w-10 h-[1.5px] bg-[#CDF22B]" />
             </div>
 
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.85rem] text-[#08090B] font-semibold leading-[0.96] tracking-tight mb-6">
-              Scents Without{' '}
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.55rem] text-[#08090B] font-semibold leading-[0.98] tracking-tight mb-6">
+              Luxury Eau de Parfum.{' '}
               <span className="block">
-                Limits
+                Crafted for Presence
                 <span
                   aria-hidden="true"
                   className="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#CDF22B] ml-1.5 align-baseline"
@@ -40,8 +40,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
               </span>
             </h1>
 
-            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#08090B]/70 max-w-md leading-relaxed mb-9">
-              Architectural extraits compounded with 30% pure perfume oil. Signature inaugural releases: HIGH CLASS &amp; BLACK.
+            <p className="font-sans text-xs sm:text-sm text-[#08090B]/75 max-w-md leading-relaxed mb-9">
+              Direct-to-consumer 50 ml Eau de Parfum editions built for India: <strong className="text-[#08090B]">HIGH CLASS</strong> for refined daytime wear (₹1,499), <strong className="text-[#08090B]">BLACK</strong> for bold evenings (₹1,699), or both together in <strong className="text-[#08090B]">The Inaugural Duet</strong> (₹2,599).
             </p>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
@@ -73,10 +73,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
                 />
                 <Image
                   src="/images/banners/hero-quiet-luxury.jpg"
-                  alt="UNSULID HIGH CLASS and BLACK Haute Parfumerie Flacons"
+                  alt="UNSULID HIGH CLASS and BLACK 50ml Eau de Parfum bottles"
                   fill
                   priority
-                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 45vw"
                   className="object-cover object-center select-none relative z-10 mix-blend-lighten opacity-95"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-transparent to-[#08090B]/30 pointer-events-none z-10" />
@@ -89,14 +89,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
                     </span>
                   </div>
                   <span className="font-mono text-[10px] text-[#CDF22B] font-bold">
-                    30% EXTRAIT
+                    50 ML EDP
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="hidden sm:flex sm:col-span-2 flex-col items-start gap-2.5 pl-2 border-l border-[#08090B]/15">
-              {['HIGH CLASS', 'BLACK', '30% OIL', 'SURAT LAB'].map((tag) => (
+              {['HIGH CLASS', 'BLACK', '50 ML EDP', 'SURAT HUB'].map((tag) => (
                 <span
                   key={tag}
                   className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#08090B]/65 font-semibold"

@@ -27,7 +27,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
   className,
 }) => {
   const router = useRouter();
-  const { addToCart, toggleWishlist, isWishlisted } = useCart();
+  const { addToCart, addDuetBundle, toggleWishlist, isWishlisted } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState(product.availableSizes[0] || '50 ml Eau de Parfum');
   const [isAdding, setIsAdding] = useState(false);
@@ -37,33 +37,41 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
 
   const handleAddToCart = () => {
     setIsAdding(true);
-    addToCart({
-      slug: product.slug,
-      name: product.name,
-      category: product.category,
-      image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
-      size: selectedSize,
-      quantity,
-      pricePlaceholder: product.pricePlaceholder,
-    });
+    if (product.isBundle) {
+      addDuetBundle(quantity, true);
+    } else {
+      addToCart({
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
+        size: selectedSize,
+        quantity,
+        pricePlaceholder: product.pricePlaceholder,
+      });
+    }
 
     setTimeout(() => {
       setIsAdding(false);
       setIsAdded(true);
       setTimeout(() => setIsAdded(false), 2500);
-    }, 400);
+    }, 300);
   };
 
   const handleBuyNow = () => {
-    addToCart({
-      slug: product.slug,
-      name: product.name,
-      category: product.category,
-      image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
-      size: selectedSize,
-      quantity,
-      pricePlaceholder: product.pricePlaceholder,
-    });
+    if (product.isBundle) {
+      addDuetBundle(quantity, false);
+    } else {
+      addToCart({
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
+        size: selectedSize,
+        quantity,
+        pricePlaceholder: product.pricePlaceholder,
+      });
+    }
     router.push('/checkout');
   };
 
@@ -81,9 +89,14 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
       </div>
 
       {/* Main Product Title */}
-      <h1 className="font-serif text-4xl sm:text-5xl text-neutral-950 font-normal tracking-tight mb-2">
-        {product.name}
+      <h1 className="font-serif text-4xl sm:text-5xl text-neutral-950 font-normal tracking-tight mb-1.5">
+        {product.slug === 'the-inaugural-duet'
+          ? 'The Inaugural Duet — 2 × 50 ml Eau de Parfum'
+          : `UNSULID ${product.name} Eau de Parfum`}
       </h1>
+      <span className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-500 mb-3 block">
+        {product.category} • {product.concentration}
+      </span>
 
       {/* Editorial Headline */}
       <p className="font-serif text-lg sm:text-xl text-neutral-700 italic font-normal mb-3 leading-snug">
@@ -141,7 +154,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             >
               <span>{size}</span>
               <span className="text-[9.5px] uppercase tracking-[0.2em] font-semibold text-neutral-400">
-                30% Extrait
+                {product.isBundle ? '2 Bottles EDP' : 'Eau de Parfum'}
               </span>
             </button>
           ))}
@@ -153,13 +166,15 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
         <span className="font-serif text-3xl font-normal text-neutral-950">
           {product.pricePlaceholder}
         </span>
-        {product.originalPrice && (
+        {product.isBundle && product.mrp && product.mrp > product.price && (
           <span className="text-sm font-sans line-through text-neutral-400">
-            ₹{product.originalPrice.toLocaleString('en-IN')}
+            ₹{product.mrp.toLocaleString('en-IN')}
           </span>
         )}
         <span className="text-[10px] uppercase tracking-[0.18em] text-neutral-700 bg-[#FAF8F3] border border-neutral-200 px-2.5 py-1 font-sans font-medium">
-          Complimentary Courier
+          {product.isBundle
+            ? '2 × 50 ml Bottles • Save ₹599'
+            : 'Free Shipping Over ₹999'}
         </span>
       </div>
 
@@ -215,9 +230,9 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
           <button
             type="button"
             onClick={handleAddToCart}
-            disabled={isAdding}
+            disabled={isAdding || !product.isAvailable}
             className={cn(
-              'py-3.5 px-4 rounded-full border text-[11px] font-mono font-semibold tracking-[0.16em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer',
+              'py-3.5 px-4 rounded-full border text-[11px] font-mono font-semibold tracking-[0.16em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer disabled:opacity-50',
               isAdded
                 ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
                 : 'bg-[#FAF8F3] text-[#08090B] border-[#08090B] hover:bg-[#08090B] hover:text-[#FAF8F3]'
@@ -231,7 +246,15 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             ) : (
               <>
                 <ShoppingBag className="w-4 h-4" />
-                <span>{isAdding ? 'Adding...' : 'Add to Cart'}</span>
+                <span>
+                  {!product.isAvailable
+                    ? 'Out of Stock'
+                    : isAdding
+                    ? 'Adding...'
+                    : product.isBundle
+                    ? 'Add 2 Bottles'
+                    : 'Add to Cart'}
+                </span>
               </>
             )}
           </button>
@@ -239,7 +262,8 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
           <button
             type="button"
             onClick={handleBuyNow}
-            className="py-3.5 px-4 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[11px] font-mono font-semibold tracking-[0.16em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer shadow-lg"
+            disabled={!product.isAvailable}
+            className="py-3.5 px-4 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[11px] font-mono font-semibold tracking-[0.16em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer shadow-lg disabled:opacity-50"
           >
             <span>Checkout</span>
             <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
@@ -252,15 +276,15 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
       <div className="pt-5 border-t border-neutral-150 flex flex-col gap-2.5 text-xs text-neutral-500 font-sans">
         <div className="flex items-center gap-2.5">
           <Truck className="w-3.5 h-3.5 text-neutral-800 shrink-0" />
-          <span>Complimentary insured express courier across India.</span>
+          <span>Complimentary express shipping on orders above ₹999 across India.</span>
         </div>
         <div className="flex items-center gap-2.5">
           <ShieldCheck className="w-3.5 h-3.5 text-neutral-800 shrink-0" />
-          <span>Serialized batch seal • Tamper-proof linen presentation coffret.</span>
+          <span>7-day unopened return guarantee &amp; 48-hour transit damage replacement.</span>
         </div>
         <div className="flex items-center gap-2.5">
           <Sparkles className="w-3.5 h-3.5 text-neutral-800 shrink-0" />
-          <span>30% Pure Perfume Concentration • 60-day glass maceration.</span>
+          <span>{product.concentration} • Dispatched directly from Surat, Gujarat.</span>
         </div>
       </div>
     </div>

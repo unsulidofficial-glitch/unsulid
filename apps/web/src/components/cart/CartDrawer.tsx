@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { X, Plus, Minus, Trash2, ArrowRight, ShoppingBag, Sparkles } from 'lucide-react';
-import { useCart } from '@/context/CartContext';
+import { useCart, getUnitPriceBySlug } from '@/context/CartContext';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -59,8 +59,8 @@ export const CartDrawer: React.FC = () => {
             <span className="text-[9px] font-sans uppercase tracking-[0.28em] text-neutral-400 block">
               UNSULID® MAISON
             </span>
-            <h2 className="font-serif text-xl sm:text-2xl text-neutral-950 font-normal tracking-tight">
-              Your Bag ({cartCount})
+              <h2 className="font-serif text-xl sm:text-2xl text-neutral-950 font-normal tracking-tight">
+              Your Bag ({cartCount} {cartCount === 1 ? 'bottle' : 'bottles'})
             </h2>
           </div>
 
@@ -103,7 +103,7 @@ export const CartDrawer: React.FC = () => {
                 Your Bag is Empty
               </h3>
               <p className="font-sans text-xs text-neutral-500 max-w-xs leading-relaxed mb-7">
-                Discover our small-batch 30% extraits — engineered for quiet authority and unforgettable evening presence.
+                Discover our Eau de Parfum collection — HIGH CLASS for daytime poise and BLACK for evening presence.
               </p>
               <Link
                 href="/shop"
@@ -116,7 +116,7 @@ export const CartDrawer: React.FC = () => {
             </div>
           ) : (
             items.map((item) => {
-              const unitPrice = item.slug === 'black' ? 1699 : item.slug === 'duo-set' ? 2599 : 1499;
+              const unitPrice = getUnitPriceBySlug(item.slug);
               return (
                 <div
                   key={item.id}
@@ -198,10 +198,21 @@ export const CartDrawer: React.FC = () => {
         {/* Footer Totals & Checkout CTA */}
         {items.length > 0 && (
           <div className="p-6 bg-white border-t border-neutral-200 space-y-4">
-            <div className="flex items-center gap-2 text-[10px] font-sans uppercase tracking-[0.18em] text-neutral-500">
-              <Sparkles className="w-3.5 h-3.5 text-neutral-400" />
-              <span>Includes Bespoke Linen Presentation Coffret</span>
-            </div>
+            {(breakdown.duetPairs || 0) > 0 && (breakdown.duetDiscount || 0) > 0 ? (
+              <div className="flex items-center justify-between text-[11px] font-sans text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2">
+                <span className="font-medium">
+                  The Inaugural Duet ({breakdown.duetPairs} pair • ₹2,599/pair)
+                </span>
+                <span className="font-semibold">
+                  -₹{breakdown.duetDiscount?.toLocaleString('en-IN')}
+                </span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 text-[10px] font-sans uppercase tracking-[0.18em] text-neutral-500">
+                <Sparkles className="w-3.5 h-3.5 text-neutral-400" />
+                <span>Pair HIGH CLASS + BLACK for ₹2,599 Duet pricing</span>
+              </div>
+            )}
 
             <div className="flex items-baseline justify-between pt-2 border-t border-neutral-100">
               <span className="text-xs font-sans uppercase tracking-[0.18em] text-neutral-500">
