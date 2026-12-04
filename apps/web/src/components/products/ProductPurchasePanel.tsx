@@ -163,22 +163,22 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
         </span>
       </div>
 
-      {/* Quantity & CTA Actions */}
+      {/* Quantity + Wishlist + Left Add to Cart / Right Checkout (no extra stacked Buy Now bar) */}
       <div className="flex flex-col gap-3 mb-7">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-3">
           {/* Quantity Selector */}
-          <div className="flex items-center border border-neutral-300 bg-white px-1 py-1">
+          <div className="flex items-center rounded-full border border-[#08090B]/20 bg-[#FAF8F3] px-1.5 py-1">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={quantity <= 1}
               aria-label="Decrease quantity"
-              className="w-8 h-8 flex items-center justify-center text-neutral-700 hover:bg-neutral-50 transition-colors disabled:opacity-30 disabled:pointer-events-none"
+              className="w-8 h-8 flex items-center justify-center text-[#08090B] hover:bg-black/5 rounded-full transition-colors disabled:opacity-30 disabled:pointer-events-none"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
 
-            <span className="w-8 text-center font-sans text-xs font-semibold text-neutral-950">
+            <span className="w-8 text-center font-mono text-xs font-bold text-[#08090B]">
               {quantity}
             </span>
 
@@ -187,19 +187,37 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
               onClick={() => setQuantity((q) => Math.min(5, q + 1))}
               disabled={quantity >= 5}
               aria-label="Increase quantity"
-              className="w-8 h-8 flex items-center justify-center text-neutral-700 hover:bg-neutral-50 transition-colors disabled:opacity-30 disabled:pointer-events-none"
+              className="w-8 h-8 flex items-center justify-center text-[#08090B] hover:bg-black/5 rounded-full transition-colors disabled:opacity-30 disabled:pointer-events-none"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Primary Add to Cart Button */}
+          {/* Wishlist Button */}
+          <button
+            type="button"
+            onClick={() => toggleWishlist(product.slug)}
+            aria-label={isFav ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+            className={cn(
+              'inline-flex items-center gap-2 px-4 h-10 rounded-full border text-[10px] font-mono uppercase tracking-wider font-semibold transition-colors cursor-pointer',
+              isFav
+                ? 'bg-[#08090B] text-[#CDF22B] border-[#08090B]'
+                : 'bg-[#FAF8F3] text-[#08090B] border-[#08090B]/20 hover:border-[#08090B]'
+            )}
+          >
+            <Heart className={cn('w-3.5 h-3.5', isFav && 'fill-current')} />
+            <span>{isFav ? 'Saved' : 'Wishlist'}</span>
+          </button>
+        </div>
+
+        {/* Side-by-Side: Left = Add to Cart | Right = Checkout */}
+        <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={handleAddToCart}
             disabled={isAdding}
             className={cn(
-              'flex-1 py-3.5 px-6 rounded-full border text-[11px] font-mono font-semibold tracking-[0.18em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer',
+              'py-3.5 px-4 rounded-full border text-[11px] font-mono font-semibold tracking-[0.16em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer',
               isAdded
                 ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
                 : 'bg-[#FAF8F3] text-[#08090B] border-[#08090B] hover:bg-[#08090B] hover:text-[#FAF8F3]'
@@ -208,7 +226,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             {isAdded ? (
               <>
                 <Check className="w-4 h-4" />
-                <span>Added to Cart</span>
+                <span>Added</span>
               </>
             ) : (
               <>
@@ -218,32 +236,16 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             )}
           </button>
 
-          {/* Wishlist Button */}
           <button
             type="button"
-            onClick={() => toggleWishlist(product.slug)}
-            aria-label={isFav ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-            className={cn(
-              'w-12 h-12 rounded-full border border-[#08090B]/20 flex items-center justify-center transition-colors shrink-0',
-              isFav
-                ? 'bg-[#08090B] text-[#CDF22B] border-[#08090B]'
-                : 'bg-[#FAF8F3] text-[#08090B] hover:border-[#08090B]'
-            )}
+            onClick={handleBuyNow}
+            className="py-3.5 px-4 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[11px] font-mono font-semibold tracking-[0.16em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer shadow-lg"
           >
-            <Heart className={cn('w-4 h-4', isFav && 'fill-current')} />
+            <span>Checkout</span>
+            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#CDF22B]" />
           </button>
         </div>
-
-        {/* Buy Now — Direct Checkout CTA */}
-        <button
-          type="button"
-          onClick={handleBuyNow}
-          className="w-full py-4 px-6 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[11px] font-mono font-semibold tracking-[0.2em] uppercase transition-all duration-300 flex items-center justify-center gap-2.5 select-none cursor-pointer shadow-lg"
-        >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#CDF22B]" />
-          <span>Buy Now • Direct Checkout</span>
-          <ArrowRight className="w-3.5 h-3.5 text-[#CDF22B]" />
-        </button>
       </div>
 
       {/* Trust & Guarantee Tokens */}

@@ -67,12 +67,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <article
       className={cn(
-        'group relative flex flex-col overflow-hidden border border-neutral-200/90 bg-white p-4 sm:p-5 transition-all duration-500 ease-out hover:border-neutral-950 shadow-[0_2px_15px_-4px_rgba(0,0,0,0.02)]',
+        'group relative flex flex-col overflow-hidden rounded-3xl border border-[#08090B]/12 bg-white p-0 transition-all duration-500 ease-out hover:border-[#08090B] shadow-[0_8px_30px_rgba(8,9,11,0.04)]',
         className
       )}
     >
-      {/* Product Image Frame */}
-      <div className="relative w-full overflow-hidden bg-[#F7F7F6]">
+      {/* Product Image Frame — Full-Bleed Edge-to-Edge */}
+      <div className="relative w-full overflow-hidden bg-[#08090B]">
         <Link href={`/product/${product.slug}`} tabIndex={-1} aria-label={`View details for ${product.name}`}>
           <ProductImage
             src={product.image}
@@ -127,7 +127,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
 
       {/* Product Information Body */}
-      <div className="flex flex-col flex-1 pt-4">
+      <div className="flex flex-col flex-1 p-4 sm:p-5">
         {/* Category & Availability row */}
         <div className="flex items-center justify-between text-xs text-neutral-400 mb-1.5">
           <span className="text-[10px] uppercase tracking-wider font-semibold text-neutral-500">
@@ -185,7 +185,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onClick={handleBuyNow}
               className="py-2.5 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[10px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <span>Buy Now</span>
+              <span>Checkout</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#CDF22B]" />
             </button>
           </div>

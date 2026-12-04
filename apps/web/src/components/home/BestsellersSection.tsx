@@ -141,7 +141,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
           </Link>
         </div>
 
-        {/* 3-Column Soft Ivory Cards with Midnight Black Hover & Neon Lime Pills */}
+        {/* 3-Column Soft Ivory Cards with Full-Fill Edge-to-Edge Images */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {bestsellerProducts.map((product) => {
             const isAdded = addedSlug === product.id;
@@ -149,44 +149,46 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
             return (
               <div
                 key={product.id}
-                className="group flex flex-col bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 hover:border-[#08090B] transition-all duration-500 p-5 sm:p-6 justify-between shadow-[0_8px_30px_rgba(8,9,11,0.04)]"
+                className="group flex flex-col bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 hover:border-[#08090B] transition-all duration-500 overflow-hidden p-0 justify-between shadow-[0_8px_30px_rgba(8,9,11,0.04)]"
               >
                 <div>
-                  {/* Flacon Image Frame with Secondary Editorial Hover Reveal */}
+                  {/* Full-Bleed Edge-to-Edge Flacon Image Frame */}
                   <Link
                     href={product.href}
-                    className="block relative w-full aspect-[4/5] bg-[#F7F7F6] overflow-hidden group/img cursor-pointer mb-5"
+                    className="block relative w-full aspect-[4/5] bg-[#08090B] overflow-hidden group/img cursor-pointer"
                   >
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
+                      unoptimized
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover object-center transition-all duration-700 ease-out group-hover/img:opacity-0 group-hover/img:scale-103"
+                      className="object-cover object-center w-full h-full transition-all duration-700 ease-out group-hover/img:opacity-0 group-hover/img:scale-103"
                     />
                     <Image
                       src={product.hoverImage}
                       alt={`${product.name} presentation`}
                       fill
+                      unoptimized
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover object-center opacity-0 transition-all duration-700 ease-out group-hover/img:opacity-100 group-hover/img:scale-103"
+                      className="object-cover object-center w-full h-full opacity-0 transition-all duration-700 ease-out group-hover/img:opacity-100 group-hover/img:scale-103"
                     />
 
                     {/* Flacon Code Badge */}
-                    <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 border border-neutral-200 z-10">
-                      <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-neutral-700 font-semibold">
+                    <div className="absolute top-3 left-3 bg-[#FAF8F3]/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#08090B]/15 z-10">
+                      <span className="text-[9px] font-mono uppercase tracking-[0.18em] text-[#08090B] font-semibold">
                         {product.code}
                       </span>
                     </div>
-                    <div className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 border border-neutral-200 z-10">
-                      <span className="text-[9px] font-sans uppercase tracking-[0.18em] text-neutral-700 font-medium">
+                    <div className="absolute bottom-3 right-3 bg-[#08090B]/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15 z-10">
+                      <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-[#CDF22B] font-bold">
                         30% EXTRAIT
                       </span>
                     </div>
                   </Link>
 
-                  {/* Product Details */}
-                  <div className="flex flex-col">
+                  {/* Product Details Body */}
+                  <div className="flex flex-col px-5 sm:px-6 pt-5">
                     <span className="text-[9px] uppercase tracking-[0.26em] font-medium text-neutral-400 font-sans mb-1">
                       {product.subtitle}
                     </span>
@@ -211,8 +213,8 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                   </div>
                 </div>
 
-                {/* Pricing & Add To Bag */}
-                <div className="pt-2 flex flex-col gap-3">
+                {/* Pricing & Left Add to Cart / Right Checkout */}
+                <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 flex flex-col gap-3">
                   <div className="flex items-baseline justify-between">
                     <div className="flex items-baseline gap-2">
                       <span className="font-serif text-xl sm:text-2xl font-normal text-neutral-950">
@@ -256,7 +258,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                       onClick={() => handleBuyNow(product)}
                       className="w-full py-3 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#181A20] text-center text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <span>Buy Now</span>
+                      <span>Checkout</span>
                       <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
                     </button>
                   </div>

@@ -198,36 +198,39 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
         {/* Interactive Split Grid — Balanced Ivory & Midnight Black */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* LEFT: Flacon Portrait & Performance Specs */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 p-6 sm:p-8 shadow-[0_12px_40px_rgba(8,9,11,0.06)]">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 overflow-hidden shadow-[0_12px_40px_rgba(8,9,11,0.06)]">
             <div>
-              <div className="relative w-full aspect-[4/4.5] bg-white border border-neutral-150 overflow-hidden mb-6">
+              <div className="relative w-full aspect-[4/4.5] bg-[#08090B] overflow-hidden">
                 <Image
                   src={active.image}
                   alt={`UNSULID ${active.name} Olfactory Profile`}
                   fill
+                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-center transition-all duration-500"
+                  className="object-cover object-center w-full h-full transition-all duration-500"
                 />
-                <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 border border-neutral-200">
-                  <span className="text-[9px] font-sans uppercase tracking-[0.22em] text-neutral-700 font-semibold">
+                <div className="absolute top-3 left-3 bg-[#FAF8F3]/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#08090B]/15">
+                  <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#08090B] font-semibold">
                     {active.code} • 50ML
                   </span>
                 </div>
               </div>
 
-              <span className="text-[9.5px] font-sans uppercase tracking-[0.25em] text-neutral-400 block mb-1">
-                {active.moodLabel}
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl text-neutral-950 font-normal mb-2">
-                {active.name}
-              </h3>
-              <p className="font-sans text-xs text-neutral-600 leading-relaxed mb-6">
-                {active.summary}
-              </p>
+              <div className="p-6 sm:p-8 pb-0">
+                <span className="text-[9.5px] font-sans uppercase tracking-[0.25em] text-neutral-400 block mb-1">
+                  {active.moodLabel}
+                </span>
+                <h3 className="font-serif text-2xl sm:text-3xl text-neutral-950 font-normal mb-2">
+                  {active.name}
+                </h3>
+                <p className="font-sans text-xs text-neutral-600 leading-relaxed mb-6">
+                  {active.summary}
+                </p>
+              </div>
             </div>
 
             {/* Performance Gauges */}
-            <div className="space-y-4 pt-5 border-t border-neutral-200">
+            <div className="space-y-4 p-6 sm:p-8 pt-5 border-t border-neutral-200">
               <div>
                 <div className="flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.2em] mb-1.5">
                   <span className="text-neutral-500">Skin Longevity</span>

@@ -94,7 +94,7 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
             )}
           >
             {isAdded ? <Check className="w-3 h-3" /> : <ShoppingBag className="w-3 h-3" />}
-            <span>{isAdded ? 'Added' : 'Cart'}</span>
+            <span>{isAdded ? 'Added' : 'Add to Cart'}</span>
           </button>
 
           <button
@@ -102,7 +102,7 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
             onClick={handleBuyNow}
             className="py-2.5 px-4 rounded-full bg-[#08090B] text-[#FAF8F3] text-[10px] font-mono font-semibold uppercase tracking-wider flex items-center gap-1.5"
           >
-            <span>Buy Now</span>
+            <span>Checkout</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#CDF22B]" />
           </button>
         </div>
