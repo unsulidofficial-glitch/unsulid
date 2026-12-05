@@ -42,7 +42,6 @@ export const ComingSoonSection: React.FC<ComingSoonSectionProps> = ({ className 
               data-cursor-label="VAULT"
               style={{ transitionDelay: `${index * 95}ms` }}
               maxTilt={5}
-              glowColor="rgba(205, 242, 43, 0.16)"
               className="group p-7 sm:p-8 rounded-3xl border border-[#08090B] bg-[#08090B] text-[#FAF8F3] flex flex-col justify-between shadow-2xl hover:shadow-[0_26px_70px_rgba(8,9,11,0.42)]"
             >
               <div>

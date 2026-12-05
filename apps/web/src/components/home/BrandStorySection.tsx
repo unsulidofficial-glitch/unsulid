@@ -23,7 +23,6 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({ className 
             <TiltCard
               maxTilt={5}
               data-cursor-label="ATELIER"
-              glowColor="rgba(205, 242, 43, 0.16)"
               className="relative w-full aspect-[4/5] rounded-3xl bg-[#08090B] overflow-hidden border border-[#08090B]/15 shadow-2xl group"
             >
               <Image

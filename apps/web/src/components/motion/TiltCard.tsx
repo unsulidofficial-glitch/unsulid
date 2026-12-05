@@ -17,7 +17,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   children,
   className,
   maxTilt = 4.5,
-  glowColor = 'rgba(205, 242, 43, 0.16)',
+  glowColor = 'rgba(255, 255, 255, 0.14)',
   ...rest
 }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);

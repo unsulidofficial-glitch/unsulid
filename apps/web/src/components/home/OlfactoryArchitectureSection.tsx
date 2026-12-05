@@ -238,7 +238,6 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
           <TiltCard
             data-reveal="right"
             maxTilt={3}
-            glowColor="rgba(205, 242, 43, 0.14)"
             className="lg:col-span-7 flex flex-col justify-between bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] p-6 sm:p-10 shadow-2xl"
           >
             <div className="space-y-6">

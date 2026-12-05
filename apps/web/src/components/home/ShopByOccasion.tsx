@@ -83,7 +83,6 @@ export const ShopByOccasion: React.FC<ShopByOccasionProps> = ({ className }) => 
             data-reveal="right"
             data-cursor-label="NIGHT"
             maxTilt={5}
-            glowColor="rgba(205, 242, 43, 0.16)"
             className="group relative bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 shadow-2xl hover:shadow-[0_28px_75px_rgba(8,9,11,0.45)]"
           >
             <div>

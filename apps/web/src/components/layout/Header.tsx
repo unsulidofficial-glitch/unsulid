@@ -240,7 +240,7 @@ export const Header: React.FC<HeaderProps> = ({
               {effectiveCartCount > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 bg-[#CDF22B] text-[#08090B] text-[9px] font-sans font-bold flex items-center justify-center rounded-full"
+                  className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 bg-white text-[#0A0A0A] text-[9px] font-sans font-bold flex items-center justify-center rounded-full"
                 >
                   {effectiveCartCount}
                 </span>

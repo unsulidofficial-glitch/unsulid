@@ -77,7 +77,6 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({ className })
                 data-cursor-label={pillar.number}
                 style={{ transitionDelay: `${idx * 95}ms` }}
                 maxTilt={5}
-                glowColor={isCenterHighlight ? 'rgba(205, 242, 43, 0.16)' : 'rgba(205, 242, 43, 0.22)'}
                 className={cn(
                   'group flex flex-col items-start p-7 sm:p-8 rounded-3xl border transition-all duration-300',
                   isCenterHighlight

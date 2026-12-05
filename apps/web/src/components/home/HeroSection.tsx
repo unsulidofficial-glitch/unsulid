@@ -12,15 +12,6 @@ export interface HeroSectionProps {
   className?: string;
 }
 
-const marqueeItems = [
-  'HIGH CLASS • ₹1,499',
-  'BLACK • ₹1,699',
-  'THE INAUGURAL DUET • ₹2,599 (SAVE ₹599)',
-  '50 ML EAU DE PARFUM',
-  'SURAT ATELIER DISPATCH',
-  'FREE DELIVERY OVER ₹999',
-];
-
 export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
   const [pointerShift, setPointerShift] = useState({ x: 0, y: 0 });
 
@@ -42,15 +33,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
         className
       )}
     >
-      {/* Subtle Living Ambient Aura Following Pointer / Breathing on Mobile */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-10%] w-96 h-96 rounded-full bg-[#CDF22B]/15 blur-3xl transition-transform duration-700 ease-out"
-        style={{
-          transform: `translate3d(${pointerShift.x * 1.4}px, ${pointerShift.y * 1.4}px, 0)`,
-        }}
-      />
-
       <Container className="py-12 sm:py-18 lg:py-24 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT EDITORIAL COLUMN */}
@@ -171,20 +153,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
           </div>
         </div>
       </Container>
-
-      {/* Live Smooth Luxury Marquee Ticker Strip */}
-      <div className="w-full bg-[#08090B] text-[#FAF8F3] border-t border-white/10 py-3 overflow-hidden select-none">
-        <div className="animate-unsulid-marquee">
-          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-            <div key={idx} className="inline-flex items-center gap-5 px-5 whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#CDF22B]" />
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#FAF8F3]/85 font-semibold">
-                {item}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 };
