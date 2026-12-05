@@ -9,6 +9,7 @@ import { useCart } from '@/context/CartContext';
 import ProductImage from './ProductImage';
 import ProductBadge from './ProductBadge';
 import ProductPrice from './ProductPrice';
+import TiltCard from '@/components/motion/TiltCard';
 import { cn } from '@/lib/utils';
 
 export interface ProductCardProps {
@@ -65,9 +66,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const ctaLabel = product.ctaText || `Discover ${product.name}`;
 
   return (
-    <article
+    <TiltCard
+      data-reveal=""
+      data-cursor-label="VIEW"
+      maxTilt={4}
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded-3xl border border-[#08090B]/12 bg-white p-0 transition-all duration-500 ease-out hover:border-[#08090B] shadow-[0_8px_30px_rgba(8,9,11,0.04)]',
+        'group relative flex flex-col overflow-hidden rounded-3xl border border-[#08090B]/12 bg-white p-0 transition-all duration-500 ease-out hover:border-[#08090B] shadow-[0_8px_30px_rgba(8,9,11,0.04)] hover:shadow-[0_24px_60px_rgba(8,9,11,0.12)]',
         className
       )}
     >
@@ -170,7 +174,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               type="button"
               onClick={handleAddToCart}
               className={cn(
-                'py-2.5 rounded-full border text-[10px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer',
+                'py-2.5 rounded-full border text-[10px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-95',
                 isAdded
                   ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
                   : 'border-[#08090B]/25 text-[#08090B] hover:border-[#08090B]'
@@ -183,15 +187,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <button
               type="button"
               onClick={handleBuyNow}
-              className="py-2.5 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[10px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              className="luxury-sheen-btn py-2.5 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[10px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
             >
               <span>Checkout</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#CDF22B]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
             </button>
           </div>
         </div>
       </div>
-    </article>
+    </TiltCard>
   );
 };
 

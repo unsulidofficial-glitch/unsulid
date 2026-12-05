@@ -84,7 +84,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="p-1.5 text-neutral-300 hover:text-white transition-colors"
+              className="p-1.5 text-neutral-300 hover:text-white transition-all duration-150 active:scale-90"
             >
               <Menu className="w-5 h-5 stroke-[1.5]" />
             </button>
@@ -215,7 +215,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setIsSearchOpen((prev) => !prev)}
               aria-label="Search perfumes"
-              className="p-1.5 text-neutral-300 hover:text-white transition-colors"
+              className="p-1.5 text-neutral-300 hover:text-white transition-all duration-150 active:scale-90"
             >
               <Search className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
             </button>
@@ -224,7 +224,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               href="/account"
               aria-label="Client Account"
-              className="inline-flex p-1.5 text-neutral-300 hover:text-white transition-colors"
+              className="inline-flex p-1.5 text-neutral-300 hover:text-white transition-all duration-150 active:scale-90"
             >
               <User className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
             </Link>
@@ -234,13 +234,13 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={openCartDrawer}
               aria-label={`Shopping Bag with ${effectiveCartCount} items`}
-              className="relative p-1.5 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              className="relative p-1.5 text-neutral-300 hover:text-white transition-all duration-150 active:scale-90 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.5]" />
               {effectiveCartCount > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 bg-white text-[#0A0A0A] text-[9px] font-sans font-bold flex items-center justify-center rounded-full"
+                  className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 bg-[#CDF22B] text-[#08090B] text-[9px] font-sans font-bold flex items-center justify-center rounded-full"
                 >
                   {effectiveCartCount}
                 </span>

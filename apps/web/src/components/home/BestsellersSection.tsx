@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, ShoppingBag, Check } from 'lucide-react';
 import Container from '@/components/ui/Container';
+import TiltCard from '@/components/motion/TiltCard';
 import { useCart } from '@/context/CartContext';
 import { cn } from '@/lib/utils';
 
@@ -124,10 +125,13 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
     >
       <Container>
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <div
+          data-reveal=""
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16"
+        >
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+              <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
               <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold">
                 THE INAUGURAL ARCHIVES
               </span>
@@ -143,7 +147,8 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
 
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#08090B]/25 text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-[#08090B] hover:bg-[#08090B] hover:text-[#FAF8F3] transition-all shrink-0"
+            data-cursor-label="ALL"
+            className="luxury-sheen-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#08090B]/25 text-[11px] font-mono uppercase tracking-[0.18em] font-semibold text-[#08090B] hover:bg-[#08090B] hover:text-[#FAF8F3] transition-all shrink-0 active:scale-95"
           >
             <span>View All Creations</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -152,13 +157,17 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
 
         {/* 3-Column Soft Ivory Cards with Full-Fill Edge-to-Edge Images */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {bestsellerProducts.map((product) => {
+          {bestsellerProducts.map((product, index) => {
             const isAdded = addedSlug === product.id;
 
             return (
-              <div
+              <TiltCard
                 key={product.id}
-                className="group flex flex-col bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 hover:border-[#08090B] transition-all duration-500 overflow-hidden p-0 justify-between shadow-[0_8px_30px_rgba(8,9,11,0.04)]"
+                data-reveal=""
+                data-cursor-label="VIEW"
+                style={{ transitionDelay: `${index * 90}ms` }}
+                maxTilt={5}
+                className="group flex flex-col bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 hover:border-[#08090B] hover:shadow-[0_24px_60px_rgba(8,9,11,0.12)] transition-all duration-500 overflow-hidden p-0 justify-between shadow-[0_8px_30px_rgba(8,9,11,0.04)]"
               >
                 <div>
                   {/* Full-Bleed Edge-to-Edge Flacon Image Frame */}
@@ -243,7 +252,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                       type="button"
                       onClick={() => handleAddToCart(product)}
                       className={cn(
-                        'w-full py-3 rounded-full border text-center text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer',
+                        'luxury-sheen-btn w-full py-3 rounded-full border text-center text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer',
                         isAdded
                           ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
                           : 'border-[#08090B]/25 text-[#08090B] hover:border-[#08090B]'
@@ -265,14 +274,14 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                     <button
                       type="button"
                       onClick={() => handleBuyNow(product)}
-                      className="w-full py-3 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#181A20] text-center text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="luxury-sheen-btn w-full py-3 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#181A20] text-center text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>Checkout</span>
-                      <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+                      <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
                     </button>
                   </div>
                 </div>
-              </div>
+              </TiltCard>
             );
           })}
         </div>

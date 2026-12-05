@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Container from '@/components/ui/Container';
+import TiltCard from '@/components/motion/TiltCard';
 import { cn } from '@/lib/utils';
 
 export interface BrandStorySectionProps {
@@ -18,33 +19,38 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({ className 
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Editorial Flacon Image Frame — Midnight Black Block */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative w-full aspect-[4/5] rounded-3xl bg-[#08090B] overflow-hidden border border-[#08090B]/15 shadow-2xl group">
+          <div data-reveal="left" className="lg:col-span-5 relative">
+            <TiltCard
+              maxTilt={5}
+              data-cursor-label="ATELIER"
+              glowColor="rgba(205, 242, 43, 0.16)"
+              className="relative w-full aspect-[4/5] rounded-3xl bg-[#08090B] overflow-hidden border border-[#08090B]/15 shadow-2xl group"
+            >
               <Image
                 src="/images/banners/hero-quiet-luxury.jpg"
                 alt="UNSULID Haute Parfumerie Flacon Craftsmanship"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-103"
+                className="object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
               />
 
               {/* Midnight Black Floating Badge with Neon Lime Dot */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-[#08090B]/92 backdrop-blur-md text-[#FAF8F3] border border-white/15 shadow-xl">
+              <div className="animate-unsulid-float absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-[#08090B]/92 backdrop-blur-md text-[#FAF8F3] border border-white/15 shadow-xl">
                 <span className="inline-flex items-center gap-1.5 text-[9px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] font-semibold mb-0.5">
-                  <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+                  <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
                   ATELIER DE CRÉATION
                 </span>
                 <span className="font-serif text-sm text-[#FAF8F3] block font-medium">
                   Direct-to-Consumer Eau de Parfum
                 </span>
               </div>
-            </div>
+            </TiltCard>
           </div>
 
           {/* Maison Manifesto Copy on Soft Ivory */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left max-w-xl">
+          <div data-reveal="right" className="lg:col-span-7 flex flex-col items-start text-left max-w-xl">
             <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+              <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
               <span>THE UNSULID MANIFESTO</span>
             </span>
 
@@ -63,7 +69,7 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({ className 
 
             {/* 3 Crisp Contrast Metric Cards */}
             <div className="grid grid-cols-3 gap-3 w-full mb-8">
-              <div className="bg-white text-[#08090B] rounded-2xl p-4 border border-[#08090B]/12">
+              <div className="bg-white text-[#08090B] rounded-2xl p-4 border border-[#08090B]/12 transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
                 <span className="font-serif text-xl sm:text-2xl text-[#08090B] block font-bold">
                   50 ml
                 </span>
@@ -71,7 +77,7 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({ className 
                   Eau de Parfum
                 </span>
               </div>
-              <div className="bg-[#08090B] text-[#FAF8F3] rounded-2xl p-4">
+              <div className="bg-[#08090B] text-[#FAF8F3] rounded-2xl p-4 transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <span className="font-serif text-xl sm:text-2xl text-[#FAF8F3] block font-bold">
                   2 Scents
                 </span>
@@ -79,7 +85,7 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({ className 
                   Day &amp; Night EDP
                 </span>
               </div>
-              <div className="bg-[#CDF22B] text-[#08090B] rounded-2xl p-4">
+              <div className="bg-[#CDF22B] text-[#08090B] rounded-2xl p-4 transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
                 <span className="font-serif text-xl sm:text-2xl text-[#08090B] block font-bold">
                   ₹2,599
                 </span>
@@ -91,10 +97,10 @@ export const BrandStorySection: React.FC<BrandStorySectionProps> = ({ className 
 
             <Link
               href="/about"
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#17191E] transition-colors"
+              className="luxury-sheen-btn group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#17191E] transition-colors active:scale-95"
             >
               <span>Discover Our Atelier</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#CDF22B]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#CDF22B] transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

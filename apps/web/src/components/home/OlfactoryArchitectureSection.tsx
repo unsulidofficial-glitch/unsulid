@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ShoppingBag, Check } from 'lucide-react';
 import Container from '@/components/ui/Container';
+import TiltCard from '@/components/motion/TiltCard';
 import { useCart } from '@/context/CartContext';
 import { cn } from '@/lib/utils';
 
@@ -133,10 +134,13 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
       )}
     >
       <Container>
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-16">
+        <div
+          data-reveal=""
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-16"
+        >
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+              <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
               <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold">
                 EAU DE PARFUM WARDROBE
               </span>
@@ -150,7 +154,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
             </p>
           </div>
 
-          <div className="inline-flex rounded-full border border-[#08090B]/15 bg-white p-1 self-start lg:self-end">
+          <div className="inline-flex rounded-full border border-[#08090B]/15 bg-white p-1 self-start lg:self-end shadow-sm">
             {(['high-class', 'black'] as FlaconKey[]).map((key) => {
               const item = profiles[key];
               const isSelected = activeKey === key;
@@ -160,7 +164,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
                   type="button"
                   onClick={() => setActiveKey(key)}
                   className={cn(
-                    'px-5 sm:px-6 py-2.5 rounded-full text-left transition-all duration-300 cursor-pointer',
+                    'px-5 sm:px-6 py-2.5 rounded-full text-left transition-all duration-300 cursor-pointer active:scale-95',
                     isSelected
                       ? 'bg-[#08090B] text-[#FAF8F3] shadow-sm font-semibold'
                       : 'bg-transparent text-[#08090B]/65 hover:text-[#08090B]'
@@ -184,15 +188,21 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-5 flex flex-col justify-between bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 overflow-hidden shadow-[0_12px_40px_rgba(8,9,11,0.06)]">
+          <TiltCard
+            data-reveal="left"
+            data-cursor-label="FLACON"
+            maxTilt={4}
+            className="group lg:col-span-5 flex flex-col justify-between bg-white text-[#08090B] rounded-3xl border border-[#08090B]/12 hover:border-[#08090B]/40 overflow-hidden shadow-[0_12px_40px_rgba(8,9,11,0.06)] hover:shadow-[0_24px_65px_rgba(8,9,11,0.12)]"
+          >
             <div>
               <div className="relative w-full aspect-[4/4.5] bg-[#08090B] overflow-hidden">
                 <Image
+                  key={active.slug}
                   src={active.image}
                   alt={`UNSULID ${active.name} 50ml Eau de Parfum Bottle`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-center w-full h-full transition-all duration-500"
+                  className="object-cover object-center w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute top-3 left-3 bg-[#FAF8F3]/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-[#08090B]/15">
                   <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#08090B] font-semibold">
@@ -223,9 +233,14 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
                 </div>
               </div>
             </div>
-          </div>
+          </TiltCard>
 
-          <div className="lg:col-span-7 flex flex-col justify-between bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] p-6 sm:p-10 shadow-2xl">
+          <TiltCard
+            data-reveal="right"
+            maxTilt={3}
+            glowColor="rgba(205, 242, 43, 0.14)"
+            className="lg:col-span-7 flex flex-col justify-between bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] p-6 sm:p-10 shadow-2xl"
+          >
             <div className="space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-white/15">
                 <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] font-semibold">
@@ -240,7 +255,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
                 {active.highlights.map((item) => (
                   <div
                     key={item.label}
-                    className="p-5 rounded-2xl bg-white/[0.04] border border-white/10"
+                    className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] hover:border-[#CDF22B]/30 transition-all duration-300"
                   >
                     <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-[#CDF22B] block mb-1">
                       {item.label}
@@ -256,7 +271,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
               <button
                 type="button"
                 onClick={handleReserve}
-                className="flex-1 py-3.5 px-6 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-xs uppercase tracking-[0.18em] font-bold hover:bg-[#d8f653] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="luxury-sheen-btn flex-1 py-3.5 px-6 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-xs uppercase tracking-[0.18em] font-bold hover:bg-[#d8f653] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 {added ? (
                   <>
@@ -273,13 +288,13 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
 
               <Link
                 href={`/product/${active.slug}`}
-                className="py-3.5 px-6 rounded-full border border-white/25 text-white font-mono text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white hover:text-[#08090B] transition-colors inline-flex items-center justify-center gap-2"
+                className="py-3.5 px-6 rounded-full border border-white/25 text-white font-mono text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white hover:text-[#08090B] transition-colors inline-flex items-center justify-center gap-2 active:scale-95"
               >
                 <span>Inspect Flacon</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          </div>
+          </TiltCard>
         </div>
       </Container>
     </section>

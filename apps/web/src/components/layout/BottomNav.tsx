@@ -48,16 +48,22 @@ export const BottomNav: React.FC<BottomNavProps> = ({ className }) => {
               key={item.href}
               href={item.href}
               className={cn(
-                'flex flex-col items-center justify-center flex-1 h-full py-1 text-center transition-colors select-none',
+                'relative flex flex-col items-center justify-center flex-1 h-full py-1 text-center transition-all duration-200 active:scale-90 select-none',
                 isActive
                   ? 'text-white font-semibold'
                   : 'text-neutral-500 hover:text-white'
               )}
             >
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 w-6 h-[2px] rounded-full bg-[#CDF22B]"
+                />
+              )}
               <Icon
                 className={cn(
                   'w-4 h-4 transition-transform duration-200',
-                  isActive ? 'text-white stroke-[2.2]' : 'text-neutral-500 stroke-[1.5]'
+                  isActive ? 'text-[#CDF22B] stroke-[2.2] scale-105' : 'text-neutral-500 stroke-[1.5]'
                 )}
               />
               <span className="text-[10px] font-sans mt-1.5 leading-none tracking-wider uppercase font-medium">

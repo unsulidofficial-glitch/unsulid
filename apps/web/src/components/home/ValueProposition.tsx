@@ -1,5 +1,6 @@
 import React from 'react';
 import Container from '@/components/ui/Container';
+import TiltCard from '@/components/motion/TiltCard';
 import { cn } from '@/lib/utils';
 
 export interface CraftsmanshipPillar {
@@ -48,9 +49,12 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({ className })
     >
       <Container>
         {/* Section Header */}
-        <div className="max-w-2xl mx-auto text-center mb-14 sm:mb-20">
+        <div
+          data-reveal=""
+          className="max-w-2xl mx-auto text-center mb-14 sm:mb-20"
+        >
           <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+            <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
             <span>MAISON PHILOSOPHY &amp; CRAFTSMANSHIP</span>
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold tracking-tight mb-4">
@@ -67,16 +71,21 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({ className })
           {craftsmanshipPillars.map((pillar, idx) => {
             const isCenterHighlight = idx === 1;
             return (
-              <div
+              <TiltCard
                 key={pillar.number}
+                data-reveal=""
+                data-cursor-label={pillar.number}
+                style={{ transitionDelay: `${idx * 95}ms` }}
+                maxTilt={5}
+                glowColor={isCenterHighlight ? 'rgba(205, 242, 43, 0.16)' : 'rgba(205, 242, 43, 0.22)'}
                 className={cn(
-                  'flex flex-col items-start p-7 sm:p-8 rounded-3xl border transition-all duration-300',
+                  'group flex flex-col items-start p-7 sm:p-8 rounded-3xl border transition-all duration-300',
                   isCenterHighlight
-                    ? 'bg-[#08090B] text-[#FAF8F3] border-[#08090B] shadow-2xl'
-                    : 'bg-white text-[#08090B] border-[#08090B]/12 shadow-[0_8px_28px_rgba(8,9,11,0.04)]'
+                    ? 'bg-[#08090B] text-[#FAF8F3] border-[#08090B] shadow-2xl hover:shadow-[0_26px_70px_rgba(8,9,11,0.4)]'
+                    : 'bg-white text-[#08090B] border-[#08090B]/12 hover:border-[#08090B]/40 shadow-[0_8px_28px_rgba(8,9,11,0.04)] hover:shadow-[0_22px_55px_rgba(8,9,11,0.1)]'
                 )}
               >
-                <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-[11px] font-bold mb-4">
+                <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-[11px] font-bold mb-4 transition-transform duration-300 group-hover:scale-105">
                   {pillar.number}
                 </span>
                 <h3
@@ -103,7 +112,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({ className })
                 >
                   {pillar.description}
                 </p>
-              </div>
+              </TiltCard>
             );
           })}
         </div>

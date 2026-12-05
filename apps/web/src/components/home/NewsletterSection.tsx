@@ -36,10 +36,13 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ className 
       )}
     >
       <Container size="narrow">
-        <div className="bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] p-8 sm:p-12 shadow-2xl flex flex-col items-center text-center max-w-2xl mx-auto">
+        <div
+          data-reveal="zoom"
+          className="bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] hover:border-[#CDF22B]/35 p-8 sm:p-12 shadow-2xl flex flex-col items-center text-center max-w-2xl mx-auto transition-colors duration-500"
+        >
           {/* Eyebrow */}
           <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#CDF22B] font-semibold mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+            <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
             <span>MAISON PRIVILÈGE</span>
           </span>
 
@@ -81,7 +84,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ className 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="shrink-0 px-7 py-3.5 rounded-full bg-[#CDF22B] text-[#08090B] text-xs font-mono uppercase tracking-[0.18em] font-bold hover:bg-[#d8f653] transition-colors disabled:opacity-50"
+                className="luxury-sheen-btn shrink-0 px-7 py-3.5 rounded-full bg-[#CDF22B] text-[#08090B] text-xs font-mono uppercase tracking-[0.18em] font-bold hover:bg-[#d8f653] transition-colors disabled:opacity-50 active:scale-95"
               >
                 {isLoading ? 'Registering...' : 'Join Circle'}
               </button>
