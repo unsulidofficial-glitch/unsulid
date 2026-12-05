@@ -41,7 +41,7 @@ export default function ResetAccessWithoutPasscodePage() {
             Without Passcode — Please Login Again
           </h1>
           <p className="text-xs text-white/70 leading-relaxed">
-            For partner security, forgotten 4-digit passcodes cannot be viewed or recovered. Continuing below clears this device&apos;s local PIN lock and opens fresh administrator email &amp; password authentication.
+            For partner security, forgotten 8-digit passcodes cannot be viewed or recovered. Continuing below clears this device&apos;s local PIN lock and opens fresh administrator email &amp; password authentication.
           </p>
         </div>
 

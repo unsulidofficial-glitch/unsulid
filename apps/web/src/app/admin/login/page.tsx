@@ -86,7 +86,7 @@ export default function AdminLoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleLogin} className="space-y-4 text-xs font-sans">
+          <form onSubmit={handleLogin} autoComplete="off" className="space-y-4 text-xs font-sans">
             <div>
               <label className="block text-white font-medium mb-1.5">
                 Administrator Email
@@ -95,10 +95,12 @@ export default function AdminLoginPage() {
                 <Mail className="w-4 h-4 text-white/50 absolute left-3.5" />
                 <input
                   type="email"
+                  name="admin_portal_id"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="unsulid@gmail.com"
+                  placeholder="Enter administrator email"
+                  autoComplete="off"
                   className="w-full bg-black border border-white/25 rounded-md py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-white"
                 />
               </div>
@@ -112,11 +114,12 @@ export default function AdminLoginPage() {
                 <Lock className="w-4 h-4 text-white/50 absolute left-3.5" />
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  name="admin_portal_secret"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter administrator password"
-                  autoComplete="current-password"
+                  autoComplete="new-password"
                   className="w-full bg-black border border-white/25 rounded-md py-2.5 pl-10 pr-11 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-white"
                 />
                 <button
