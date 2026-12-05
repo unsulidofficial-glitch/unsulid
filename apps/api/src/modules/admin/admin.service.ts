@@ -181,11 +181,44 @@ export class AdminService {
 
     const bestSellers = Object.values(productStats).sort((a, b) => b.unitsSold - a.unitsSold);
 
-    // Low stock rule: <= 30% remaining stock (or <= 20 units) triggers emergency alert
-    const lowStockProducts = this.store.products
+    // Progressive stock alert milestones:
+    // - 60% remaining (40% sold): single alert
+    // - 40% remaining: single alert
+    // - <40% remaining: alert every 5% drop & repeat until Admin taps "Got It"
+    const stockAlerts = this.store.products
       .map((p) => {
         const baseline = Math.max(p.initialStock || 100, p.stock || 1);
-        const remainingPercent = Math.round((p.stock / baseline) * 100);
+        const remainingPercent = Math.max(0, Math.min(100, Math.round((p.stock / baseline) * 100)));
+        const existingAck = this.store.stockAlertAcks[p.id];
+
+        if (remainingPercent > 60 && existingAck) {
+          delete this.store.stockAlertAcks[p.id];
+        } else if (existingAck && remainingPercent > existingAck.acknowledgedPercent + 5) {
+          delete this.store.stockAlertAcks[p.id];
+        }
+
+        const ack = this.store.stockAlertAcks[p.id];
+        let milestoneKey: string | null = null;
+        let milestoneLabel = '';
+        let isCriticalRepeat = false;
+        let needsGotItAck = false;
+
+        if (remainingPercent < 40) {
+          const stepBand = Math.floor(remainingPercent / 5) * 5;
+          milestoneKey = `CRITICAL_${stepBand}`;
+          milestoneLabel = `CRITICAL: Only ${remainingPercent}% (${p.stock} units) left!`;
+          isCriticalRepeat = true;
+          needsGotItAck = !ack || ack.acknowledgedPercent > stepBand;
+        } else if (remainingPercent === 40) {
+          milestoneKey = 'STAGE_40';
+          milestoneLabel = `40% stock remaining (${p.stock} units left)`;
+          needsGotItAck = !ack || ack.acknowledgedPercent > 40;
+        } else if (remainingPercent <= 60) {
+          milestoneKey = 'STAGE_60';
+          milestoneLabel = `60% stock remaining — 40% sold (${p.stock} units left)`;
+          needsGotItAck = !ack || ack.acknowledgedPercent > 60;
+        }
+
         return {
           id: p.id,
           name: p.name,
@@ -193,10 +226,16 @@ export class AdminService {
           stock: p.stock,
           initialStock: baseline,
           remainingPercent,
-          isThirtyPercentLow: remainingPercent <= 30,
+          milestoneKey,
+          milestoneLabel,
+          isCriticalRepeat,
+          needsGotItAck,
+          isThirtyPercentLow: remainingPercent <= 40,
         };
       })
-      .filter((p) => p.isThirtyPercentLow || p.stock <= 20);
+      .filter((p) => Boolean(p.milestoneKey));
+
+    const lowStockProducts = stockAlerts;
 
     const recentOrders = orders
       .filter((o) => o.orderStatus !== 'PAYMENT_PENDING' && o.orderStatus !== 'FAILED')
@@ -213,7 +252,41 @@ export class AdminService {
       codOrders,
       bestSellers,
       lowStockProducts,
+      stockAlerts,
       recentOrders,
+    };
+  }
+
+  acknowledgeStockAlert(adminEmail: string, productId: string) {
+    const product = this.store.products.find(
+      (p) => p.id === productId || p.slug.toLowerCase() === productId.toLowerCase()
+    );
+    if (!product) {
+      throw new NotFoundException(`Product '${productId}' not found`);
+    }
+    const baseline = Math.max(product.initialStock || 100, product.stock || 1);
+    const remainingPercent = Math.max(0, Math.min(100, Math.round((product.stock / baseline) * 100)));
+    const ackBand = remainingPercent < 40 ? Math.floor(remainingPercent / 5) * 5 : remainingPercent;
+
+    this.store.stockAlertAcks[product.id] = {
+      acknowledgedPercent: ackBand,
+      acknowledgedAt: new Date(),
+    };
+
+    this.store.logAdminAction(
+      adminEmail,
+      'ACK_STOCK_ALERT',
+      'Product',
+      product.id,
+      null,
+      { remainingPercent, acknowledgedBand: ackBand }
+    );
+
+    return {
+      success: true,
+      message: `Stock alert acknowledged for ${product.name} at ${remainingPercent}% remaining.`,
+      productId: product.id,
+      acknowledgedPercent: ackBand,
     };
   }
 

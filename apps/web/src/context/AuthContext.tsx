@@ -217,6 +217,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         } catch {}
         const startUrl = new URL(oauthStartBase, window.location.origin);
         startUrl.searchParams.set('redirect', target);
+        startUrl.searchParams.set('origin', window.location.origin);
         window.location.href = startUrl.toString();
       }
       return true;

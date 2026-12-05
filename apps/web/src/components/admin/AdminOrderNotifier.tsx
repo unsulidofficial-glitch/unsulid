@@ -23,6 +23,10 @@ interface LowStockAlertItem {
   stock: number;
   initialStock?: number;
   remainingPercent?: number;
+  milestoneKey?: string | null;
+  milestoneLabel?: string;
+  isCriticalRepeat?: boolean;
+  needsGotItAck?: boolean;
   isThirtyPercentLow?: boolean;
 }
 
@@ -36,12 +40,22 @@ export function playLongStockAlertSound() {
     } catch {}
   }
 
+  // Browser custom Alert sound (independent from Sales Ka-Ching sound)
+  try {
+    const customAlertAudio = localStorage.getItem('unsulid_custom_alert_sound_data');
+    if (customAlertAudio) {
+      const audio = new Audio(customAlertAudio);
+      audio.volume = 1.0;
+      audio.play().catch(() => {});
+      return;
+    }
+  } catch {}
+
   try {
     const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
-    // Play a sustained 4-bar urgent alert melody (~3.8s long)
     const notes = [880, 1174.66, 880, 1318.51, 880, 1174.66, 1567.98];
     notes.forEach((freq, i) => {
       const start = now + i * 0.45;
@@ -219,21 +233,30 @@ export const AdminOrderNotifier: React.FC = () => {
         .getStats()
         .then((res) => {
           if (!active || !res?.stats) return;
-          const lowItems: LowStockAlertItem[] = (res.stats.lowStockProducts || []).filter(
-            (p: LowStockAlertItem) => p.isThirtyPercentLow
-          );
-          if (lowItems.length > 0) {
-            setLowStockBanner(lowItems[0]);
-            const newlyCrossed = lowItems.filter((p) => !seenLowStockIdsRef.current.has(p.id));
-            if (newlyCrossed.length > 0) {
-              newlyCrossed.forEach((p) => seenLowStockIdsRef.current.add(p.id));
-              if (soundEnabledRef.current && !(window as any).AndroidBridge) {
-                playLongStockAlertSound();
-              }
+          const alertsList: LowStockAlertItem[] = (
+            res.stats.stockAlerts ||
+            res.stats.lowStockProducts ||
+            []
+          ).filter((p: LowStockAlertItem) => Boolean(p.milestoneKey) && p.needsGotItAck !== false);
+
+          if (alertsList.length > 0) {
+            const topAlert = alertsList[0];
+            setLowStockBanner(topAlert);
+            const milestoneTag = `${topAlert.id}:${topAlert.milestoneKey}`;
+            const isNewMilestone = !seenLowStockIdsRef.current.has(milestoneTag);
+            // If <40% (isCriticalRepeat) and unacknowledged with Got It, keep repeating on each cycle
+            if (
+              (isNewMilestone || topAlert.isCriticalRepeat) &&
+              soundEnabledRef.current &&
+              !(window as any).AndroidBridge
+            ) {
+              seenLowStockIdsRef.current.add(milestoneTag);
+              playLongStockAlertSound();
+            } else if (isNewMilestone) {
+              seenLowStockIdsRef.current.add(milestoneTag);
             }
           } else {
             setLowStockBanner(null);
-            seenLowStockIdsRef.current.clear();
           }
 
           const recent: LiveOrderAlert[] = res.stats.recentOrders || [];
@@ -358,24 +381,42 @@ export const AdminOrderNotifier: React.FC = () => {
         </div>
       </div>
 
-      {/* Emergency <=30% Stock Alert Banner */}
+      {/* Progressive Stock Alert Banner (60%, 40%, <40% Repeating until Got It) */}
       {lowStockBanner && (
-        <div className="mb-5 p-3.5 rounded-md bg-black border border-[#f20b18] border-l-4 border-l-[#f20b18] flex items-center justify-between gap-3">
+        <div className="mb-5 p-3.5 rounded-md bg-black border border-[#f20b18] border-l-4 border-l-[#f20b18] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="text-xs font-sans">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#f20b18] font-bold block">
-              LOW STOCK ALERT (≤ 30% LEFT)
+              {lowStockBanner.isCriticalRepeat
+                ? `CRITICAL STOCK ALERT (${lowStockBanner.remainingPercent ?? 0}% LEFT • REPEATING)`
+                : `STOCK MILESTONE ALERT (${lowStockBanner.remainingPercent ?? 60}% LEFT)`}
             </span>
             <span className="text-white font-semibold">{lowStockBanner.name}</span>{' '}
             <span className="text-white/75 font-mono">
-              — only {lowStockBanner.stock} units ({lowStockBanner.remainingPercent ?? 30}%) remaining!
+              — {lowStockBanner.milestoneLabel || `${lowStockBanner.stock} units remaining!`}
             </span>
           </div>
-          <Link
-            href="/admin/products"
-            className="px-3 py-1.5 rounded bg-[#f20b18] text-white text-[11px] font-mono font-bold whitespace-nowrap"
-          >
-            Restock →
-          </Link>
+          <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+            <button
+              type="button"
+              onClick={async () => {
+                const targetId = lowStockBanner.id;
+                setLowStockBanner(null);
+                try {
+                  await api.admin.acknowledgeStockAlert(targetId);
+                  (window as any).AndroidBridge?.acknowledgeStockAlert?.(targetId);
+                } catch {}
+              }}
+              className="px-3.5 py-1.5 rounded bg-emerald-500 hover:bg-emerald-400 text-black text-[11px] font-mono font-bold whitespace-nowrap cursor-pointer"
+            >
+              Got It ✓
+            </button>
+            <Link
+              href="/admin/products"
+              className="px-3 py-1.5 rounded bg-[#f20b18] text-white text-[11px] font-mono font-bold whitespace-nowrap"
+            >
+              Restock →
+            </Link>
+          </div>
         </div>
       )}
 

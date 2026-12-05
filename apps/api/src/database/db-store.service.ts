@@ -248,6 +248,7 @@ export class DbStoreService implements OnModuleInit {
   public adminUsers: AdminUserRecord[] = [];
   public adminDevices: AdminDeviceRecord[] = [];
   public revokedAdminTokens: Set<string> = new Set();
+  public stockAlertAcks: Record<string, { acknowledgedPercent: number; acknowledgedAt: Date }> = {};
   public auditLogs: AuditLogRecord[] = [];
   public settings: StoreSettingsRecord = {
     storeName: 'UNSULID® Fine Fragrances',

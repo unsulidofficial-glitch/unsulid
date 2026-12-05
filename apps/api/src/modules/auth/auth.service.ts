@@ -133,7 +133,7 @@ export class AuthService {
   }
 
   getAllowedFrontendBaseUrl(reqHost?: string): string {
-    const allowedList = (process.env.FRONTEND_URL || 'http://localhost:3001')
+    const allowedList = (process.env.FRONTEND_URL || 'https://unsulid.com,http://localhost:3001')
       .split(',')
       .map((u) => u.trim().replace(/\/$/, ''))
       .filter(Boolean);
@@ -142,6 +142,9 @@ export class AuthService {
       const cleanHost = reqHost.split(',')[0].trim();
       if (/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleanHost)) {
         return `http://${cleanHost}`;
+      }
+      if (cleanHost === 'unsulid.com' || cleanHost.endsWith('.unsulid.com')) {
+        return `https://${cleanHost}`;
       }
       if (cleanHost.endsWith('.vercel.app')) {
         return `https://${cleanHost}`;
@@ -154,6 +157,10 @@ export class AuthService {
           }
         } catch {}
       }
+    }
+
+    if (process.env.NODE_ENV === 'production') {
+      return 'https://unsulid.com';
     }
 
     for (const candidate of allowedList) {
@@ -172,7 +179,12 @@ export class AuthService {
       if (/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(parsed.host) && parsed.protocol === 'http:') {
         return true;
       }
-      if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.vercel.app')) {
+      if (
+        parsed.protocol === 'https:' &&
+        (parsed.hostname === 'unsulid.com' ||
+          parsed.hostname.endsWith('.unsulid.com') ||
+          parsed.hostname.endsWith('.vercel.app'))
+      ) {
         return true;
       }
       const allowedList = (process.env.FRONTEND_URL || '')

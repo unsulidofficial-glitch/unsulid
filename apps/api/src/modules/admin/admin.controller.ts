@@ -113,6 +113,13 @@ export class AdminController {
     };
   }
 
+  @Post('stock-alerts/:id/acknowledge')
+  @UseGuards(AdminGuard)
+  @HttpCode(HttpStatus.OK)
+  acknowledgeStockAlert(@Req() req: any, @Param('id') id: string) {
+    return this.adminService.acknowledgeStockAlert(req.admin.email, id);
+  }
+
   // Real-time Server-Sent Events (SSE) stream for instant new-order alerts
   @Sse('orders/stream')
   @UseGuards(AdminGuard)

@@ -318,6 +318,10 @@ export const api = {
       }),
     getDevices: () => request('/admin/auth/devices'),
     getAuditLogs: () => request('/admin/audit-logs'),
+    acknowledgeStockAlert: (productId: string) =>
+      request(`/admin/stock-alerts/${productId}/acknowledge`, {
+        method: 'POST',
+      }),
     getLiveAnalytics: () => request('/admin/analytics/live'),
   },
   analytics: {

@@ -82,12 +82,14 @@ export class AuthController {
   @Get('google')
   async initiateGoogleLogin(
     @Query('redirect') redirect: string | undefined,
+    @Query('origin') originParam: string | undefined,
     @Req() req: Request,
     @Res() res: Response
   ) {
     this.setNoStoreHeaders(res);
     const reqHost = (req.headers['x-forwarded-host'] || req.headers.host) as string | undefined;
     const frontendOrigin = this.authService.resolveFrontendOrigin([
+      originParam,
       req.headers.origin as string | undefined,
       req.headers.referer as string | undefined,
       reqHost ? `${this.isHttpsRequest(req) ? 'https' : 'http'}://${reqHost}` : undefined,
