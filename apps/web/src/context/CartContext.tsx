@@ -43,6 +43,8 @@ interface CartContextType {
   cartCount: number;
   addToCart: (item: Omit<CartItem, 'id'>, options?: { openDrawer?: boolean }) => void;
   addDuetBundle: (quantity?: number, openDrawer?: boolean) => void;
+  startDirectCheckout: (item: Omit<CartItem, 'id'>) => void;
+  startDirectDuetCheckout: (quantity?: number) => void;
   removeFromCart: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -312,8 +314,43 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const startDirectDuetCheckout = useCallback((quantity: number = 1) => {
+    const qty = Math.max(1, Math.floor(quantity));
+    let next = mergeOrAddBottle([], 'high-class', qty);
+    next = mergeOrAddBottle(next, 'black', qty);
+    try {
+      localStorage.setItem('unsulid_cart', JSON.stringify(next));
+    } catch {}
+    setIsCartDrawerOpen(false);
+    setItems(next);
+  }, []);
+
+  const startDirectCheckout = useCallback(
+    (newItem: Omit<CartItem, 'id'>) => {
+      if (newItem.slug === 'the-inaugural-duet' || newItem.slug === 'duo-set') {
+        startDirectDuetCheckout(newItem.quantity || 1);
+        return;
+      }
+      const qty = Math.max(1, Math.floor(newItem.quantity || 1));
+      const itemId = `${newItem.slug}-${newItem.size}`;
+      const nextItems: CartItem[] = [{ ...newItem, quantity: qty, id: itemId }];
+      try {
+        localStorage.setItem('unsulid_cart', JSON.stringify(nextItems));
+      } catch {}
+      setIsCartDrawerOpen(false);
+      setItems(nextItems);
+    },
+    [startDirectDuetCheckout]
+  );
+
   const removeFromCart = (id: string) => {
-    setItems((prev) => prev.filter((i) => i.id !== id));
+    setItems((prev) => {
+      const next = prev.filter((i) => i.id !== id);
+      try {
+        localStorage.setItem('unsulid_cart', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
   };
 
   const updateQuantity = (id: string, quantity: number) => {
@@ -321,9 +358,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       removeFromCart(id);
       return;
     }
-    setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, quantity } : item))
-    );
+    setItems((prev) => {
+      const next = prev.map((item) => (item.id === id ? { ...item, quantity } : item));
+      try {
+        localStorage.setItem('unsulid_cart', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
   };
 
   const clearCart = () => {
@@ -375,6 +416,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         cartCount,
         addToCart,
         addDuetBundle,
+        startDirectCheckout,
+        startDirectDuetCheckout,
         removeFromCart,
         updateQuantity,
         clearCart,

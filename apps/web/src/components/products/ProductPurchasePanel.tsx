@@ -27,7 +27,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
   className,
 }) => {
   const router = useRouter();
-  const { addToCart, addDuetBundle, toggleWishlist, isWishlisted } = useCart();
+  const { addToCart, addDuetBundle, startDirectCheckout, startDirectDuetCheckout, toggleWishlist, isWishlisted } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState(product.availableSizes[0] || '50 ml Eau de Parfum');
   const [isAdding, setIsAdding] = useState(false);
@@ -60,20 +60,17 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
 
   const handleBuyNow = () => {
     if (product.isBundle) {
-      addDuetBundle(quantity, false);
+      startDirectDuetCheckout(quantity);
     } else {
-      addToCart(
-        {
-          slug: product.slug,
-          name: product.name,
-          category: product.category,
-          image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
-          size: selectedSize,
-          quantity,
-          pricePlaceholder: product.pricePlaceholder,
-        },
-        { openDrawer: false }
-      );
+      startDirectCheckout({
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
+        size: selectedSize,
+        quantity,
+        pricePlaceholder: product.pricePlaceholder,
+      });
     }
     router.push('/checkout');
   };

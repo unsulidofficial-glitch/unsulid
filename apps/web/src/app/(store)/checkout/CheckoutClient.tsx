@@ -14,6 +14,8 @@ import {
   Truck,
   MapPin,
   AlertCircle,
+  Minus,
+  Plus,
 } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import { useCart, getUnitPriceBySlug } from '@/context/CartContext';
@@ -22,7 +24,7 @@ import { GoogleLogo } from '@/components/auth/GoogleAuthModal';
 import { api } from '@/lib/api';
 
 export default function CheckoutClient() {
-  const { items, isCartLoaded, cartCount, clearCart, appliedCoupon, breakdown, refreshBreakdown } =
+  const { items, isCartLoaded, cartCount, updateQuantity, clearCart, appliedCoupon, breakdown, refreshBreakdown } =
     useCart();
   const {
     user,
@@ -464,9 +466,31 @@ export default function CheckoutClient() {
                             className="object-cover"
                           />
                         </div>
-                        <div className="truncate">
+                        <div className="min-w-0">
                           <span className="font-semibold text-[#08090B] block truncate">{item.name}</span>
-                          <span className="text-[#08090B]/55">Qty: {item.quantity} × ₹{price.toLocaleString('en-IN')}</span>
+                          <span className="text-[#08090B]/55 block">₹{price.toLocaleString('en-IN')} each</span>
+                          <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#08090B]/20 bg-[#FAF8F3] px-2 py-0.5">
+                            <button
+                              type="button"
+                              aria-label={`Decrease quantity for ${item.name}`}
+                              disabled={item.quantity <= 1}
+                              onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
+                              className="p-0.5 text-[#08090B] disabled:opacity-30 cursor-pointer"
+                            >
+                              <Minus className="w-3 h-3" />
+                            </button>
+                            <span className="font-mono font-bold text-[#08090B] min-w-[16px] text-center">
+                              {item.quantity}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Increase quantity for ${item.name}`}
+                              onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                              className="p-0.5 text-[#08090B] cursor-pointer"
+                            >
+                              <Plus className="w-3 h-3" />
+                            </button>
+                          </div>
                         </div>
                       </div>
                       <span className="font-semibold text-[#08090B] shrink-0">
@@ -808,13 +832,35 @@ export default function CheckoutClient() {
                                   className="object-cover"
                                 />
                               </div>
-                              <div className="truncate">
+                              <div className="min-w-0">
                                 <span className="font-semibold text-[#08090B] block truncate">
                                   {item.name}
                                 </span>
-                                <span className="text-[#08090B]/55">
-                                  Qty: {item.quantity} × ₹{price.toLocaleString('en-IN')}
+                                <span className="text-[#08090B]/55 block">
+                                  ₹{price.toLocaleString('en-IN')} each
                                 </span>
+                                <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#08090B]/20 bg-[#FAF8F3] px-2 py-0.5">
+                                  <button
+                                    type="button"
+                                    aria-label={`Decrease quantity for ${item.name}`}
+                                    disabled={item.quantity <= 1}
+                                    onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
+                                    className="p-0.5 text-[#08090B] disabled:opacity-30 cursor-pointer"
+                                  >
+                                    <Minus className="w-3 h-3" />
+                                  </button>
+                                  <span className="font-mono font-bold text-[#08090B] min-w-[16px] text-center">
+                                    {item.quantity}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    aria-label={`Increase quantity for ${item.name}`}
+                                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                    className="p-0.5 text-[#08090B] cursor-pointer"
+                                  >
+                                    <Plus className="w-3 h-3" />
+                                  </button>
+                                </div>
                               </div>
                             </div>
                             <span className="font-semibold text-[#08090B] shrink-0">

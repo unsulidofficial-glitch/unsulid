@@ -32,7 +32,12 @@ function validateCsrfForCookieAuth(request: any, usedCookieAuth: boolean) {
     if (!allowed) {
       try {
         const parsed = new URL(origin);
-        if (parsed.hostname.endsWith('.vercel.app')) {
+        if (
+          parsed.protocol === 'https:' &&
+          (parsed.hostname === 'unsulid.com' ||
+            parsed.hostname.endsWith('.unsulid.com') ||
+            parsed.hostname.endsWith('.vercel.app'))
+        ) {
           allowed = true;
         }
       } catch {}

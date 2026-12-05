@@ -15,7 +15,7 @@ export interface StickyMobileAddToCartProps {
 export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ product }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
-  const { addToCart, addDuetBundle } = useCart();
+  const { addToCart, addDuetBundle, startDirectCheckout, startDirectDuetCheckout } = useCart();
   const router = useRouter();
 
   useEffect(() => {
@@ -48,20 +48,17 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
 
   const handleBuyNow = () => {
     if (product.isBundle) {
-      addDuetBundle(1, false);
+      startDirectDuetCheckout(1);
     } else {
-      addToCart(
-        {
-          slug: product.slug,
-          name: product.name,
-          category: product.category,
-          image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
-          size: product.availableSizes[0] || '50 ml Eau de Parfum',
-          quantity: 1,
-          pricePlaceholder: product.pricePlaceholder,
-        },
-        { openDrawer: false }
-      );
+      startDirectCheckout({
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
+        size: product.availableSizes[0] || '50 ml Eau de Parfum',
+        quantity: 1,
+        pricePlaceholder: product.pricePlaceholder,
+      });
     }
     router.push('/checkout');
   };

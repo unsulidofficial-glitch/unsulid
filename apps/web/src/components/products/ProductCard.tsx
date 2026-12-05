@@ -24,7 +24,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
-  const { addToCart } = useCart();
+  const { addToCart, startDirectCheckout } = useCart();
   const router = useRouter();
 
   const handleAddToCart = () => {
@@ -42,18 +42,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   };
 
   const handleBuyNow = () => {
-    addToCart(
-      {
-        slug: product.slug,
-        name: product.name,
-        category: product.category,
-        image: product.image,
-        size: '50ml',
-        quantity: 1,
-        pricePlaceholder: product.pricePlaceholder || `₹${product.price}`,
-      },
-      { openDrawer: false }
-    );
+    startDirectCheckout({
+      slug: product.slug,
+      name: product.name,
+      category: product.category,
+      image: product.image,
+      size: '50ml',
+      quantity: 1,
+      pricePlaceholder: product.pricePlaceholder || `₹${product.price}`,
+    });
     router.push('/checkout');
   };
 
