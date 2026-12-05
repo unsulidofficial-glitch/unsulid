@@ -80,16 +80,16 @@ export default function AdminDashboardClient() {
 
       {/* KPI Stat Cards Grid — Pure Vercel Black + Crisp White Borders + 20% Vibrant Red #f20b18 */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-md bg-black border border-white/25 hover:border-white/60 transition-colors">
-          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
+        <div className="p-5 rounded-md bg-black border border-white/25 hover:border-emerald-500/60 transition-colors">
+          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-2">
             <span>Total Sales Revenue</span>
-            <TrendingUp className="w-4 h-4 text-[#f20b18]" />
+            <TrendingUp className="w-4 h-4 text-emerald-400" />
           </div>
-          <div className="font-serif text-3xl font-bold text-white">
+          <div className="font-serif text-3xl font-bold text-emerald-400">
             ₹{stats?.totalSales?.toLocaleString('en-IN') || 0}
           </div>
-          <p className="text-[11px] text-white/60 font-mono mt-1">
-            Across {stats?.totalOrders || 0} recorded orders
+          <p className="text-[11px] text-emerald-400/75 font-mono mt-1">
+            Net active sales across {stats?.totalOrders || 0} non-cancelled orders
           </p>
         </div>
 
@@ -270,8 +270,11 @@ export default function AdminDashboardClient() {
                       50ml Flacon
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-white/60 mt-1 block">
-                    {bs.unitsSold} units ordered • ₹{bs.revenue.toLocaleString('en-IN')} revenue
+                  <span className="text-xs font-mono text-white/70 mt-1 block">
+                    {bs.unitsSold} units ordered •{' '}
+                    <span className="text-emerald-400 font-bold">
+                      ₹{bs.revenue.toLocaleString('en-IN')} sales
+                    </span>
                   </span>
                 </div>
                 <Link
@@ -302,7 +305,14 @@ export default function AdminDashboardClient() {
                   key={p.id}
                   className="p-3.5 rounded-md bg-black border border-[#f20b18] flex items-center justify-between text-xs"
                 >
-                  <strong className="text-white">{p.name}</strong>
+                  <div>
+                    <strong className="text-white block">{p.name}</strong>
+                    {typeof p.remainingPercent === 'number' && (
+                      <span className="text-[10px] font-mono text-white/60">
+                        {p.remainingPercent}% stock left ({p.stock}/{p.initialStock || 100})
+                      </span>
+                    )}
+                  </div>
                   <span className="font-mono text-[#f20b18] font-bold">{p.stock} units left</span>
                 </div>
               ))

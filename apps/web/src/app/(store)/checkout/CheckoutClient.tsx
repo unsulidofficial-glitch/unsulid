@@ -22,9 +22,17 @@ import { GoogleLogo } from '@/components/auth/GoogleAuthModal';
 import { api } from '@/lib/api';
 
 export default function CheckoutClient() {
-  const { items, cartCount, clearCart, appliedCoupon, breakdown, refreshBreakdown } = useCart();
-  const { user, isAuthenticated, openAuthModal, signInWithGoogle, authError, googleConfigured } =
-    useAuth();
+  const { items, isCartLoaded, cartCount, clearCart, appliedCoupon, breakdown, refreshBreakdown } =
+    useCart();
+  const {
+    user,
+    isAuthenticated,
+    isLoading: isAuthLoading,
+    openAuthModal,
+    signInWithGoogle,
+    authError,
+    googleConfigured,
+  } = useAuth();
 
   // Address State
   const [savedAddresses, setSavedAddresses] = useState<any[]>([]);
@@ -44,10 +52,27 @@ export default function CheckoutClient() {
 
   // Payment State
   const [paymentMethod, setPaymentMethod] = useState<'PREPAID' | 'COD'>('PREPAID');
+  const [razorpayConfigured, setRazorpayConfigured] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
   const [createdOrder, setCreatedOrder] = useState<any | null>(null);
+
+  useEffect(() => {
+    api.payments
+      .config()
+      .then((res) => {
+        const active = Boolean(res?.razorpayConfigured);
+        setRazorpayConfigured(active);
+        if (!active) {
+          setPaymentMethod('COD');
+        }
+      })
+      .catch(() => {
+        setRazorpayConfigured(false);
+        setPaymentMethod('COD');
+      });
+  }, []);
 
   // Fetch saved addresses and prefill checkout form from saved profile
   useEffect(() => {
@@ -99,6 +124,32 @@ export default function CheckoutClient() {
 
     refreshBreakdown(paymentMethod, pin);
   }, [paymentMethod, selectedAddressId, useNewAddress, addressForm.pinCode, refreshBreakdown, savedAddresses]);
+
+  const loadRazorpayCheckoutScript = (): Promise<boolean> => {
+    return new Promise((resolve) => {
+      if (typeof window === 'undefined') return resolve(false);
+      if ((window as any).Razorpay) return resolve(true);
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.async = true;
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  };
+
+  if (!isCartLoaded || isAuthLoading) {
+    return (
+      <div className="py-24 bg-[#FAF8F3] text-[#08090B] min-h-[70vh] flex items-center justify-center">
+        <div className="text-center space-y-3">
+          <RefreshCw className="w-7 h-7 animate-spin mx-auto text-[#08090B]" />
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#08090B]/70">
+            Loading Secure Checkout...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0 && !isSuccess) {
     return (
@@ -188,18 +239,77 @@ export default function CheckoutClient() {
 
       if (paymentMethod === 'PREPAID') {
         const rzp = orderRes.razorpay;
-        const verifyRes = await api.payments.verifyRazorpay({
-          orderId: order.id,
-          razorpayOrderId: rzp?.id || 'order_sim_demo',
-          razorpayPaymentId: 'pay_sim_' + Math.random().toString(36).substring(2, 12),
-          razorpaySignature: 'sig_sim_valid_signature_2026',
+        if (!rzp?.id || !rzp?.keyId || rzp?.isSandbox) {
+          await api.orders.abandon(order.id).catch(() => {});
+          throw new Error(
+            'Online Razorpay payment gateway is not active yet. Please select Cash on Delivery (COD).'
+          );
+        }
+
+        const scriptReady = await loadRazorpayCheckoutScript();
+        if (!scriptReady || !(window as any).Razorpay) {
+          await api.orders.abandon(order.id).catch(() => {});
+          throw new Error(
+            'Could not load Razorpay checkout window. Please check your internet connection and retry.'
+          );
+        }
+
+        const rzpInstance = new (window as any).Razorpay({
+          key: rzp.keyId,
+          amount: rzp.amount,
+          currency: rzp.currency || 'INR',
+          name: 'UNSULID® Fine Fragrances',
+          description: `Order #${String(order.orderNumber).replace(/^#/, '')}`,
+          order_id: rzp.id,
+          prefill: {
+            name: addressForm.fullName.trim() || user?.name || undefined,
+            email: user?.email || undefined,
+            contact: addressForm.phone.trim() || user?.phone || undefined,
+          },
+          theme: {
+            color: '#08090B',
+          },
+          handler: async (response: any) => {
+            try {
+              const verifyRes = await api.payments.verifyRazorpay({
+                orderId: order.id,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+              });
+              if (verifyRes?.success) {
+                clearCart();
+                setCreatedOrder({ ...order, paymentStatus: 'PAID', orderStatus: 'PENDING' });
+                setIsSuccess(true);
+              } else {
+                setError('Payment could not be verified. Please contact support.');
+              }
+            } catch (verifyErr: any) {
+              setError(verifyErr?.message || 'Payment verification failed.');
+            } finally {
+              setLoading(false);
+            }
+          },
+          modal: {
+            ondismiss: async () => {
+              await api.orders.abandon(order.id).catch(() => {});
+              setError('Razorpay payment cancelled before completion. Your order was not placed.');
+              setLoading(false);
+            },
+          },
         });
 
-        if (verifyRes?.success) {
-          clearCart();
-          setCreatedOrder({ ...order, paymentStatus: 'PAID', orderStatus: 'CONFIRMED' });
-          setIsSuccess(true);
-        }
+        rzpInstance.on('payment.failed', async (failEvent: any) => {
+          await api.orders.abandon(order.id).catch(() => {});
+          setError(
+            failEvent?.error?.description ||
+              'Payment declined inside Razorpay. Please retry or use Cash on Delivery.'
+          );
+          setLoading(false);
+        });
+
+        rzpInstance.open();
+        return;
       } else {
         clearCart();
         setCreatedOrder(order);
@@ -207,8 +317,11 @@ export default function CheckoutClient() {
       }
     } catch (err: any) {
       setError(err.message || 'An error occurred during checkout.');
-    } finally {
       setLoading(false);
+    } finally {
+      if (paymentMethod !== 'PREPAID') {
+        setLoading(false);
+      }
     }
   };
 
@@ -600,10 +713,12 @@ export default function CheckoutClient() {
                     <div className="space-y-3">
                       {/* Option 1: Prepaid (Razorpay) */}
                       <label
-                        className={`block p-4 rounded-2xl border transition-all cursor-pointer ${
-                          paymentMethod === 'PREPAID'
-                            ? 'border-[#08090B] bg-[#FAF8F3] shadow-sm'
-                            : 'border-[#08090B]/15 hover:border-[#08090B]/50'
+                        className={`block p-4 rounded-2xl border transition-all ${
+                          razorpayConfigured === false
+                            ? 'opacity-65 cursor-not-allowed border-[#08090B]/15 bg-[#FAF8F3]/60'
+                            : paymentMethod === 'PREPAID'
+                            ? 'border-[#08090B] bg-[#FAF8F3] shadow-sm cursor-pointer'
+                            : 'border-[#08090B]/15 hover:border-[#08090B]/50 cursor-pointer'
                         }`}
                       >
                         <div className="flex items-start justify-between">
@@ -612,21 +727,24 @@ export default function CheckoutClient() {
                               type="radio"
                               name="paymentMethod"
                               value="PREPAID"
+                              disabled={razorpayConfigured === false}
                               checked={paymentMethod === 'PREPAID'}
                               onChange={() => setPaymentMethod('PREPAID')}
                               className="mt-1 accent-[#08090B]"
                             />
                             <div>
-                              <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-2 flex-wrap">
                                 <span className="font-sans font-semibold text-sm text-[#08090B]">
                                   Prepaid (UPI, Cards, Net Banking)
                                 </span>
                                 <span className="px-2 py-0.5 rounded-full text-[9px] bg-[#CDF22B] text-[#08090B] font-mono font-bold uppercase">
-                                  RECOMMENDED
+                                  {razorpayConfigured === false ? 'GATEWAY SETUP PENDING' : 'RAZORPAY SECURE'}
                                 </span>
                               </div>
                               <p className="text-xs text-[#08090B]/60 font-sans mt-0.5">
-                                Fastest dispatch from Surat factory • No COD handling fees
+                                {razorpayConfigured === false
+                                  ? 'Online Razorpay checkout activates once merchant keys are configured — use COD below.'
+                                  : 'Opens official Razorpay UPI / Card checkout • Zero COD fees'}
                               </p>
                             </div>
                           </div>

@@ -39,8 +39,9 @@ export function getUnitPriceBySlug(slug: string): number {
 
 interface CartContextType {
   items: CartItem[];
+  isCartLoaded: boolean;
   cartCount: number;
-  addToCart: (item: Omit<CartItem, 'id'>) => void;
+  addToCart: (item: Omit<CartItem, 'id'>, options?: { openDrawer?: boolean }) => void;
   addDuetBundle: (quantity?: number, openDrawer?: boolean) => void;
   removeFromCart: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
@@ -254,49 +255,61 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setItems((prevItems) => {
       let next = mergeOrAddBottle(prevItems, 'high-class', qty);
       next = mergeOrAddBottle(next, 'black', qty);
+      try {
+        localStorage.setItem('unsulid_cart', JSON.stringify(next));
+      } catch {}
       return next;
     });
 
-    const duet = productsData['the-inaugural-duet'];
-    const toastId = `duet-${Date.now()}`;
-    setLastAddedItem({
-      id: toastId,
-      slug: duet.slug,
-      name: `${duet.name} (2 Bottles)`,
-      category: duet.category,
-      image: duet.gallery[0].src,
-      size: 'HIGH CLASS 50ml + BLACK 50ml EDP',
-      quantity: qty,
-      pricePlaceholder: duet.pricePlaceholder,
-    });
-    if (openDrawer) setIsCartDrawerOpen(true);
-    setTimeout(() => {
-      setLastAddedItem((current) => (current?.id === toastId ? null : current));
-    }, 4000);
+    if (openDrawer) {
+      const duet = productsData['the-inaugural-duet'];
+      const toastId = `duet-${Date.now()}`;
+      setLastAddedItem({
+        id: toastId,
+        slug: duet.slug,
+        name: `${duet.name} (2 Bottles)`,
+        category: duet.category,
+        image: duet.gallery[0].src,
+        size: 'HIGH CLASS 50ml + BLACK 50ml EDP',
+        quantity: qty,
+        pricePlaceholder: duet.pricePlaceholder,
+      });
+      setIsCartDrawerOpen(true);
+      setTimeout(() => {
+        setLastAddedItem((current) => (current?.id === toastId ? null : current));
+      }, 4000);
+    }
   }, []);
 
-  const addToCart = (newItem: Omit<CartItem, 'id'>) => {
+  const addToCart = (
+    newItem: Omit<CartItem, 'id'>,
+    options: { openDrawer?: boolean } = {}
+  ) => {
     if (newItem.slug === 'the-inaugural-duet' || newItem.slug === 'duo-set') {
-      addDuetBundle(newItem.quantity || 1, true);
+      addDuetBundle(newItem.quantity || 1, options.openDrawer !== false);
       return;
     }
-
     const itemId = `${newItem.slug}-${newItem.size}`;
     setItems((prevItems) => {
       const existing = prevItems.find((i) => i.id === itemId);
-      if (existing) {
-        return prevItems.map((i) =>
-          i.id === itemId ? { ...i, quantity: i.quantity + newItem.quantity } : i
-        );
-      }
-      return [...prevItems, { ...newItem, id: itemId }];
+      const nextItems = existing
+        ? prevItems.map((i) =>
+            i.id === itemId ? { ...i, quantity: i.quantity + newItem.quantity } : i
+          )
+        : [...prevItems, { ...newItem, id: itemId }];
+      try {
+        localStorage.setItem('unsulid_cart', JSON.stringify(nextItems));
+      } catch {}
+      return nextItems;
     });
 
-    setLastAddedItem({ ...newItem, id: itemId });
-    setIsCartDrawerOpen(true);
-    setTimeout(() => {
-      setLastAddedItem((current) => (current?.id === itemId ? null : current));
-    }, 4000);
+    if (options.openDrawer !== false) {
+      setLastAddedItem({ ...newItem, id: itemId });
+      setIsCartDrawerOpen(true);
+      setTimeout(() => {
+        setLastAddedItem((current) => (current?.id === itemId ? null : current));
+      }, 4000);
+    }
   };
 
   const removeFromCart = (id: string) => {
@@ -358,6 +371,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <CartContext.Provider
       value={{
         items,
+        isCartLoaded: isLoaded,
         cartCount,
         addToCart,
         addDuetBundle,

@@ -42,15 +42,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   };
 
   const handleBuyNow = () => {
-    addToCart({
-      slug: product.slug,
-      name: product.name,
-      category: product.category,
-      image: product.image,
-      size: '50ml',
-      quantity: 1,
-      pricePlaceholder: product.pricePlaceholder || `₹${product.price}`,
-    });
+    addToCart(
+      {
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        image: product.image,
+        size: '50ml',
+        quantity: 1,
+        pricePlaceholder: product.pricePlaceholder || `₹${product.price}`,
+      },
+      { openDrawer: false }
+    );
     router.push('/checkout');
   };
 

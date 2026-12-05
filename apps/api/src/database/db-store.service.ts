@@ -35,6 +35,7 @@ export interface ProductRecord {
   isPurchasable: boolean;
   images: { id: string; url: string; altText: string; isPrimary: boolean }[];
   stock: number;
+  initialStock?: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -139,6 +140,7 @@ export interface OrderRecord {
   grandTotal: number;
   couponCode?: string;
   notes?: string;
+  isPinned?: boolean;
   shipment?: {
     awbNumber?: string;
     courierName?: string;
@@ -192,6 +194,16 @@ export interface AdminUserRecord {
   createdAt: Date;
 }
 
+export interface AdminDeviceRecord {
+  deviceId: string;
+  deviceName: string;
+  adminEmail: string;
+  platform: string;
+  appVersion?: string;
+  lastSeenAt: Date;
+  registeredAt: Date;
+}
+
 export interface AuditLogRecord {
   id: string;
   adminEmail: string;
@@ -234,6 +246,8 @@ export class DbStoreService implements OnModuleInit {
   public orders: OrderRecord[] = [];
   public coupons: CouponRecord[] = [];
   public adminUsers: AdminUserRecord[] = [];
+  public adminDevices: AdminDeviceRecord[] = [];
+  public revokedAdminTokens: Set<string> = new Set();
   public auditLogs: AuditLogRecord[] = [];
   public settings: StoreSettingsRecord = {
     storeName: 'UNSULID® Fine Fragrances',
@@ -529,6 +543,7 @@ export class DbStoreService implements OnModuleInit {
         bottleSize: '50ml Eau de Parfum',
         isPurchasable: true,
         stock: 250,
+        initialStock: 250,
         images: [
           {
             id: 'img_hc_1',
@@ -562,6 +577,7 @@ export class DbStoreService implements OnModuleInit {
         bottleSize: '50ml Eau de Parfum',
         isPurchasable: true,
         stock: 180,
+        initialStock: 180,
         images: [
           {
             id: 'img_bl_1',
@@ -599,22 +615,12 @@ export class DbStoreService implements OnModuleInit {
         isActive: true,
         createdAt: new Date(),
       },
-      {
-        id: 'admin_order_1',
-        email: 'orders@unsulid.com',
-        name: 'UNSULID Order Desk',
-        passwordHash: primaryPasswordHash,
-        role: 'ORDER_MANAGER',
-        isActive: true,
-        createdAt: new Date(),
-      },
     ];
 
     if (
       envAdminEmail &&
       envAdminPass &&
-      envAdminEmail.toLowerCase() !== primaryAdminEmail.toLowerCase() &&
-      envAdminEmail.toLowerCase() !== 'orders@unsulid.com'
+      envAdminEmail.toLowerCase() !== primaryAdminEmail.toLowerCase()
     ) {
       const envHash = await bcrypt.hash(envAdminPass, salt);
       adminsList.push({

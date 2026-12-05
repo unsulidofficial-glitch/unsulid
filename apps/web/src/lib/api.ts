@@ -172,10 +172,15 @@ export const api = {
         method: 'POST',
         body: JSON.stringify({ reason }),
       }),
+    abandon: (id: string) =>
+      request(`/orders/${id}/abandon`, {
+        method: 'POST',
+      }),
     tracking: (id: string) => request(`/orders/${id}/tracking`),
   },
 
   payments: {
+    config: () => request('/payments/config'),
     verifyRazorpay: (data: {
       orderId: string;
       razorpayPaymentId: string;
@@ -200,7 +205,7 @@ export const api = {
       });
       if (res?.token && typeof window !== 'undefined') {
         localStorage.setItem('unsulid_admin_token', res.token);
-        document.cookie = `unsulid_admin_token=${res.token}; path=/; max-age=604800; SameSite=Lax`;
+        document.cookie = `unsulid_admin_token=${res.token}; path=/; max-age=31536000; SameSite=Lax`;
         try {
           (window as any).AndroidBridge?.onAdminToken?.(res.token);
         } catch {}
@@ -293,6 +298,25 @@ export const api = {
         method: 'PUT',
         body: JSON.stringify(data),
       }),
+    pinOrder: (id: string) =>
+      request(`/admin/orders/${id}/pin`, {
+        method: 'PUT',
+      }),
+    deleteCancelledOrder: (id: string) =>
+      request(`/admin/orders/${id}`, {
+        method: 'DELETE',
+      }),
+    registerDevice: (data: {
+      deviceId?: string;
+      deviceName?: string;
+      platform?: string;
+      appVersion?: string;
+    }) =>
+      request('/admin/auth/device', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+    getDevices: () => request('/admin/auth/devices'),
     getAuditLogs: () => request('/admin/audit-logs'),
     getLiveAnalytics: () => request('/admin/analytics/live'),
   },

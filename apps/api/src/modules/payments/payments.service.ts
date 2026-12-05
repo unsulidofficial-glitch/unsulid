@@ -27,38 +27,46 @@ export class PaymentsService {
     }
   }
 
+  isRazorpayConfigured(): boolean {
+    const keyId = process.env.RAZORPAY_KEY_ID || '';
+    const keySecret = process.env.RAZORPAY_KEY_SECRET || '';
+    return Boolean(this.razorpayClient && keyId && keySecret && !keyId.includes('placeholder'));
+  }
+
+  getPublicConfig() {
+    const configured = this.isRazorpayConfigured();
+    return {
+      razorpayConfigured: configured,
+      keyId: configured ? process.env.RAZORPAY_KEY_ID : null,
+    };
+  }
+
   async createRazorpayOrder(amountInRupees: number, receipt: string, notes: any = {}) {
     const amountInPaise = Math.round(amountInRupees * 100);
 
-    if (this.razorpayClient) {
-      try {
-        const rzpOrder = await this.razorpayClient.orders.create({
-          amount: amountInPaise,
-          currency: 'INR',
-          receipt,
-          notes,
-        });
-        return {
-          id: rzpOrder.id,
-          amount: rzpOrder.amount,
-          currency: rzpOrder.currency,
-          keyId: process.env.RAZORPAY_KEY_ID,
-        };
-      } catch (error: any) {
-        this.logger.error(`Razorpay API Error: ${error.message}`);
-        throw new BadRequestException(`Payment gateway error: ${error.message}`);
-      }
+    if (!this.razorpayClient) {
+      throw new BadRequestException(
+        'Online Razorpay gateway is not active yet. Please select Cash on Delivery (COD) to place your order.'
+      );
     }
 
-    // High-fidelity sandbox order generation when live keys are pending
-    const simulatedOrderId = 'order_sim_' + crypto.randomBytes(12).toString('hex');
-    return {
-      id: simulatedOrderId,
-      amount: amountInPaise,
-      currency: 'INR',
-      keyId: process.env.RAZORPAY_KEY_ID || 'rzp_test_unsulid_demo',
-      isSandbox: true,
-    };
+    try {
+      const rzpOrder = await this.razorpayClient.orders.create({
+        amount: amountInPaise,
+        currency: 'INR',
+        receipt,
+        notes,
+      });
+      return {
+        id: rzpOrder.id,
+        amount: rzpOrder.amount,
+        currency: rzpOrder.currency,
+        keyId: process.env.RAZORPAY_KEY_ID,
+      };
+    } catch (error: any) {
+      this.logger.error(`Razorpay API Error: ${error.message}`);
+      throw new BadRequestException(`Payment gateway error: ${error.message}`);
+    }
   }
 
   verifyRazorpaySignature(
@@ -66,11 +74,9 @@ export class PaymentsService {
     razorpayPaymentId: string,
     signature: string
   ): boolean {
-    const secret = process.env.RAZORPAY_KEY_SECRET || 'placeholder_secret';
-
-    // Allow sandbox simulated signature
-    if (razorpayOrderId.startsWith('order_sim_') && signature.startsWith('sig_sim_')) {
-      return true;
+    const secret = process.env.RAZORPAY_KEY_SECRET || '';
+    if (!secret || secret.includes('placeholder')) {
+      return false;
     }
 
     try {

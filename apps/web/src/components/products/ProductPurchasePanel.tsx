@@ -62,15 +62,18 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
     if (product.isBundle) {
       addDuetBundle(quantity, false);
     } else {
-      addToCart({
-        slug: product.slug,
-        name: product.name,
-        category: product.category,
-        image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
-        size: selectedSize,
-        quantity,
-        pricePlaceholder: product.pricePlaceholder,
-      });
+      addToCart(
+        {
+          slug: product.slug,
+          name: product.name,
+          category: product.category,
+          image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
+          size: selectedSize,
+          quantity,
+          pricePlaceholder: product.pricePlaceholder,
+        },
+        { openDrawer: false }
+      );
     }
     router.push('/checkout');
   };

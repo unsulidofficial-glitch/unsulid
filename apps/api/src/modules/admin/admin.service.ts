@@ -9,6 +9,7 @@ import { PrismaService } from '@/database/prisma.service';
 import { ShiprocketService } from '@/modules/shipping/shiprocket.service';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
+import { buildShippingLabelsPdf } from './pdf-label.util';
 import {
   AdminLoginDto,
   CreateProductDto,
@@ -44,8 +45,8 @@ export class AdminService {
       throw new UnauthorizedException('Invalid admin email or password');
     }
 
-    const token = 'adm_sess_' + crypto.randomBytes(32).toString('hex');
-    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
+    const token = this.createSignedAdminToken(admin);
+    const expiresAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000); // 1 year persistent session
 
     this.store.sessions.push({
       token,
@@ -75,23 +76,92 @@ export class AdminService {
     };
   }
 
+  private createSignedAdminToken(admin: { id: string; email: string; role: string }): string {
+    const secret =
+      process.env.ADMIN_SESSION_SECRET ||
+      process.env.JWT_SECRET ||
+      process.env.SESSION_SECRET ||
+      'unsulid_admin_persistent_secret_2026';
+    const now = Date.now();
+    const payload = {
+      sub: admin.id,
+      email: admin.email,
+      role: admin.role,
+      iat: now,
+      exp: now + 365 * 24 * 60 * 60 * 1000, // 365 days
+      jti: crypto.randomBytes(8).toString('hex'),
+    };
+    const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+    const sig = crypto.createHmac('sha256', secret).update(encoded).digest('base64url');
+    return `adm_v2_${encoded}.${sig}`;
+  }
+
+  revokeSessionToken(token?: string | null) {
+    if (token) {
+      this.store.revokedAdminTokens.add(token);
+      this.store.sessions = this.store.sessions.filter((s) => s.token !== token);
+    }
+  }
+
+  registerAdminDevice(
+    adminEmail: string,
+    payload: { deviceId?: string; deviceName?: string; platform?: string; appVersion?: string }
+  ) {
+    const cleanId = String(payload?.deviceId || 'unknown').trim().slice(0, 80);
+    const cleanName = String(payload?.deviceName || 'Registered Device').trim().slice(0, 80);
+    const now = new Date();
+    const existing = this.store.adminDevices.find(
+      (d) => d.deviceId === cleanId && d.adminEmail.toLowerCase() === adminEmail.toLowerCase()
+    );
+    if (existing) {
+      existing.deviceName = cleanName;
+      existing.platform = payload?.platform || existing.platform || 'Android APK';
+      if (payload?.appVersion) existing.appVersion = payload.appVersion;
+      existing.lastSeenAt = now;
+    } else {
+      this.store.adminDevices.unshift({
+        deviceId: cleanId,
+        deviceName: cleanName,
+        adminEmail,
+        platform: payload?.platform || 'Android APK',
+        appVersion: payload?.appVersion,
+        lastSeenAt: now,
+        registeredAt: now,
+      });
+    }
+    return {
+      success: true,
+      devices: this.store.adminDevices.filter(
+        (d) => d.adminEmail.toLowerCase() === adminEmail.toLowerCase()
+      ),
+    };
+  }
+
+  getRegisteredDevices(adminEmail: string) {
+    return this.store.adminDevices.filter(
+      (d) => d.adminEmail.toLowerCase() === adminEmail.toLowerCase()
+    );
+  }
+
   // 11A. Admin Dashboard Overview Stats
   getDashboardStats() {
     const orders = this.store.orders;
-    const totalOrders = orders.length;
 
-    // Filter confirmed/paid or active orders for revenue
-    const revenueOrders = orders.filter((o) => o.orderStatus !== 'CANCELLED');
+    // Exclude CANCELLED and unpaid abandoned PAYMENT_PENDING/FAILED orders from revenue & active counts
+    const revenueOrders = orders.filter(
+      (o) => !['CANCELLED', 'PAYMENT_PENDING', 'FAILED'].includes(o.orderStatus)
+    );
+    const totalOrders = revenueOrders.length;
     const totalSales = revenueOrders.reduce((acc, o) => acc + o.grandTotal, 0);
 
     const pendingOrders = orders.filter((o) =>
-      ['PENDING', 'PAYMENT_PENDING', 'CONFIRMED', 'PROCESSING'].includes(o.orderStatus)
+      ['PENDING', 'CONFIRMED', 'PROCESSING', 'PACKED'].includes(o.orderStatus)
     ).length;
 
     const deliveredOrders = orders.filter((o) => o.orderStatus === 'DELIVERED').length;
     const cancelledOrders = orders.filter((o) => o.orderStatus === 'CANCELLED').length;
-    const prepaidOrders = orders.filter((o) => o.paymentMethod === 'PREPAID').length;
-    const codOrders = orders.filter((o) => o.paymentMethod === 'COD').length;
+    const prepaidOrders = revenueOrders.filter((o) => o.paymentMethod === 'PREPAID').length;
+    const codOrders = revenueOrders.filter((o) => o.paymentMethod === 'COD').length;
 
     // Bestseller calculations
     const productStats: Record<string, { name: string; unitsSold: number; revenue: number }> = {};
@@ -110,9 +180,28 @@ export class AdminService {
     }
 
     const bestSellers = Object.values(productStats).sort((a, b) => b.unitsSold - a.unitsSold);
-    const lowStockProducts = this.store.products.filter((p) => p.stock <= 20);
 
-    const recentOrders = orders.slice(0, 10).map((o) => this.store.formatOrderAlert(o));
+    // Low stock rule: <= 30% remaining stock (or <= 20 units) triggers emergency alert
+    const lowStockProducts = this.store.products
+      .map((p) => {
+        const baseline = Math.max(p.initialStock || 100, p.stock || 1);
+        const remainingPercent = Math.round((p.stock / baseline) * 100);
+        return {
+          id: p.id,
+          name: p.name,
+          slug: p.slug,
+          stock: p.stock,
+          initialStock: baseline,
+          remainingPercent,
+          isThirtyPercentLow: remainingPercent <= 30,
+        };
+      })
+      .filter((p) => p.isThirtyPercentLow || p.stock <= 20);
+
+    const recentOrders = orders
+      .filter((o) => o.orderStatus !== 'PAYMENT_PENDING' && o.orderStatus !== 'FAILED')
+      .slice(0, 10)
+      .map((o) => this.store.formatOrderAlert(o));
 
     return {
       totalOrders,
@@ -123,12 +212,7 @@ export class AdminService {
       prepaidOrders,
       codOrders,
       bestSellers,
-      lowStockProducts: lowStockProducts.map((p) => ({
-        id: p.id,
-        name: p.name,
-        slug: p.slug,
-        stock: p.stock,
-      })),
+      lowStockProducts,
       recentOrders,
     };
   }
@@ -161,7 +245,12 @@ export class AdminService {
     product.sellingPrice = dto.sellingPrice;
     if (dto.mrp !== undefined) product.mrp = dto.mrp;
     if (dto.discountPrice !== undefined) product.discountPrice = dto.discountPrice;
-    if (dto.stock !== undefined) product.stock = dto.stock;
+    if (dto.stock !== undefined) {
+      product.stock = dto.stock;
+      if (dto.stock > (product.initialStock || 0)) {
+        product.initialStock = dto.stock;
+      }
+    }
     if (dto.description !== undefined) product.description = dto.description;
     if (dto.status !== undefined) product.status = dto.status;
     product.updatedAt = new Date();
@@ -235,6 +324,7 @@ export class AdminService {
       bottleSize: dto.bottleSize || '50ml Eau de Parfum',
       isPurchasable: (dto.status || 'ACTIVE') === 'ACTIVE',
       stock: dto.stock !== undefined ? dto.stock : 100,
+      initialStock: dto.stock !== undefined ? dto.stock : 100,
       images,
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -534,7 +624,9 @@ export class AdminService {
     paymentMethod?: string;
     search?: string;
   } = {}) {
-    let orders = this.store.orders;
+    let orders = this.store.orders.filter(
+      (o) => o.orderStatus !== 'PAYMENT_PENDING' && o.orderStatus !== 'FAILED'
+    );
 
     if (filters.status) {
       orders = orders.filter((o) => o.orderStatus === filters.status);
@@ -555,7 +647,75 @@ export class AdminService {
       );
     }
 
-    return orders;
+    return [...orders].sort((a, b) => {
+      const pinDiff = Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned));
+      if (pinDiff !== 0) return pinDiff;
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+  }
+
+  togglePinOrder(adminEmail: string, orderId: string) {
+    const order = this.store.orders.find((o) => o.id === orderId || o.orderNumber === orderId);
+    if (!order) throw new NotFoundException('Order not found');
+
+    order.isPinned = !order.isPinned;
+    order.updatedAt = new Date();
+
+    this.store.logAdminAction(
+      adminEmail,
+      order.isPinned ? 'PIN_ORDER' : 'UNPIN_ORDER',
+      'Order',
+      order.id,
+      null,
+      { isPinned: order.isPinned }
+    );
+
+    return {
+      success: true,
+      message: `Order ${order.orderNumber} ${order.isPinned ? 'pinned to top' : 'unpinned'}`,
+      isPinned: order.isPinned,
+    };
+  }
+
+  async deleteCancelledOrder(adminEmail: string, orderId: string) {
+    const idx = this.store.orders.findIndex((o) => o.id === orderId || o.orderNumber === orderId);
+    if (idx === -1) throw new NotFoundException('Order not found');
+
+    const order = this.store.orders[idx];
+    if (order.orderStatus !== 'CANCELLED') {
+      throw new BadRequestException('Only CANCELLED orders can be permanently removed');
+    }
+
+    this.store.orders.splice(idx, 1);
+
+    if (this.prisma.isConnected) {
+      await this.prisma.couponUsage.deleteMany({ where: { orderId: order.id } }).catch(() => {});
+      await this.prisma.order.delete({ where: { id: order.id } }).catch(() => {});
+    }
+
+    this.store.logAdminAction(
+      adminEmail,
+      'REMOVE_CANCELLED_ORDER',
+      'Order',
+      order.id,
+      { orderNumber: order.orderNumber },
+      null
+    );
+
+    return {
+      success: true,
+      message: `Order #${String(order.orderNumber).replace(/^#/, '')} permanently removed from data center.`,
+    };
+  }
+
+  exportConfirmedLabelsPdf(orderId?: string): Buffer {
+    if (orderId) {
+      const target = this.store.orders.find((o) => o.id === orderId || o.orderNumber === orderId);
+      if (!target) throw new NotFoundException('Order not found');
+      return buildShippingLabelsPdf([target]);
+    }
+    const confirmedOrders = this.store.orders.filter((o) => o.orderStatus === 'CONFIRMED');
+    return buildShippingLabelsPdf(confirmedOrders);
   }
 
   updateOrderStatus(adminEmail: string, orderId: string, dto: UpdateOrderStatusDto) {

@@ -152,7 +152,8 @@ export class OrdersService {
       id: orderId,
       orderNumber,
       userId,
-      orderStatus: dto.paymentMethod === 'COD' ? 'CONFIRMED' : 'PAYMENT_PENDING',
+      // Both COD and verified Prepaid start in PENDING so a store partner explicitly taps Confirm
+      orderStatus: dto.paymentMethod === 'COD' ? 'PENDING' : 'PAYMENT_PENDING',
       paymentStatus: 'PENDING',
       paymentMethod: dto.paymentMethod,
       customerSnapshot: {
@@ -254,11 +255,12 @@ export class OrdersService {
       await this.cartService['couponsService'].recordUsage(dto.couponCode);
     }
 
-    // Clear customer cart
-    await this.cartService.clearCart(userId);
-
-    // Emit instant real-time order event for SSE listeners (Android APK & Admin Portal)
-    this.store.emitNewOrder(order);
+    // Clear customer cart only immediately for COD (Prepaid clears after payment verification)
+    if (dto.paymentMethod === 'COD') {
+      await this.cartService.clearCart(userId);
+      // Emit real-time buyer order event ONLY once a genuine order is placed
+      this.store.emitNewOrder(order);
+    }
 
     this.logger.log(
       `🎉 Created Order ${orderNumber} for ₹${order.grandTotal} (${dto.paymentMethod})`
@@ -371,6 +373,35 @@ export class OrdersService {
       message: `Order ${order.orderNumber} has been successfully cancelled`,
       orderStatus: order.orderStatus,
     };
+  }
+
+  async abandonUnpaidOrder(userId: string, orderIdOrNumber: string) {
+    const idx = this.store.orders.findIndex(
+      (o) =>
+        (o.id === orderIdOrNumber || o.orderNumber === orderIdOrNumber) &&
+        o.userId === userId &&
+        o.orderStatus === 'PAYMENT_PENDING'
+    );
+    if (idx === -1) {
+      return { success: true };
+    }
+
+    const order = this.store.orders[idx];
+    this.store.orders.splice(idx, 1);
+
+    for (const item of order.items) {
+      const product = this.store.products.find((p) => p.id === item.productId);
+      if (product) {
+        product.stock += item.quantity;
+      }
+    }
+
+    if (this.prisma.isConnected) {
+      await this.prisma.order.delete({ where: { id: order.id } }).catch(() => {});
+    }
+
+    this.logger.log(`Unpaid Razorpay attempt ${order.orderNumber} dismissed and stock restored.`);
+    return { success: true };
   }
 }
 

@@ -50,15 +50,18 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
     if (product.isBundle) {
       addDuetBundle(1, false);
     } else {
-      addToCart({
-        slug: product.slug,
-        name: product.name,
-        category: product.category,
-        image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
-        size: product.availableSizes[0] || '50 ml Eau de Parfum',
-        quantity: 1,
-        pricePlaceholder: product.pricePlaceholder,
-      });
+      addToCart(
+        {
+          slug: product.slug,
+          name: product.name,
+          category: product.category,
+          image: product.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg',
+          size: product.availableSizes[0] || '50 ml Eau de Parfum',
+          quantity: 1,
+          pricePlaceholder: product.pricePlaceholder,
+        },
+        { openDrawer: false }
+      );
     }
     router.push('/checkout');
   };

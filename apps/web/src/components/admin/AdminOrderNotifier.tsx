@@ -11,9 +11,54 @@ interface LiveOrderAlert {
   customerName: string;
   city?: string;
   state?: string;
+  orderStatus?: string;
   paymentMethod?: string;
   itemsSummary?: string;
   grandTotal: number;
+}
+
+interface LowStockAlertItem {
+  id: string;
+  name: string;
+  stock: number;
+  initialStock?: number;
+  remainingPercent?: number;
+  isThirtyPercentLow?: boolean;
+}
+
+export function playLongStockAlertSound() {
+  if (typeof window === 'undefined') return;
+  const bridge = (window as any).AndroidBridge;
+  if (bridge?.playStockAlert) {
+    try {
+      bridge.playStockAlert();
+      return;
+    } catch {}
+  }
+
+  try {
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    // Play a sustained 4-bar urgent alert melody (~3.8s long)
+    const notes = [880, 1174.66, 880, 1318.51, 880, 1174.66, 1567.98];
+    notes.forEach((freq, i) => {
+      const start = now + i * 0.45;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(0.18, start + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.4);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.42);
+    });
+    setTimeout(() => ctx.close().catch(() => {}), 4200);
+  } catch {}
 }
 
 const CASCADE_STAGGER_MS = 320;
@@ -102,8 +147,10 @@ export const AdminOrderNotifier: React.FC = () => {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [streamConnected, setStreamConnected] = useState(false);
   const [newOrderBanner, setNewOrderBanner] = useState<LiveOrderAlert | null>(null);
+  const [lowStockBanner, setLowStockBanner] = useState<LowStockAlertItem | null>(null);
 
   const seenIdsRef = useRef<Set<string>>(new Set());
+  const seenLowStockIdsRef = useRef<Set<string>>(new Set());
   const initializedRef = useRef(false);
   const soundEnabledRef = useRef(soundEnabled);
 
@@ -127,7 +174,15 @@ export const AdminOrderNotifier: React.FC = () => {
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
     const triggerCascade = (incoming: LiveOrderAlert[]) => {
-      const unseen = incoming.filter((o) => o?.id && !seenIdsRef.current.has(o.id));
+      // Only notify for genuine buyer orders (exclude unpaid/abandoned/cancelled)
+      const unseen = incoming.filter(
+        (o) =>
+          o?.id &&
+          !seenIdsRef.current.has(o.id) &&
+          o.orderStatus !== 'PAYMENT_PENDING' &&
+          o.orderStatus !== 'FAILED' &&
+          o.orderStatus !== 'CANCELLED'
+      );
       if (unseen.length === 0) return;
 
       unseen.forEach((o) => seenIdsRef.current.add(o.id));
@@ -164,6 +219,23 @@ export const AdminOrderNotifier: React.FC = () => {
         .getStats()
         .then((res) => {
           if (!active || !res?.stats) return;
+          const lowItems: LowStockAlertItem[] = (res.stats.lowStockProducts || []).filter(
+            (p: LowStockAlertItem) => p.isThirtyPercentLow
+          );
+          if (lowItems.length > 0) {
+            setLowStockBanner(lowItems[0]);
+            const newlyCrossed = lowItems.filter((p) => !seenLowStockIdsRef.current.has(p.id));
+            if (newlyCrossed.length > 0) {
+              newlyCrossed.forEach((p) => seenLowStockIdsRef.current.add(p.id));
+              if (soundEnabledRef.current && !(window as any).AndroidBridge) {
+                playLongStockAlertSound();
+              }
+            }
+          } else {
+            setLowStockBanner(null);
+            seenLowStockIdsRef.current.clear();
+          }
+
           const recent: LiveOrderAlert[] = res.stats.recentOrders || [];
           if (!initializedRef.current) {
             recent.forEach((o) => o?.id && seenIdsRef.current.add(o.id));
@@ -285,6 +357,27 @@ export const AdminOrderNotifier: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Emergency <=30% Stock Alert Banner */}
+      {lowStockBanner && (
+        <div className="mb-5 p-3.5 rounded-md bg-black border border-[#f20b18] border-l-4 border-l-[#f20b18] flex items-center justify-between gap-3">
+          <div className="text-xs font-sans">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#f20b18] font-bold block">
+              LOW STOCK ALERT (≤ 30% LEFT)
+            </span>
+            <span className="text-white font-semibold">{lowStockBanner.name}</span>{' '}
+            <span className="text-white/75 font-mono">
+              — only {lowStockBanner.stock} units ({lowStockBanner.remainingPercent ?? 30}%) remaining!
+            </span>
+          </div>
+          <Link
+            href="/admin/products"
+            className="px-3 py-1.5 rounded bg-[#f20b18] text-white text-[11px] font-mono font-bold whitespace-nowrap"
+          >
+            Restock →
+          </Link>
+        </div>
+      )}
 
       {/* Floating Vercel New Order Alert Frame */}
       {newOrderBanner && (

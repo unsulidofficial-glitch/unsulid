@@ -17,6 +17,7 @@ import {
   X,
   FileText,
   Bell,
+  UserCheck,
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import AdminOrderNotifier from '@/components/admin/AdminOrderNotifier';
@@ -47,6 +48,16 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
       return;
     }
 
+    if (typeof window !== 'undefined' && !localStorage.getItem('unsulid_admin_token')) {
+      try {
+        const apkToken = (window as any).AndroidBridge?.getSavedAdminToken?.();
+        if (apkToken && typeof apkToken === 'string' && apkToken.trim()) {
+          localStorage.setItem('unsulid_admin_token', apkToken.trim());
+          document.cookie = `unsulid_admin_token=${apkToken.trim()}; path=/; max-age=31536000; SameSite=Lax`;
+        }
+      } catch {}
+    }
+
     const hasLocalToken =
       typeof window !== 'undefined' &&
       (Boolean(localStorage.getItem('unsulid_admin_token')) ||
@@ -63,6 +74,30 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
         if (res?.admin) {
           setAdmin(res.admin);
           setLoading(false);
+          if (typeof window !== 'undefined') {
+            try {
+              const bridge = (window as any).AndroidBridge;
+              if (bridge?.getDeviceInfo) {
+                const info = JSON.parse(bridge.getDeviceInfo());
+                api.admin
+                  .registerDevice({
+                    deviceId: info?.deviceId,
+                    deviceName: info?.deviceName,
+                    platform: info?.platform || 'Android APK',
+                    appVersion: info?.appVersion,
+                  })
+                  .catch(() => {});
+              } else {
+                api.admin
+                  .registerDevice({
+                    deviceId: 'web-' + (navigator.userAgent || '').slice(0, 32),
+                    deviceName: 'Web Browser Session',
+                    platform: 'Web Browser',
+                  })
+                  .catch(() => {});
+              }
+            } catch {}
+          }
         } else {
           throw new Error('Unauthorized');
         }
@@ -114,6 +149,7 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
     { label: 'Order Management', href: '/admin/orders', icon: ShoppingBag },
     { label: 'Customers', href: '/admin/customers', icon: Users },
     { label: 'Notifications', href: '/admin/notifications', icon: Bell },
+    { label: 'Account', href: '/admin/account', icon: UserCheck },
     { label: 'Store Settings', href: '/admin/settings', icon: Settings },
     { label: 'Audit Trail', href: '/admin/audit-logs', icon: FileText },
   ];

@@ -8,9 +8,49 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { DbStoreService } from '@/database/db-store.service';
+import * as crypto from 'crypto';
 
 export const ROLES_KEY = 'roles';
 export const Roles = (...roles: string[]) => SetMetadata(ROLES_KEY, roles);
+
+function getAdminSigningSecret(): string {
+  return (
+    process.env.ADMIN_SESSION_SECRET ||
+    process.env.JWT_SECRET ||
+    process.env.SESSION_SECRET ||
+    'unsulid_admin_persistent_secret_2026'
+  );
+}
+
+export function verifySignedAdminToken(token: string): { sub: string; email: string; exp: number } | null {
+  if (!token || !token.startsWith('adm_v2_')) return null;
+  const raw = token.slice('adm_v2_'.length);
+  const dotIdx = raw.indexOf('.');
+  if (dotIdx <= 0) return null;
+  const payloadB64 = raw.slice(0, dotIdx);
+  const sigB64 = raw.slice(dotIdx + 1);
+  if (!payloadB64 || !sigB64) return null;
+
+  const expectedSig = crypto
+    .createHmac('sha256', getAdminSigningSecret())
+    .update(payloadB64)
+    .digest('base64url');
+
+  try {
+    const a = Buffer.from(sigB64);
+    const b = Buffer.from(expectedSig);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      return null;
+    }
+    const payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
+    if (!payload?.sub || !payload?.exp || Date.now() > Number(payload.exp)) {
+      return null;
+    }
+    return payload;
+  } catch {
+    return null;
+  }
+}
 
 @Injectable()
 export class AdminGuard implements CanActivate {
@@ -27,13 +67,29 @@ export class AdminGuard implements CanActivate {
       throw new UnauthorizedException('Admin authentication required');
     }
 
-    // Verify session
-    const session = this.store.sessions.find((s) => s.token === token);
-    if (!session) {
+    if (this.store.revokedAdminTokens.has(token)) {
+      throw new UnauthorizedException('Admin session revoked or logged out');
+    }
+
+    // Verify either signed persistent HMAC token or in-memory session
+    let userId: string | null = null;
+    const signedPayload = verifySignedAdminToken(token);
+    if (signedPayload) {
+      userId = signedPayload.sub;
+    } else {
+      const session = this.store.sessions.find(
+        (s) => s.token === token && s.expiresAt.getTime() > Date.now()
+      );
+      if (session) {
+        userId = session.userId;
+      }
+    }
+
+    if (!userId) {
       throw new UnauthorizedException('Invalid or expired admin session');
     }
 
-    const admin = this.store.adminUsers.find((a) => a.id === session.userId && a.isActive);
+    const admin = this.store.adminUsers.find((a) => a.id === userId && a.isActive);
     if (!admin) {
       throw new UnauthorizedException('Admin user not found or deactivated');
     }

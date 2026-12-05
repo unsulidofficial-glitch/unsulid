@@ -1,5 +1,6 @@
 import {
   Controller,
+  Get,
   Post,
   Body,
   Headers,
@@ -44,6 +45,14 @@ export class PaymentsController {
     private readonly shiprocketService: ShiprocketService
   ) {}
 
+  @Get('config')
+  getPaymentConfig() {
+    return {
+      success: true,
+      ...this.paymentsService.getPublicConfig(),
+    };
+  }
+
   @Post('razorpay/verify')
   @UseGuards(AuthGuard)
   async verifyPayment(@Req() req: any, @Body() dto: VerifyPaymentDto) {
@@ -71,9 +80,9 @@ export class PaymentsController {
       throw new BadRequestException('Invalid Razorpay signature. Verification failed.');
     }
 
-    // Update order status
+    // Update order status — paid, awaiting store partner Confirm action (PENDING)
     order.paymentStatus = 'PAID';
-    order.orderStatus = 'CONFIRMED';
+    order.orderStatus = 'PENDING';
     order.razorpayPaymentId = dto.razorpayPaymentId;
     order.updatedAt = new Date();
 
@@ -89,12 +98,15 @@ export class PaymentsController {
           where: { id: order.id },
           data: {
             paymentStatus: 'PAID',
-            orderStatus: 'CONFIRMED',
+            orderStatus: 'PENDING',
             razorpayPaymentId: dto.razorpayPaymentId,
           },
         })
         .catch(() => {});
     }
+
+    // Emit instant buyer order alert AFTER real Razorpay payment succeeds
+    this.store.emitNewOrder(order);
 
     this.logger.log(
       `✅ Razorpay payment confirmed for order ${order.orderNumber} (Payment ID: ${dto.razorpayPaymentId})`

@@ -68,4 +68,10 @@ export class OrdersController {
   ) {
     return this.ordersService.cancelOrder(req.user.id, id, dto.reason);
   }
+
+  @Post(':id/abandon')
+  @UseGuards(AuthGuard)
+  async abandonUnpaidOrder(@Req() req: any, @Param('id') id: string) {
+    return this.ordersService.abandonUnpaidOrder(req.user.id, id);
+  }
 }

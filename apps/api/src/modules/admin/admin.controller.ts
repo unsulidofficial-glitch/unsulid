@@ -59,9 +59,34 @@ export class AdminController {
   @Post('auth/logout')
   @UseGuards(AdminGuard)
   @HttpCode(HttpStatus.OK)
-  async logout(@Res({ passthrough: true }) res: Response) {
+  async logout(@Req() req: any, @Res({ passthrough: true }) res: Response) {
+    const authHeader = req.headers?.['authorization'];
+    const token =
+      req.cookies?.unsulid_admin_token ||
+      (authHeader && authHeader.startsWith('Bearer ') ? authHeader.substring(7) : null) ||
+      req.headers?.['x-admin-token'];
+    this.adminService.revokeSessionToken(token);
     res.clearCookie('unsulid_admin_token', { path: '/' });
     return { success: true, message: 'Admin logged out successfully' };
+  }
+
+  @Post('auth/device')
+  @UseGuards(AdminGuard)
+  @HttpCode(HttpStatus.OK)
+  registerDevice(
+    @Req() req: any,
+    @Body() body: { deviceId?: string; deviceName?: string; platform?: string; appVersion?: string }
+  ) {
+    return this.adminService.registerAdminDevice(req.admin.email, body || {});
+  }
+
+  @Get('auth/devices')
+  @UseGuards(AdminGuard)
+  getRegisteredDevices(@Req() req: any) {
+    return {
+      success: true,
+      devices: this.adminService.getRegisteredDevices(req.admin.email),
+    };
   }
 
   @Get('auth/me')
@@ -245,6 +270,38 @@ export class AdminController {
     @Body() dto: UpdateOrderStatusDto
   ) {
     return this.adminService.updateOrderStatus(req.admin.email, id, dto);
+  }
+
+  @Put('orders/:id/pin')
+  @UseGuards(AdminGuard)
+  @Roles('SUPER_ADMIN', 'ADMIN', 'ORDER_MANAGER')
+  togglePinOrder(@Req() req: any, @Param('id') id: string) {
+    return this.adminService.togglePinOrder(req.admin.email, id);
+  }
+
+  @Delete('orders/:id')
+  @UseGuards(AdminGuard)
+  @Roles('SUPER_ADMIN', 'ADMIN', 'ORDER_MANAGER')
+  deleteCancelledOrder(@Req() req: any, @Param('id') id: string) {
+    return this.adminService.deleteCancelledOrder(req.admin.email, id);
+  }
+
+  @Get('orders/:id/label/pdf')
+  @UseGuards(AdminGuard)
+  exportSingleOrderLabelPdf(@Param('id') id: string, @Res() res: Response) {
+    const pdfBuffer = this.adminService.exportConfirmedLabelsPdf(id);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="unsulid-label-${id}.pdf"`);
+    return res.status(200).send(pdfBuffer);
+  }
+
+  @Get('reports/labels/pdf')
+  @UseGuards(AdminGuard)
+  exportConfirmedLabelsPdf(@Res() res: Response) {
+    const pdfBuffer = this.adminService.exportConfirmedLabelsPdf();
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="unsulid-confirmed-labels.pdf"');
+    return res.status(200).send(pdfBuffer);
   }
 
   @Get('reports/orders/export')

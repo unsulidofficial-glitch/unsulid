@@ -128,6 +128,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               setAuthSuccess('Signed in with Google successfully.');
               setAuthError(null);
             }
+            if (typeof window !== 'undefined') {
+              try {
+                const pendingRedirect = localStorage.getItem('unsulid_post_login_redirect');
+                if (pendingRedirect && pendingRedirect.startsWith('/')) {
+                  localStorage.removeItem('unsulid_post_login_redirect');
+                  if (
+                    window.location.pathname !== pendingRedirect &&
+                    (hasAuthSuccessParam || pendingRedirect === '/checkout')
+                  ) {
+                    router.replace(pendingRedirect);
+                  }
+                }
+              } catch {}
+            }
           } else {
             setUser(null);
             if (hasAuthSuccessParam && !hasAuthErrorParam) {
@@ -198,6 +212,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           ? window.location.pathname
           : '/account');
       if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem('unsulid_post_login_redirect', target);
+        } catch {}
         const startUrl = new URL(oauthStartBase, window.location.origin);
         startUrl.searchParams.set('redirect', target);
         window.location.href = startUrl.toString();

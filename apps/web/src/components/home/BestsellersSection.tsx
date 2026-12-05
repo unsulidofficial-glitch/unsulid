@@ -74,7 +74,7 @@ export interface BestsellersSectionProps {
 }
 
 export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ className }) => {
-  const { addToCart, addDuetBundle } = useCart();
+  const { addToCart, addDuetBundle, closeCartDrawer } = useCart();
   const router = useRouter();
   const [addedSlug, setAddedSlug] = useState<string | null>(null);
 
@@ -100,18 +100,22 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
   };
 
   const handleBuyNow = (product: BestsellerProduct) => {
+    closeCartDrawer();
     if (product.isBundle) {
       addDuetBundle(1, false);
     } else {
-      addToCart({
-        slug: product.slug,
-        name: product.name,
-        category: product.subtitle,
-        image: product.image,
-        size: '50 ml Eau de Parfum',
-        quantity: 1,
-        pricePlaceholder: `₹${product.price.toLocaleString('en-IN')}`,
-      });
+      addToCart(
+        {
+          slug: product.slug,
+          name: product.name,
+          category: product.subtitle,
+          image: product.image,
+          size: '50 ml Eau de Parfum',
+          quantity: 1,
+          pricePlaceholder: `₹${product.price.toLocaleString('en-IN')}`,
+        },
+        { openDrawer: false }
+      );
     }
     router.push('/checkout');
   };
