@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/data/products';
+import { journalArticles } from '@/data/journal';
 import { getLiveCatalog } from '@/lib/catalog';
 
 export const revalidate = 3600;
@@ -17,10 +18,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/collections/unisex`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/collections/new`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/journal`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/journal/edp-eau-de-parfum-guide-india`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${SITE_URL}/journal/high-class-vs-black-day-to-night`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${SITE_URL}/journal/how-to-apply-and-store-perfume-india`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${SITE_URL}/journal/luxury-perfume-gifting-india`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
+    ...journalArticles.map((article) => ({
+      url: `${SITE_URL}/journal/${article.slug}`,
+      lastModified: new Date(article.updatedAt || now),
+      changeFrequency: 'monthly' as const,
+      priority: 0.75,
+    })),
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.65 },
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/shipping`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },

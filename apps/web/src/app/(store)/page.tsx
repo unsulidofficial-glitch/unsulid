@@ -8,6 +8,7 @@ import OlfactoryArchitectureSection from '@/components/home/OlfactoryArchitectur
 import ShopByOccasion from '@/components/home/ShopByOccasion';
 import BrandStorySection from '@/components/home/BrandStorySection';
 import ComingSoonSection from '@/components/home/ComingSoonSection';
+import HomeFAQSection, { homeFaqs } from '@/components/home/HomeFAQSection';
 import NewsletterSection from '@/components/home/NewsletterSection';
 import JsonLd from '@/components/seo/JsonLd';
 import { BRAND_NAME, SITE_URL } from '@/data/products';
@@ -16,18 +17,20 @@ import { getLiveCatalog } from '@/lib/catalog';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: `${BRAND_NAME} | Luxury Eau de Parfum India (HIGH CLASS & BLACK)`,
+  title: {
+    absolute: 'UNSULID® Official Website | Luxury Perfumes & Extrait de Parfum India',
+  },
   description:
-    'Shop UNSULID HIGH CLASS (50 ml EDP, ₹1,499), BLACK (50 ml EDP, ₹1,699), and The Inaugural Duet (2 bottles, ₹2,599) with Pan-India express shipping.',
+    "Discover UNSULID – India's luxury fragrance house. Explore premium Extrait de Parfum fragrances crafted for timeless elegance. Experience the art of luxury.",
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: `${BRAND_NAME} | Luxury Eau de Parfum India`,
+    title: 'UNSULID® Official Website | Luxury Perfumes & Extrait de Parfum India',
     description:
-      'Discover UNSULID HIGH CLASS (₹1,499), BLACK (₹1,699), and The Inaugural Duet (₹2,599 for 2 bottles) — modern Eau de Parfum expressions shipped across India.',
+      "Discover UNSULID – India's luxury fragrance house. Explore HIGH CLASS (₹1,499), BLACK (₹1,699), and The Inaugural Duet (₹2,599 for 2 bottles).",
     url: SITE_URL,
-    siteName: BRAND_NAME,
+    siteName: 'UNSULID',
     locale: 'en_IN',
     type: 'website',
     images: [
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/banners/hero-quiet-luxury.jpg`,
         width: 1200,
         height: 675,
-        alt: 'UNSULID HIGH CLASS and BLACK 50ml Eau de Parfum collection',
+        alt: 'UNSULID Luxury Perfumes — HIGH CLASS and BLACK 50ml bottles',
       },
     ],
   },
@@ -50,10 +53,23 @@ export default async function HomePage() {
       {
         '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
-        name: BRAND_NAME,
-        alternateName: ['UNSULID', 'UNSULID Fine Fragrances'],
-        url: SITE_URL,
-        logo: `${SITE_URL}/icon.png`,
+        name: 'UNSULID',
+        legalName: 'UNSULID',
+        alternateName: [
+          'UNSULID HIGH CLASS',
+          'UNSULID Perfumes',
+          'UNSULID Luxury Fragrances',
+          'UNSULID Fine Fragrances',
+        ],
+        description:
+          'UNSULID is an Indian luxury perfume brand offering direct-to-consumer Eau de Parfum creations including HIGH CLASS and BLACK.',
+        url: `${SITE_URL}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/icon.png`,
+          width: 192,
+          height: 192,
+        },
         email: 'concierge@unsulid.com',
         areaServed: {
           '@type': 'Country',
@@ -69,8 +85,9 @@ export default async function HomePage() {
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: BRAND_NAME,
+        url: `${SITE_URL}/`,
+        name: 'UNSULID',
+        alternateName: ['UNSULID Perfumes', 'UNSULID Luxury Fragrances', 'UNSULID HIGH CLASS'],
         inLanguage: 'en-IN',
         publisher: {
           '@id': `${SITE_URL}/#organization`,
@@ -118,6 +135,18 @@ export default async function HomePage() {
           },
         })),
       },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}/#faq`,
+        mainEntity: homeFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
     ],
   };
 
@@ -132,6 +161,7 @@ export default async function HomePage() {
       <CollectionsSection />
       <BrandStorySection />
       <ComingSoonSection />
+      <HomeFAQSection />
       <NewsletterSection />
     </>
   );

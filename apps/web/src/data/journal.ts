@@ -240,6 +240,101 @@ export const journalArticles: JournalArticle[] = [
       { label: 'Contact Concierge for Bulk Gifting', href: '/contact' },
     ],
   },
+  {
+    slug: 'discover-unsulid-luxury-fragrance-india',
+    title: 'Discover UNSULID – The Art of Luxury Fragrance in India',
+    seoTitle: 'Discover UNSULID Official | Luxury Perfume Brand in India',
+    description:
+      'Meet UNSULID (UNSULID HIGH CLASS), an Indian direct-to-consumer luxury fragrance house crafting modern Eau de Parfum expressions—HIGH CLASS (₹1,499) and BLACK (₹1,699).',
+    category: 'Brand House',
+    readTime: '4 min read',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-08',
+    heroImage: '/images/banners/hero-quiet-luxury.jpg',
+    heroAlt: 'UNSULID official luxury perfume bottles — HIGH CLASS and BLACK 50ml',
+    quickAnswer:
+      'UNSULID is an Indian luxury perfume brand operating its official storefront at https://unsulid.com. Rather than launching dozens of generic SKUs, UNSULID debuts with two distinct 50 ml Eau de Parfum creations—HIGH CLASS (₹1,499) for daytime refinement and BLACK (₹1,699) for bold evenings—available individually or together in The Inaugural Duet (₹2,599).',
+    sections: [
+      {
+        heading: 'Why UNSULID Was Created',
+        paragraphs: [
+          'Luxury fragrance shoppers in India often face a wide gap between mass-market body sprays and heavily marked-up imported designer bottles. UNSULID was established to deliver intentional, architectural luxury perfumery direct-to-consumer without retail middlemen.',
+          'Every active UNSULID release is shipped directly from Surat, Gujarat across India with transparent INR pricing, protective packaging, and dedicated concierge support at concierge@unsulid.com.',
+        ],
+      },
+      {
+        heading: 'The Inaugural Collection: HIGH CLASS, BLACK & The Duet',
+        paragraphs: [
+          'UNSULID begins with a deliberate day-to-night pairing rather than an overwhelming catalog. HIGH CLASS (50 ml EDP, ₹1,499) is crafted for office hours, campus, and daytime meetings, while BLACK (50 ml EDP, ₹1,699) brings deeper evening presence for celebrations and nightlife.',
+          'For shoppers who want complete day-to-night coverage, The Inaugural Duet combines both full-size 50 ml bottles for ₹2,599—saving ₹599 compared to purchasing each bottle separately.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the official website for UNSULID perfumes?',
+        answer:
+          'The official website for UNSULID is https://unsulid.com, where customers in India can order HIGH CLASS, BLACK, and The Inaugural Duet directly.',
+      },
+      {
+        question: 'Where does UNSULID dispatch orders from?',
+        answer:
+          'All UNSULID orders are dispatched directly from Surat, Gujarat with pan-India delivery and free shipping on orders above ₹999.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Shop UNSULID HIGH CLASS (₹1,499)', href: '/product/high-class' },
+      { label: 'Shop UNSULID BLACK (₹1,699)', href: '/product/black' },
+      { label: 'Read Our Brand Story', href: '/about' },
+    ],
+  },
+  {
+    slug: 'what-makes-extrait-de-parfum-special',
+    title: 'What Makes Extrait de Parfum & Eau de Parfum Special in Fine Perfumery?',
+    seoTitle: 'Extrait de Parfum vs Eau de Parfum Explained | UNSULID India',
+    description:
+      'Learn how fine fragrance concentrations—from Eau de Toilette to Eau de Parfum and Extrait de Parfum—differ in character, wear, and value for Indian buyers.',
+    category: 'Perfume Craft',
+    readTime: '4 min read',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-08',
+    heroImage: '/images/products/inaugural-duet.jpg',
+    heroAlt: 'UNSULID luxury perfume flacons displayed side by side',
+    quickAnswer:
+      'Fine perfumery categorizes fragrances by aromatic concentration and balance—such as Eau de Toilette (lighter, breezy), Eau de Parfum (versatile depth for day and night), and Extrait de Parfum (the richest, most concentrated format). UNSULID’s active inaugural bottles—HIGH CLASS (₹1,499) and BLACK (₹1,699)—are formulated as 50 ml Eau de Parfum editions for balanced all-day Indian wear.',
+    sections: [
+      {
+        heading: 'Comparing Fragrance Formats Without the Jargon',
+        paragraphs: [
+          'When shopping for luxury perfumes online, buyers frequently encounter labels such as EDT, EDP, and Extrait de Parfum. While higher concentration generally offers fuller depth, wearer comfort in warm or humid Indian weather depends just as much on composition balance and occasion.',
+          'Eau de Parfum (EDP) remains the most versatile fine-fragrance format for daily workwear and evening events alike, whereas Extrait de Parfum emphasizes close, rich skin presence.',
+        ],
+      },
+      {
+        heading: 'How UNSULID Approaches Fine Fragrance Craft',
+        paragraphs: [
+          'At UNSULID, our active debut editions—HIGH CLASS (50 ml EDP) and BLACK (50 ml EDP)—are transparently labeled with bottle size and pricing in INR. Upcoming reserve concepts under The Private Vault remain in development and will only be detailed upon official launch.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Are UNSULID HIGH CLASS and BLACK Extrait de Parfum or Eau de Parfum?',
+        answer:
+          'Both currently active releases—HIGH CLASS (₹1,499) and BLACK (₹1,699)—are 50 ml Eau de Parfum (EDP) formulations.',
+      },
+      {
+        question: 'How should I apply UNSULID Eau de Parfum for best results?',
+        answer:
+          'Spray onto clean, moisturized pulse points such as the neck and inner wrists from 10–15 cm away without rubbing your wrists together.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Explore UNSULID Collection', href: '/shop' },
+      { label: 'How to Apply & Store Perfume', href: '/journal/how-to-apply-and-store-perfume-india' },
+      { label: 'Shop The Inaugural Duet (₹2,599)', href: '/product/the-inaugural-duet' },
+    ],
+  },
 ];
 
 export function getJournalArticleBySlug(slug: string): JournalArticle | undefined {

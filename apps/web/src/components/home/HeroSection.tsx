@@ -48,9 +48,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
             <h1
               data-reveal=""
               style={{ transitionDelay: '90ms' }}
-              className="font-serif text-5xl sm:text-6xl lg:text-[4.55rem] text-[#08090B] font-semibold leading-[0.98] tracking-tight mb-6"
+              className="font-serif text-5xl sm:text-6xl lg:text-[4.35rem] text-[#08090B] font-semibold leading-[0.98] tracking-tight mb-6"
             >
-              Luxury Eau de Parfum.{' '}
+              UNSULID Luxury Perfumes.{' '}
               <span className="block">
                 Crafted for Presence
                 <span
@@ -65,7 +65,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
               style={{ transitionDelay: '180ms' }}
               className="font-sans text-xs sm:text-sm text-[#08090B]/75 max-w-md leading-relaxed mb-9"
             >
-              Direct-to-consumer 50 ml Eau de Parfum editions built for India: <strong className="text-[#08090B]">HIGH CLASS</strong> for refined daytime wear (₹1,499), <strong className="text-[#08090B]">BLACK</strong> for bold evenings (₹1,699), or both together in <strong className="text-[#08090B]">The Inaugural Duet</strong> (₹2,599).
+              Welcome to the official <strong className="text-[#08090B]">UNSULID India</strong> storefront. Explore direct-to-consumer 50 ml Eau de Parfum editions: <strong className="text-[#08090B]">UNSULID HIGH CLASS</strong> for daytime wear (₹1,499), <strong className="text-[#08090B]">UNSULID BLACK</strong> for bold evenings (₹1,699), or both together in <strong className="text-[#08090B]">The Inaugural Duet</strong> (₹2,599).
             </p>
 
             <div
