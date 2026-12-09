@@ -169,5 +169,40 @@ export async function getLiveProductBySlug(slug: string): Promise<ProductDetailD
   return mergeProductWithBackend(base, apiMap);
 }
 
+export interface MilestoneData {
+  soldBottles: number;
+  targetBottles: number;
+  percent: number;
+  remainingBottles: number;
+  unlocked: boolean;
+}
+
+const DEFAULT_MILESTONE: MilestoneData = {
+  soldBottles: 0,
+  targetBottles: 4000,
+  percent: 0,
+  remainingBottles: 4000,
+  unlocked: false,
+};
+
+export async function fetchLiveMilestone(): Promise<MilestoneData> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    const res = await fetch(`${getServerApiBase()}/api/products/milestone`, {
+      signal: controller.signal,
+      next: { revalidate: 30 },
+    });
+    clearTimeout(timer);
+
+    if (!res.ok) return DEFAULT_MILESTONE;
+    const json = await res.json();
+    if (!json?.success || !json.milestone) return DEFAULT_MILESTONE;
+    return json.milestone as MilestoneData;
+  } catch {
+    return DEFAULT_MILESTONE;
+  }
+}
+
 export { getAllProductSlugs };
 

@@ -34,5 +34,26 @@ export class ProductsService {
     }
     return product.stock >= requestedQty;
   }
+
+  async getMilestone() {
+    const excludedStatuses = new Set(['CANCELLED', 'FAILED', 'REFUNDED', 'REFUND_INITIATED']);
+    const soldBottles = this.store.orders
+      .filter((o) => !excludedStatuses.has(o.orderStatus))
+      .reduce(
+        (total, order) =>
+          total + order.items.reduce((itemSum, item) => itemSum + (Number(item.quantity) || 0), 0),
+        0
+      );
+
+    const targetBottles = 4000;
+    const percent = Math.min(100, Number(((soldBottles / targetBottles) * 100).toFixed(2)));
+    return {
+      soldBottles,
+      targetBottles,
+      percent,
+      remainingBottles: Math.max(0, targetBottles - soldBottles),
+      unlocked: soldBottles >= targetBottles,
+    };
+  }
 }
 

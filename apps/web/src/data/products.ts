@@ -124,13 +124,23 @@ export const productsData: Record<'high-class' | 'black' | 'the-inaugural-duet',
     gallery: [
       {
         src: '/images/products/high-class-quiet-luxury.jpg',
-        alt: 'UNSULID HIGH CLASS 50ml Eau de Parfum frosted architectural bottle front view',
-        label: 'Front View',
+        alt: 'UNSULID HIGH CLASS 50ml Eau de Parfum editorial studio bottle view',
+        label: 'Studio View',
       },
       {
-        src: '/images/products/inaugural-duet.jpg',
-        alt: 'UNSULID HIGH CLASS alongside BLACK 50ml Eau de Parfum bottles',
-        label: 'The Duet View',
+        src: '/images/products/high-class-front.jpg',
+        alt: 'UNSULID HIGH CLASS 50ml Eau de Parfum architectural bottle front view',
+        label: 'Front Flacon',
+      },
+      {
+        src: '/images/products/high-class-closeup.jpg',
+        alt: 'UNSULID HIGH CLASS glass typography and atomiser cap detail',
+        label: 'Glass Detail',
+      },
+      {
+        src: '/images/products/high-class-lifestyle.jpg',
+        alt: 'UNSULID HIGH CLASS 50ml Eau de Parfum everyday lifestyle view',
+        label: 'Lifestyle',
       },
     ],
     counterpart: {
@@ -192,9 +202,9 @@ export const productsData: Record<'high-class' | 'black' | 'the-inaugural-duet',
           'UNSULID HIGH CLASS is bottled as a 50 ml Eau de Parfum (EDP), designed as an everyday signature fragrance for Indian daytime wear.',
       },
       {
-        question: 'When should I wear HIGH CLASS compared to BLACK?',
+        question: 'Where and how can I wear UNSULID HIGH CLASS?',
         answer:
-          'HIGH CLASS is built for daytime settings—office, college, meetings, and casual outings. BLACK is our evening Eau de Parfum crafted for parties, celebrations, and night occasions.',
+          'HIGH CLASS is built for everyday refinement across Indian weather — suited to office, university campus, meetings, daytime outings, and evening wear.',
       },
       {
         question: 'How should I apply HIGH CLASS Eau de Parfum?',
@@ -202,9 +212,9 @@ export const productsData: Record<'high-class' | 'black' | 'the-inaugural-duet',
           'Spray cleanly onto moisturized pulse points such as the sides of the neck, collarbones, and inner wrists without rubbing the skin afterward so the fragrance settles naturally.',
       },
       {
-        question: 'Can I buy HIGH CLASS and BLACK together as a two-bottle set?',
+        question: 'How is Batch 01 fulfilled and shipped across India?',
         answer:
-          'Yes. The Inaugural Duet bundles one 50 ml bottle of HIGH CLASS and one 50 ml bottle of BLACK for ₹2,599 (saving ₹599 compared to purchasing both individually at ₹3,198).',
+          'Every bottle of UNSULID HIGH CLASS ships directly from our Surat, Gujarat dispatch hub with Pan-India express delivery, complimentary shipping over ₹999, and a 7-day unopened return guarantee.',
       },
     ],
   },

@@ -3,7 +3,16 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { X, Search, ChevronRight, User, ShoppingBag, Sparkles } from 'lucide-react';
+import {
+  X,
+  Search,
+  ChevronRight,
+  User,
+  ShoppingBag,
+  Heart,
+  Truck,
+  Sparkles,
+} from 'lucide-react';
 import { navItems } from './DesktopNavigation';
 import { cn } from '@/lib/utils';
 
@@ -20,7 +29,6 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
 }) => {
   const pathname = usePathname();
 
-  // Prevent background scrolling when menu is open
   useEffect(() => {
     if (isOpen) {
       const originalStyle = window.getComputedStyle(document.body).overflow;
@@ -31,7 +39,6 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
     }
   }, [isOpen]);
 
-  // Handle escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -63,19 +70,19 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-brand-black/60 backdrop-blur-sm transition-opacity duration-300"
+        className="fixed inset-0 bg-[#08090B]/65 backdrop-blur-sm transition-opacity duration-300"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Drawer Content */}
-      <div className="relative w-full max-w-xs sm:max-w-sm h-full bg-white shadow-2xl flex flex-col z-10 overflow-y-auto">
+      <div className="relative w-full max-w-xs sm:max-w-sm h-full bg-[#FAF8F3] text-[#08090B] shadow-2xl flex flex-col z-10 overflow-y-auto">
         {/* Drawer Header */}
-        <div className="flex items-center justify-between p-5 border-b border-neutral-100">
+        <div className="flex items-center justify-between p-5 border-b border-[#08090B]/10">
           <Link
             href="/"
             onClick={onClose}
-            className="font-serif text-xl tracking-[0.25em] text-neutral-950 font-medium uppercase"
+            className="font-serif text-xl tracking-[0.25em] text-[#08090B] font-medium uppercase"
           >
             UNSULID
           </Link>
@@ -83,29 +90,29 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="w-9 h-9 inline-flex items-center justify-center text-neutral-600 hover:text-black hover:bg-neutral-100 transition-colors"
+            className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#08090B]/70 hover:text-[#08090B] hover:bg-black/5 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Search Bar in Mobile Menu */}
+        {/* Search Bar */}
         <div className="p-5 pb-3">
           <form onSubmit={handleSearch} className="relative">
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search creations (e.g. HIGH CLASS, BLACK)..."
+              placeholder="Search fragrances (e.g. HIGH CLASS)..."
               aria-label="Search fragrances"
-              className="w-full bg-neutral-50 border border-neutral-200 py-2.5 pl-10 pr-4 text-xs font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-black"
+              className="w-full bg-white border border-[#08090B]/15 rounded-full py-2.5 pl-10 pr-4 text-xs font-sans text-[#08090B] placeholder:text-[#08090B]/40 focus:outline-none focus:border-[#08090B]"
             />
-            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#08090B]/45 absolute left-3.5 top-1/2 -translate-y-1/2" />
           </form>
         </div>
 
         {/* Primary Navigation Links */}
-        <nav className="flex-1 px-5 py-2 divide-y divide-neutral-100">
+        <nav className="flex-1 px-5 py-2 divide-y divide-[#08090B]/10">
           <div className="py-2 flex flex-col gap-1">
             {navItems.map((item) => {
               const isActive =
@@ -119,83 +126,91 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                   href={item.href}
                   onClick={onClose}
                   className={cn(
-                    'flex items-center justify-between py-3 px-3 text-xs font-sans uppercase tracking-[0.2em] transition-colors',
+                    'flex items-center justify-between py-3 px-3.5 rounded-xl text-xs font-sans uppercase tracking-[0.2em] transition-colors',
                     isActive
-                      ? 'bg-neutral-950 text-white font-medium'
-                      : 'text-neutral-700 hover:bg-neutral-50 hover:text-black'
+                      ? 'bg-[#08090B] text-[#FAF8F3] font-semibold'
+                      : 'text-[#08090B]/80 hover:bg-white hover:text-[#08090B]'
                   )}
                 >
                   <span>{item.label}</span>
                   <ChevronRight
-                    className={cn('w-4 h-4', isActive ? 'text-white' : 'text-neutral-400')}
+                    className={cn('w-4 h-4', isActive ? 'text-[#FAF8F3]' : 'text-[#08090B]/40')}
                   />
                 </Link>
               );
             })}
           </div>
 
-          {/* Quick Fragrance Direct Links */}
+          {/* Direct House Highlights */}
           <div className="py-4">
-            <span className="text-[11px] font-sans font-semibold text-brand-burgundy uppercase tracking-widest px-3 block mb-2">
-              Eau de Parfum Lineup
+            <span className="text-[10px] font-mono font-semibold text-[#08090B]/55 uppercase tracking-[0.22em] px-3 block mb-2">
+              Flagship &amp; House
             </span>
             <div className="flex flex-col gap-1">
               <Link
                 href="/product/high-class"
                 onClick={onClose}
-                className="flex items-center justify-between py-2.5 px-3 rounded text-xs font-sans text-brand-black hover:bg-black/5"
+                className="flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-sans text-[#08090B] hover:bg-white"
               >
-                <span>HIGH CLASS (₹1,499)</span>
-                <span className="text-[10px] text-brand-muted uppercase">Day</span>
+                <span className="font-medium">HIGH CLASS (50 ml EDP)</span>
+                <span className="text-[10px] font-mono text-[#08090B]/60 uppercase">Core</span>
               </Link>
               <Link
-                href="/product/black"
+                href="/archive"
                 onClick={onClose}
-                className="flex items-center justify-between py-2.5 px-3 rounded text-xs font-sans text-brand-black hover:bg-black/5"
+                className="flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-sans text-[#08090B] hover:bg-white"
               >
-                <span>BLACK (₹1,699)</span>
-                <span className="text-[10px] text-brand-muted uppercase">Night</span>
-              </Link>
-              <Link
-                href="/product/the-inaugural-duet"
-                onClick={onClose}
-                className="flex items-center justify-between py-2.5 px-3 rounded text-xs font-sans text-brand-black hover:bg-black/5"
-              >
-                <span>The Inaugural Duet (₹2,599)</span>
-                <span className="text-[10px] text-brand-muted uppercase">2 Bottles</span>
+                <span className="font-medium">The Private Circle &amp; 4K Milestone</span>
+                <span className="text-[10px] font-mono text-[#08090B]/60 uppercase">Cycles</span>
               </Link>
               <Link
                 href="/journal"
                 onClick={onClose}
-                className="flex items-center justify-between py-2.5 px-3 rounded text-xs font-sans text-brand-black hover:bg-black/5"
+                className="flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-sans text-[#08090B] hover:bg-white"
               >
-                <span>Fragrance Journal (EDP Guides)</span>
-                <span className="text-[10px] text-brand-muted uppercase">Read</span>
+                <span className="font-medium">Fragrance Journal</span>
+                <span className="text-[10px] font-mono text-[#08090B]/60 uppercase">Read</span>
               </Link>
             </div>
           </div>
 
-          {/* Secondary Account & Tracking Links */}
-          <div className="py-4 flex flex-col gap-2">
+          {/* Wishlist, Account, Tracking & Bag */}
+          <div className="py-4 flex flex-col gap-1.5">
+            <Link
+              href="/account?tab=wishlist"
+              onClick={onClose}
+              className="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-sans text-[#08090B] hover:bg-white transition-colors"
+            >
+              <Heart className="w-4 h-4 text-[#08090B]/70" />
+              <span>Saved Wishlist</span>
+            </Link>
             <Link
               href="/account"
               onClick={onClose}
-              className="flex items-center gap-3 py-2 px-3 text-xs font-sans text-brand-black hover:text-brand-burgundy transition-colors"
+              className="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-sans text-[#08090B] hover:bg-white transition-colors"
             >
-              <User className="w-4 h-4 text-brand-muted" />
+              <User className="w-4 h-4 text-[#08090B]/70" />
               <span>My Account</span>
+            </Link>
+            <Link
+              href="/track-order"
+              onClick={onClose}
+              className="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-sans text-[#08090B] hover:bg-white transition-colors"
+            >
+              <Truck className="w-4 h-4 text-[#08090B]/70" />
+              <span>Track Order</span>
             </Link>
             <Link
               href="/cart"
               onClick={onClose}
-              className="flex items-center justify-between py-2 px-3 text-xs font-sans text-brand-black hover:text-brand-burgundy transition-colors"
+              className="flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-sans text-[#08090B] hover:bg-white transition-colors"
             >
               <div className="flex items-center gap-3">
-                <ShoppingBag className="w-4 h-4 text-brand-muted" />
+                <ShoppingBag className="w-4 h-4 text-[#08090B]/70" />
                 <span>Shopping Bag</span>
               </div>
               {cartCount > 0 && (
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-brand-burgundy text-white rounded-full">
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-[#08090B] text-[#FAF8F3] rounded-full">
                   {cartCount}
                 </span>
               )}
@@ -204,13 +219,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
         </nav>
 
         {/* Drawer Footer */}
-        <div className="p-5 border-t border-brand-border/60 bg-brand-cream-dark/30">
-          <div className="flex items-center gap-2 text-xs text-brand-muted font-sans mb-1">
-            <Sparkles className="w-3.5 h-3.5 text-brand-gold shrink-0" />
-            <span>Affordable Premium Luxury Fragrances</span>
+        <div className="p-5 border-t border-[#08090B]/10 bg-white/70">
+          <div className="flex items-center gap-2 text-xs text-[#08090B] font-sans font-medium mb-1">
+            <Sparkles className="w-3.5 h-3.5 text-[#08090B] shrink-0" />
+            <span>UNSULID® Direct-to-Consumer</span>
           </div>
-          <p className="text-[11px] text-brand-muted/70 tracking-wider uppercase">
-            Curated for the Indian Taste
+          <p className="text-[10px] font-mono text-[#08090B]/55 tracking-wider uppercase">
+            Road to 4,000 Bottles • Surat Atelier
           </p>
         </div>
       </div>
@@ -219,4 +234,3 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
 };
 
 export default MobileMenu;
-

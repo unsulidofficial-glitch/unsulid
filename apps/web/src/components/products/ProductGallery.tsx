@@ -82,7 +82,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
     <div className={cn('flex flex-col gap-4 sm:gap-6 w-full', className)}>
       {/* MAIN SHOWCASE FRAME */}
       <div
-        className="group relative w-full aspect-[4/5] overflow-hidden bg-[#F7F7F6] border border-neutral-200 cursor-crosshair select-none"
+        className="group relative w-full aspect-[4/5] overflow-hidden rounded-3xl bg-[#08090B] border border-[#08090B]/15 shadow-[0_20px_60px_rgba(8,9,11,0.12)] cursor-crosshair select-none"
         onMouseEnter={() => setIsZooming(true)}
         onMouseLeave={() => setIsZooming(false)}
         onMouseMove={handleMouseMove}
@@ -118,8 +118,8 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
         {/* Top Floating Controls */}
         <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-2">
           {/* Zoom Instruction Tag (Desktop) */}
-          <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 bg-white/95 backdrop-blur-md text-[9.5px] font-sans uppercase tracking-[0.18em] font-medium text-neutral-700 border border-neutral-200 opacity-0 group-hover:opacity-100 transition-opacity">
-            <ZoomIn className="w-3 h-3 text-neutral-900" />
+          <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F3]/95 backdrop-blur-md text-[9.5px] font-mono uppercase tracking-[0.18em] font-semibold text-[#08090B] border border-[#08090B]/15 opacity-0 group-hover:opacity-100 transition-opacity">
+            <ZoomIn className="w-3 h-3 text-[#08090B]" />
             Hover to Inspect
           </span>
 
@@ -131,7 +131,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
               setIsFullscreen(true);
             }}
             aria-label="View image in fullscreen"
-            className="w-9 h-9 bg-white/95 backdrop-blur-md border border-neutral-200 text-neutral-700 hover:text-black hover:border-black flex items-center justify-center transition-colors shadow-sm"
+            className="w-9 h-9 rounded-full bg-[#FAF8F3]/95 backdrop-blur-md border border-[#08090B]/15 text-[#08090B] hover:bg-white hover:border-[#08090B] flex items-center justify-center transition-all shadow-sm active:scale-90 cursor-pointer"
           >
             <Maximize2 className="w-4 h-4" />
           </button>
@@ -143,7 +143,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
           onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
           disabled={activeIndex === 0}
           aria-label="Previous image"
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 backdrop-blur-md border border-neutral-200 text-neutral-800 flex items-center justify-center disabled:opacity-20 disabled:pointer-events-none hover:bg-white hover:border-black transition-colors"
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FAF8F3]/90 backdrop-blur-md border border-[#08090B]/15 text-[#08090B] flex items-center justify-center disabled:opacity-20 disabled:pointer-events-none hover:bg-white hover:border-[#08090B] transition-all active:scale-90 cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
@@ -153,18 +153,18 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
           onClick={() => setActiveIndex((prev) => Math.min(images.length - 1, prev + 1))}
           disabled={activeIndex === images.length - 1}
           aria-label="Next image"
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 bg-white/90 backdrop-blur-md border border-neutral-200 text-neutral-800 flex items-center justify-center disabled:opacity-20 disabled:pointer-events-none hover:bg-white hover:border-black transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FAF8F3]/90 backdrop-blur-md border border-[#08090B]/15 text-[#08090B] flex items-center justify-center disabled:opacity-20 disabled:pointer-events-none hover:bg-white hover:border-[#08090B] transition-all active:scale-90 cursor-pointer"
         >
           <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
 
         {/* Active View Label Tag */}
-        <div className="absolute bottom-3.5 left-3.5 z-20 px-3 py-1 bg-white/95 backdrop-blur-md border border-neutral-200 text-[9.5px] font-sans font-medium tracking-[0.22em] text-neutral-800 uppercase">
+        <div className="absolute bottom-3.5 left-3.5 z-20 px-3.5 py-1.5 rounded-full bg-[#08090B]/85 backdrop-blur-md border border-white/15 text-[9.5px] font-mono font-semibold tracking-[0.2em] text-[#FAF8F3] uppercase">
           {activeImage.label}
         </div>
 
         {/* Mobile Swipe Pagination Dots */}
-        <div className="absolute bottom-3.5 right-3.5 z-20 flex sm:hidden items-center gap-1.5 px-2.5 py-1 bg-white/90 backdrop-blur-md border border-neutral-200">
+        <div className="absolute bottom-3.5 right-3.5 z-20 flex sm:hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF8F3]/90 backdrop-blur-md border border-[#08090B]/15">
           {images.map((_, idx) => (
             <span
               key={idx}
@@ -190,10 +190,10 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
               onClick={() => setActiveIndex(idx)}
               aria-label={`Show ${img.label} for ${productName}`}
               className={cn(
-                'group relative aspect-[4/5] overflow-hidden border transition-all duration-200 bg-[#F7F7F6]',
+                'group relative aspect-[4/5] overflow-hidden rounded-2xl border transition-all duration-200 bg-[#F7F7F6] active:scale-95 cursor-pointer',
                 isActive
-                  ? 'border-neutral-950 ring-1 ring-neutral-950'
-                  : 'border-neutral-200 opacity-70 hover:opacity-100 hover:border-neutral-400'
+                  ? 'border-[#08090B] ring-1 ring-[#08090B]'
+                  : 'border-[#08090B]/15 opacity-70 hover:opacity-100 hover:border-[#08090B]/40'
               )}
             >
               <Image
@@ -230,7 +230,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
           {/* Top Bar with Title and Close */}
           <div className="absolute top-4 inset-x-4 sm:inset-x-8 flex items-center justify-between text-white z-30">
             <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#08090B]">
+              <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-white/60">
                 UNSULID® GALLERY
               </span>
               <h3 className="font-serif text-lg sm:text-xl font-normal">

@@ -11,6 +11,12 @@ export class ProductsController {
     return { success: true, products };
   }
 
+  @Get('milestone')
+  async getMilestone() {
+    const milestone = await this.productsService.getMilestone();
+    return { success: true, milestone };
+  }
+
   @Get(':slug')
   async getBySlug(@Param('slug') slug: string) {
     const product = await this.productsService.findBySlug(slug);

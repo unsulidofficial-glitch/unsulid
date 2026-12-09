@@ -54,22 +54,18 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
                   href="/product/high-class"
                   className="hover:text-white transition-colors flex items-center justify-between group"
                 >
-                  <span>HIGH CLASS (₹1,499)</span>
+                  <span>HIGH CLASS (50 ml EDP)</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/product/black"
-                  className="hover:text-white transition-colors flex items-center justify-between group"
-                >
-                  <span>BLACK (₹1,699)</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <Link href="/track-order" className="hover:text-white transition-colors">
+                  Track Your Order
                 </Link>
               </li>
               <li>
-                <Link href="/product/the-inaugural-duet" className="hover:text-white transition-colors">
-                  The Inaugural Duet (₹2,599)
+                <Link href="/about" className="hover:text-white transition-colors">
+                  Atelier Philosophy
                 </Link>
               </li>
             </ul>
@@ -78,27 +74,27 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
           {/* Collections Column */}
           <div className="flex flex-col">
             <h2 className="font-serif text-sm text-white tracking-[0.18em] mb-4 uppercase font-normal">
-              Collections &amp; Guides
+              Archive &amp; Guides
             </h2>
             <ul className="flex flex-col gap-2.5 text-xs font-sans text-neutral-400">
               <li>
-                <Link href="/collections" className="hover:text-white transition-colors">
-                  All Collections
+                <Link href="/archive" className="hover:text-white transition-colors">
+                  The Private Circle (Cycles &amp; Reserve)
                 </Link>
               </li>
               <li>
-                <Link href="/collections/mens" className="hover:text-white transition-colors">
-                  Men&apos;s Perfumes
+                <Link href="/shop" className="hover:text-white transition-colors">
+                  Shop Core Fragrances
                 </Link>
               </li>
               <li>
-                <Link href="/collections/womens" className="hover:text-white transition-colors">
-                  Women&apos;s Perfumes
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About UNSULID
                 </Link>
               </li>
               <li>
-                <Link href="/collections/unisex" className="hover:text-white transition-colors">
-                  Unisex Perfumes
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Concierge &amp; Support
                 </Link>
               </li>
               <li>

@@ -206,7 +206,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           'w-full border-b py-3 text-xs font-sans',
           isDark
             ? 'bg-[#121212] border-neutral-800 text-neutral-400'
-            : 'bg-[#F4EDE2] border-[#E6D9C9] text-[#7A6E64]'
+            : 'bg-[#FAF8F3] border-[#08090B]/10 text-[#08090B]/60'
         )}
       >
         <Container>
@@ -229,7 +229,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       {/* PRIMARY PRODUCT SHOWCASE */}
       <section aria-label="Product Showcase" className="w-full py-8 sm:py-14">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start max-w-7xl mx-auto">
+          <div data-reveal="" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start max-w-7xl mx-auto">
             <div className="lg:col-span-6 lg:sticky lg:top-28">
               <ProductGallery images={product.gallery} productName={product.name} />
             </div>
@@ -249,8 +249,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           isDark ? 'bg-[#101010] border-neutral-800 text-white' : 'bg-white border-neutral-200 text-neutral-950'
         )}
       >
-        <Container size="narrow">
-          <div className="mb-6 text-center">
+        <Container size="narrow" className="py-0">
+          <div data-reveal="" className="mb-6 text-center">
             <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-neutral-400 block mb-2">
               VERIFIED PRODUCT FACTS
             </span>
@@ -299,7 +299,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         productName={product.name}
         themeMode={product.palette.themeMode}
       />
-      <RelatedFragranceSection currentProduct={product} />
+      {product.slug !== 'high-class' && <RelatedFragranceSection currentProduct={product} />}
       <NewsletterSection />
       <StickyMobileAddToCart product={product} />
     </div>

@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, LayoutGrid, ShoppingBag, Heart, User } from 'lucide-react';
+import { Home, ShoppingBag, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface BottomNavItem {
@@ -14,10 +14,8 @@ export interface BottomNavItem {
 
 const bottomNavItems: BottomNavItem[] = [
   { label: 'Home', href: '/', icon: Home },
-  { label: 'Shop', href: '/shop', icon: LayoutGrid },
-  { label: 'Collections', href: '/collections', icon: ShoppingBag },
-  { label: 'Wishlist', href: '/account?tab=wishlist', icon: Heart },
-  { label: 'Account', href: '/account', icon: User },
+  { label: 'Shop', href: '/shop', icon: ShoppingBag },
+  { label: 'The Private Circle', href: '/archive', icon: Sparkles },
 ];
 
 export interface BottomNavProps {
@@ -35,7 +33,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ className }) => {
         className
       )}
     >
-      <div className="flex items-center justify-around h-16 max-w-md mx-auto px-1 pb-safe">
+      <div className="flex items-center justify-around h-16 max-w-md mx-auto px-2 pb-safe">
         {bottomNavItems.map((item) => {
           const Icon = item.icon;
           const isActive =
@@ -48,7 +46,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ className }) => {
               key={item.href}
               href={item.href}
               className={cn(
-                'relative flex flex-col items-center justify-center flex-1 h-full py-1 text-center transition-all duration-200 active:scale-90 select-none',
+                'relative flex flex-col items-center justify-center flex-1 h-full py-1 px-1 text-center transition-all duration-200 active:scale-90 select-none',
                 isActive
                   ? 'text-white font-semibold'
                   : 'text-neutral-500 hover:text-white'
@@ -57,7 +55,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ className }) => {
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 w-6 h-[2px] rounded-full bg-white"
+                  className="absolute top-0 w-7 h-[2px] rounded-full bg-white"
                 />
               )}
               <Icon
@@ -66,7 +64,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ className }) => {
                   isActive ? 'text-white stroke-[2.2] scale-105' : 'text-neutral-500 stroke-[1.5]'
                 )}
               />
-              <span className="text-[10px] font-sans mt-1.5 leading-none tracking-wider uppercase font-medium">
+              <span className="text-[9.5px] font-sans mt-1.5 leading-none tracking-wider uppercase font-medium whitespace-nowrap">
                 {item.label}
               </span>
             </Link>

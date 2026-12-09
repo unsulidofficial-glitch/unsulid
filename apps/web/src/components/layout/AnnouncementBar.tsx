@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
 export interface AnnouncementBarProps {
@@ -7,9 +10,14 @@ export interface AnnouncementBarProps {
 }
 
 export const AnnouncementBar: React.FC<AnnouncementBarProps> = ({
-  message = 'FREE EXPRESS SHIPPING OVER ₹999 • HIGH CLASS & BLACK EAU DE PARFUM • INAUGURAL DUET ₹2,599',
+  message = 'COMPLIMENTARY EXPRESS SHIPPING OVER ₹999 • UNSULID HIGH CLASS (50 ML EDP) • BATCH 01 NOW LIVE',
   className,
 }) => {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/archive')) {
+    return null;
+  }
+
   return (
     <aside
       aria-label="Atelier Announcement"

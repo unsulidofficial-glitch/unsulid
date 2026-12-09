@@ -122,7 +122,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="absolute inset-x-3 bottom-3 opacity-0 translate-y-2 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-y-0 hidden sm:block">
           <Link
             href={`/product/${product.slug}`}
-            className="flex items-center justify-center gap-1.5 w-full py-3 px-4 bg-neutral-950 text-white text-xs font-sans font-medium tracking-wider backdrop-blur-md hover:bg-neutral-800 transition-colors shadow-lg uppercase"
+            className="flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-full bg-[#08090B]/92 text-[#FAF8F3] text-[10px] font-mono font-semibold tracking-[0.18em] backdrop-blur-md hover:bg-[#08090B] transition-colors shadow-lg uppercase"
           >
             <span>{ctaLabel}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

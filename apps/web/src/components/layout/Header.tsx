@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Search, User, ShoppingBag, ChevronDown, X } from 'lucide-react';
+import { Menu, Search, User, ShoppingBag, X } from 'lucide-react';
 import MobileMenu from './MobileMenu';
 import { useCart } from '@/context/CartContext';
 import { cn } from '@/lib/utils';
@@ -25,6 +25,10 @@ export const Header: React.FC<HeaderProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const pathname = usePathname();
 
+  if (pathname?.startsWith('/archive')) {
+    return null;
+  }
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -41,30 +45,13 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-
-  const shopSubmenu = [
-    { label: 'All Creations', href: '/shop', desc: 'Browse active UNSULID Eau de Parfum bottles' },
-    { label: 'HIGH CLASS', href: '/product/high-class', desc: 'Everyday Eau de Parfum • 50 ml • ₹1,499' },
-    { label: 'BLACK', href: '/product/black', desc: 'Evening Eau de Parfum • 50 ml • ₹1,699' },
-    { label: 'The Inaugural Duet', href: '/product/the-inaugural-duet', desc: '2 × 50 ml Eau de Parfum Bundle • ₹2,599' },
-  ];
-
-  const collectionsSubmenu = [
-    { label: 'All Collections', href: '/collections', desc: 'Explore curated Eau de Parfum collections' },
-    { label: "Men's Collection", href: '/collections/mens', desc: 'Daytime & evening EDP selections for men' },
-    { label: "Women's Collection", href: '/collections/womens', desc: 'Refined everyday & evening EDP silhouettes' },
-    { label: 'Unisex Collection', href: '/collections/unisex', desc: 'Versatile day-to-night Eau de Parfum wardrobe' },
-    { label: 'New Releases', href: '/collections/new', desc: 'Inaugural HIGH CLASS & BLACK editions' },
-  ];
-
   const navLinks = [
-    { label: 'Maison', href: '/' },
-    { label: 'Creations', href: '/shop', hasDropdown: true, dropdownKey: 'shop', items: shopSubmenu },
-    { label: 'Collections', href: '/collections', hasDropdown: true, dropdownKey: 'collections', items: collectionsSubmenu },
+    { label: 'Home', href: '/' },
+    { label: 'Shop', href: '/shop' },
+    { label: 'The Private Circle', href: '/archive' },
+    { label: 'About', href: '/about' },
     { label: 'Journal', href: '/journal' },
-    { label: 'Philosophy', href: '/about' },
-    { label: 'Concierge', href: '/contact' },
+    { label: 'Track Order', href: '/track-order' },
   ];
 
   return (
@@ -119,69 +106,6 @@ export const Header: React.FC<HeaderProps> = ({
                 item.href === '/'
                   ? pathname === '/'
                   : pathname?.startsWith(item.href);
-
-              if (item.hasDropdown && item.items) {
-                const isOpen = openDropdown === item.dropdownKey;
-
-                return (
-                  <div
-                    key={item.href}
-                    className="relative"
-                    onMouseEnter={() => setOpenDropdown(item.dropdownKey || null)}
-                    onMouseLeave={() => setOpenDropdown(null)}
-                  >
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        'relative py-2 flex items-center gap-1.5 text-[11px] lg:text-xs font-sans tracking-[0.18em] uppercase font-medium transition-colors select-none',
-                        isActive
-                          ? 'text-white font-semibold'
-                          : 'text-neutral-400 hover:text-white'
-                      )}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        className={cn(
-                          'w-3 h-3 text-neutral-400 transition-transform duration-200',
-                          isOpen && 'rotate-180 text-white'
-                        )}
-                      />
-
-                      {/* Active Indicator Underline */}
-                      {isActive && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-white"
-                        />
-                      )}
-                    </Link>
-
-                    {/* Mega / Dropdown Menu */}
-                    {isOpen && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 w-72">
-                        <div className="bg-white border border-neutral-200 shadow-[0_20px_50px_rgba(0,0,0,0.45)] py-3 px-3">
-                          {item.items.map((sub) => (
-                            <Link
-                              key={sub.label}
-                              href={sub.href}
-                              className="block py-2.5 px-3 hover:bg-neutral-100 transition-colors group/sub"
-                            >
-                              <div className="text-xs font-sans font-semibold tracking-wide text-neutral-900 group-hover/sub:text-black flex items-center justify-between">
-                                <span>{sub.label}</span>
-                              </div>
-                              {sub.desc && (
-                                <div className="text-[10px] text-neutral-500 font-sans mt-0.5 line-clamp-1">
-                                  {sub.desc}
-                                </div>
-                              )}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              }
 
               return (
                 <Link
