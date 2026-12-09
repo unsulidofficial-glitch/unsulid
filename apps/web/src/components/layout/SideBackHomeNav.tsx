@@ -49,8 +49,8 @@ export default function SideBackHomeNav() {
     }
   }, [pathname]);
 
-  // Hide on Homepage and Admin Panel routes
-  if (!pathname || pathname === '/' || pathname.startsWith('/admin')) {
+  // Hide on Homepage, Private Circle sanctuary, and Admin Panel routes
+  if (!pathname || pathname === '/' || pathname.startsWith('/admin') || pathname.startsWith('/archive')) {
     return null;
   }
 

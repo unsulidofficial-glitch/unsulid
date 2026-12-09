@@ -8,7 +8,7 @@ import { SITE_URL } from '@/data/products';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'The Private Circle | UNSULID®',
+  title: 'The Private Circle',
   description:
     'Inside The Private Circle by UNSULID: Signature foundations, 6 two-month Seasonal chapters, Occasional Editions, Limited Editions, and the 4,000-bottle milestone to Fashion.',
   alternates: {
