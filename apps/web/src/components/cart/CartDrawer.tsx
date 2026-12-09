@@ -229,9 +229,8 @@ export const CartDrawer: React.FC = () => {
                 onClick={closeCartDrawer}
                 className="w-full py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] text-center text-[11px] font-mono uppercase tracking-[0.18em] font-semibold hover:bg-[#17191E] transition-colors flex items-center justify-center gap-2"
               >
-                <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
                 <span>Proceed to Checkout</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#CDF22B]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#FAF8F3]" />
               </Link>
               <Link
                 href="/cart"

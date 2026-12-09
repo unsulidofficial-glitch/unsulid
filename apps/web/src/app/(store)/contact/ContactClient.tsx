@@ -102,18 +102,18 @@ export default function ContactClient() {
 
             {/* Tracking Shortcut */}
             <div className="bg-[#08090B] text-white rounded-3xl p-6 sm:p-7 shadow-sm">
-              <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#CDF22B] font-semibold block mb-2">
+              <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-white/75 font-semibold block mb-2">
                 Order Status
               </span>
               <h3 className="font-serif text-lg font-normal mb-2">
                 Tracking an Existing Order?
               </h3>
               <p className="text-xs text-white/80 leading-relaxed mb-4 font-sans">
-                Enter your order number (<span className="font-mono text-[#CDF22B]">UNS-2026-XXXX</span>) to check your live Surat dispatch status.
+                Enter your order number (<span className="font-mono text-white">UNS-2026-XXXX</span>) to check your live Surat dispatch status.
               </p>
               <Link
                 href="/track-order"
-                className="inline-flex items-center gap-2 text-xs font-sans font-semibold text-[#FAF8F3] hover:text-[#CDF22B] transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-sans font-semibold text-[#FAF8F3] hover:text-white transition-colors"
               >
                 <span>Go to Order Tracking Portal</span>
                 <ArrowRight className="w-3.5 h-3.5" />

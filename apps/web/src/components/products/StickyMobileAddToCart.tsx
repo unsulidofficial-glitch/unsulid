@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ShoppingBag, Check } from 'lucide-react';
+import { ShoppingBag, Check, ArrowRight } from 'lucide-react';
 import { ProductDetailData } from '@/data/products';
 import { useCart } from '@/context/CartContext';
 import { cn } from '@/lib/utils';
@@ -98,7 +98,7 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
             className={cn(
               'py-2.5 px-3 rounded-full border text-[10px] font-mono font-semibold uppercase tracking-wider flex items-center gap-1',
               isAdded
-                ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
+                ? 'bg-[#08090B] text-[#FAF8F3] border-[#08090B]'
                 : 'bg-white text-[#08090B] border-[#08090B]/30'
             )}
           >
@@ -112,7 +112,7 @@ export const StickyMobileAddToCart: React.FC<StickyMobileAddToCartProps> = ({ pr
             className="py-2.5 px-4 rounded-full bg-[#08090B] text-[#FAF8F3] text-[10px] font-mono font-semibold uppercase tracking-wider flex items-center gap-1.5"
           >
             <span>Checkout</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#CDF22B]" />
+            <ArrowRight className="w-3 h-3 text-[#FAF8F3]/80" />
           </button>
         </div>
       </div>

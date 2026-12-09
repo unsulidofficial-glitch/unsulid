@@ -157,7 +157,7 @@ export default function CheckoutClient() {
     return (
       <div className="py-20 bg-[#FAF8F3] text-[#08090B] min-h-[65vh] flex items-center">
         <Container className="text-center max-w-md mx-auto">
-          <div className="w-16 h-16 rounded-full bg-[#08090B] text-[#CDF22B] flex items-center justify-center mx-auto mb-5">
+          <div className="w-16 h-16 rounded-full bg-[#08090B] text-[#FAF8F3] flex items-center justify-center mx-auto mb-5">
             <Lock className="w-7 h-7" />
           </div>
           <h1 className="font-serif text-3xl text-[#08090B] font-semibold mb-3">
@@ -171,7 +171,7 @@ export default function CheckoutClient() {
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#181A20]"
           >
             <span>Explore The Collection</span>
-            <ArrowRight className="w-4 h-4 text-[#CDF22B]" />
+            <ArrowRight className="w-4 h-4 text-[#FAF8F3]" />
           </Link>
         </Container>
       </div>
@@ -333,7 +333,7 @@ export default function CheckoutClient() {
       <div className="py-16 lg:py-24 bg-[#FAF8F3] min-h-screen text-[#08090B]">
         <Container className="max-w-2xl mx-auto">
           <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#08090B]/15 shadow-2xl text-center">
-            <div className="w-20 h-20 rounded-full bg-[#CDF22B] text-[#08090B] flex items-center justify-center mx-auto mb-6">
+            <div className="w-20 h-20 rounded-full bg-[#08090B] text-[#FAF8F3] flex items-center justify-center mx-auto mb-6">
               <CheckCircle2 className="w-10 h-10 stroke-[1.75]" />
             </div>
 
@@ -373,7 +373,6 @@ export default function CheckoutClient() {
                 href={`/account/orders/${createdOrder.id}`}
                 className="px-8 py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#17191E] transition-colors inline-flex items-center justify-center gap-2"
               >
-                <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
                 <span>View Order &amp; Tracking</span>
               </Link>
               <Link
@@ -396,7 +395,7 @@ export default function CheckoutClient() {
         <div className="mb-8 border-b border-[#08090B]/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-2 text-xs uppercase font-mono tracking-[0.25em] text-[#08090B]/60 font-semibold mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+              <span className="w-2 h-2 rounded-full bg-[#08090B]" />
               <span>SECURE CHECKOUT</span>
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold">
@@ -413,7 +412,7 @@ export default function CheckoutClient() {
         {!isAuthenticated ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 p-7 sm:p-10 rounded-3xl bg-[#08090B] text-[#FAF8F3] border border-[#08090B] shadow-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CDF22B] text-[#08090B] text-[10px] font-mono font-bold uppercase tracking-wider mb-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8F3] text-[#08090B] text-[10px] font-mono font-bold uppercase tracking-wider mb-5">
                 STEP 1 OF 2 • QUICK SIGN IN
               </div>
 
@@ -430,7 +429,7 @@ export default function CheckoutClient() {
                 type="button"
                 disabled={googleConfigured === false}
                 onClick={() => signInWithGoogle('/checkout')}
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-xs uppercase tracking-[0.16em] font-bold hover:bg-[#d9f756] transition-all inline-flex items-center justify-center gap-3 disabled:opacity-50 cursor-pointer shadow-lg"
+                className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#FAF8F3] text-[#08090B] font-mono text-xs uppercase tracking-[0.16em] font-bold hover:bg-white transition-all inline-flex items-center justify-center gap-3 disabled:opacity-50 cursor-pointer shadow-lg"
               >
                 <GoogleLogo className="w-4 h-4 shrink-0" />
                 <span>Continue with Google to Checkout</span>
@@ -439,7 +438,7 @@ export default function CheckoutClient() {
 
               <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-4 text-[11px] font-mono text-white/50">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#CDF22B]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-white/75" />
                   Encrypted Session
                 </span>
                 <span>• Instant return to Checkout after login</span>
@@ -574,7 +573,7 @@ export default function CheckoutClient() {
                                     +91 {addr.phone}
                                   </span>
                                   {addr.isDefault && (
-                                    <span className="px-2 py-0.5 rounded-full text-[9px] bg-[#CDF22B] text-[#08090B] font-mono font-bold">
+                                    <span className="px-2 py-0.5 rounded-full text-[9px] bg-[#08090B] text-[#FAF8F3] font-mono font-bold">
                                       DEFAULT
                                     </span>
                                   )}
@@ -761,7 +760,7 @@ export default function CheckoutClient() {
                                 <span className="font-sans font-semibold text-sm text-[#08090B]">
                                   Prepaid (UPI, Cards, Net Banking)
                                 </span>
-                                <span className="px-2 py-0.5 rounded-full text-[9px] bg-[#CDF22B] text-[#08090B] font-mono font-bold uppercase">
+                                <span className="px-2 py-0.5 rounded-full text-[9px] bg-[#08090B] text-[#FAF8F3] font-mono font-bold uppercase">
                                   {razorpayConfigured === false ? 'GATEWAY SETUP PENDING' : 'RAZORPAY SECURE'}
                                 </span>
                               </div>
@@ -933,16 +932,15 @@ export default function CheckoutClient() {
                       className="mt-6 w-full py-4 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono uppercase tracking-[0.14em] font-semibold text-xs hover:bg-[#17191E] transition-all flex items-center justify-center gap-2.5 shadow-lg disabled:opacity-50 cursor-pointer"
                     >
                       {loading ? (
-                        <RefreshCw className="w-4 h-4 animate-spin text-[#CDF22B]" />
+                        <RefreshCw className="w-4 h-4 animate-spin text-[#FAF8F3]" />
                       ) : (
                         <>
-                          <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
                           <span>
                             {paymentMethod === 'PREPAID'
                               ? `Pay ₹${breakdown.grandTotal.toLocaleString('en-IN')} via Razorpay`
                               : `Confirm Order (₹${breakdown.grandTotal.toLocaleString('en-IN')} COD)`}
                           </span>
-                          <ArrowRight className="w-4 h-4 text-[#CDF22B]" />
+                          <ArrowRight className="w-4 h-4 text-[#FAF8F3]" />
                         </>
                       )}
                     </button>

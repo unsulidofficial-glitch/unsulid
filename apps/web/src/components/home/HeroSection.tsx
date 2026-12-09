@@ -38,11 +38,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
           {/* LEFT EDITORIAL COLUMN */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
             <div data-reveal="left" className="flex items-center gap-3 mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+              <span className="w-2 h-2 rounded-full bg-[#08090B] animate-unsulid-dot" />
               <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.26em] text-[#08090B]/70 font-semibold">
                 UNSULID HIGH CLASS • EAU DE PARFUM
               </span>
-              <span className="w-10 h-[1.5px] bg-[#CDF22B]" />
+              <span className="w-10 h-[1.5px] bg-[#08090B]/30" />
             </div>
 
             <h1
@@ -55,7 +55,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
                 Crafted for Presence
                 <span
                   aria-hidden="true"
-                  className="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#CDF22B] ml-1.5 align-baseline animate-unsulid-dot"
+                  className="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#08090B] ml-1.5 align-baseline"
                 />
               </span>
             </h1>
@@ -88,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
                 className="luxury-sheen-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-[#17191E] transition-all shadow-lg"
               >
                 <span>Experience Black</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#FAF8F3]/80" />
               </Link>
             </div>
           </div>
@@ -105,10 +105,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
                   href="/product/the-inaugural-duet"
                   className="group block relative aspect-[4/4.2] w-full rounded-[2rem] overflow-hidden bg-[#08090B] border border-[#08090B]/20"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="animate-unsulid-orb absolute top-6 right-6 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-[#CDF22B] to-[#98BA10] shadow-[0_0_55px_rgba(205,242,43,0.5)] pointer-events-none z-10 opacity-90"
-                  />
                   <Image
                     src="/images/banners/hero-quiet-luxury.jpg"
                     alt="UNSULID HIGH CLASS and BLACK 50ml Eau de Parfum bottles"
@@ -124,12 +120,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
 
                   <div className="animate-unsulid-float absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#08090B]/90 backdrop-blur-md border border-white/15 text-[#FAF8F3]">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+                      <span className="w-2 h-2 rounded-full bg-[#FAF8F3]/80" />
                       <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
                         HIGH CLASS • BLACK
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] text-[#CDF22B] font-bold">
+                    <span className="font-mono text-[10px] text-[#FAF8F3]/75 font-bold">
                       50 ML EDP
                     </span>
                   </div>
@@ -148,7 +144,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
                   {tag}
                 </span>
               ))}
-              <span className="w-5 h-[2px] bg-[#CDF22B] mt-1" />
+              <span className="w-5 h-[2px] bg-[#08090B]/30 mt-1" />
             </div>
           </div>
         </div>

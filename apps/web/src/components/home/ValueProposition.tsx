@@ -54,12 +54,12 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({ className })
           className="max-w-2xl mx-auto text-center mb-14 sm:mb-20"
         >
           <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+            <span className="w-2 h-2 rounded-full bg-[#08090B] animate-unsulid-dot" />
             <span>MAISON PHILOSOPHY &amp; CRAFTSMANSHIP</span>
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold tracking-tight mb-4">
             The Three Pillars of Haute Parfumerie
-            <span className="inline-block w-2 h-2 rounded-full bg-[#CDF22B] ml-1.5" />
+            <span className="inline-block w-2 h-2 rounded-full bg-[#08090B] ml-1.5" />
           </h2>
           <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed max-w-lg mx-auto">
             Every flacon leaving our atelier is formulated without compromise, blending classical compounding disciplines with contemporary olfactory silhouettes.
@@ -84,7 +84,14 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({ className })
                     : 'bg-white text-[#08090B] border-[#08090B]/12 hover:border-[#08090B]/40 shadow-[0_8px_28px_rgba(8,9,11,0.04)] hover:shadow-[0_22px_55px_rgba(8,9,11,0.1)]'
                 )}
               >
-                <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-[11px] font-bold mb-4 transition-transform duration-300 group-hover:scale-105">
+                <span
+                  className={cn(
+                    'inline-flex items-center justify-center px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold mb-4 transition-transform duration-300 group-hover:scale-105',
+                    isCenterHighlight
+                      ? 'bg-[#FAF8F3] text-[#08090B]'
+                      : 'bg-[#08090B] text-[#FAF8F3]'
+                  )}
+                >
                   {pillar.number}
                 </span>
                 <h3
@@ -98,7 +105,7 @@ export const ValueProposition: React.FC<ValuePropositionProps> = ({ className })
                 <span
                   className={cn(
                     'text-[10px] font-mono uppercase tracking-[0.2em] font-semibold mb-4 block',
-                    isCenterHighlight ? 'text-[#CDF22B]' : 'text-[#08090B]/55'
+                    isCenterHighlight ? 'text-[#FAF8F3]/75' : 'text-[#08090B]/55'
                   )}
                 >
                   {pillar.subtitle}

@@ -38,18 +38,18 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ className 
       <Container size="narrow">
         <div
           data-reveal="zoom"
-          className="bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] hover:border-[#CDF22B]/35 p-8 sm:p-12 shadow-2xl flex flex-col items-center text-center max-w-2xl mx-auto transition-colors duration-500"
+          className="bg-[#08090B] text-[#FAF8F3] rounded-3xl border border-[#08090B] hover:border-white/25 p-8 sm:p-12 shadow-2xl flex flex-col items-center text-center max-w-2xl mx-auto transition-colors duration-500"
         >
           {/* Eyebrow */}
-          <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#CDF22B] font-semibold mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+          <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#FAF8F3]/75 font-semibold mb-3">
+            <span className="w-2 h-2 rounded-full bg-white/80" />
             <span>MAISON PRIVILÈGE</span>
           </span>
 
           {/* Heading */}
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight text-[#FAF8F3] font-semibold leading-[1.12] mb-4">
             The Private Circle
-            <span className="inline-block w-2 h-2 rounded-full bg-[#CDF22B] ml-1.5" />
+            <span className="inline-block w-2 h-2 rounded-full bg-white ml-1.5" />
           </h2>
 
           {/* Description */}
@@ -59,7 +59,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ className 
 
           {/* Form / Success state */}
           {isSubmitted ? (
-            <div className="flex items-center gap-2 p-4 rounded-2xl bg-[#CDF22B] text-[#08090B] text-xs sm:text-sm font-sans font-semibold animate-fadeIn">
+            <div className="flex items-center gap-2 p-4 rounded-2xl bg-[#FAF8F3] text-[#08090B] text-xs sm:text-sm font-sans font-semibold animate-fadeIn">
               <Check className="w-4 h-4 shrink-0" />
               <span>You have been added to the private UNSULID invitation registry.</span>
             </div>
@@ -77,14 +77,14 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ className 
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address..."
                   aria-label="Email address for newsletter"
-                  className="w-full bg-[#FAF8F3] border border-white/15 rounded-full py-3.5 pl-11 pr-4 text-xs font-sans text-[#08090B] placeholder:text-[#08090B]/45 focus:outline-none focus:border-[#CDF22B] transition-colors shadow-none"
+                  className="w-full bg-[#FAF8F3] border border-white/15 rounded-full py-3.5 pl-11 pr-4 text-xs font-sans text-[#08090B] placeholder:text-[#08090B]/45 focus:outline-none focus:border-white transition-colors shadow-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="luxury-sheen-btn shrink-0 px-7 py-3.5 rounded-full bg-[#CDF22B] text-[#08090B] text-xs font-mono uppercase tracking-[0.18em] font-bold hover:bg-[#d8f653] transition-colors disabled:opacity-50 active:scale-95"
+                className="luxury-sheen-btn shrink-0 px-7 py-3.5 rounded-full bg-[#FAF8F3] text-[#08090B] text-xs font-mono uppercase tracking-[0.18em] font-bold hover:bg-white transition-colors disabled:opacity-50 active:scale-95"
               >
                 {isLoading ? 'Registering...' : 'Join Circle'}
               </button>

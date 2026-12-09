@@ -131,14 +131,14 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
         >
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+              <span className="w-2 h-2 rounded-full bg-[#08090B] animate-unsulid-dot" />
               <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold">
                 THE INAUGURAL ARCHIVES
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-[#08090B] font-semibold tracking-tight">
               The Signature Flacons
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#08090B] ml-1.5" />
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed mt-3">
               Signature Eau de Parfum expressions crafted for Indian daytime and evening wardrobes — individually or together in The Inaugural Duet.
@@ -197,7 +197,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                       </span>
                     </div>
                     <div className="absolute bottom-3 right-3 bg-[#08090B]/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15 z-10">
-                      <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-[#CDF22B] font-bold">
+                      <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-[#FAF8F3] font-bold">
                         {product.isBundle ? '2 BOTTLES EDP' : 'EAU DE PARFUM'}
                       </span>
                     </div>
@@ -254,7 +254,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                       className={cn(
                         'luxury-sheen-btn w-full py-3 rounded-full border text-center text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer',
                         isAdded
-                          ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
+                          ? 'bg-[#08090B] text-[#FAF8F3] border-[#08090B]'
                           : 'border-[#08090B]/25 text-[#08090B] hover:border-[#08090B]'
                       )}
                     >
@@ -277,7 +277,7 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({ classNam
                       className="luxury-sheen-btn w-full py-3 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#181A20] text-center text-[11px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>Checkout</span>
-                      <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#FAF8F3]/80" />
                     </button>
                   </div>
                 </div>

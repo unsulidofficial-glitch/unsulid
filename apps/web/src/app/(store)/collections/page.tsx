@@ -95,12 +95,12 @@ export default function CollectionsPage() {
       <Container>
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#08090B]/70 font-semibold mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+            <span className="w-2 h-2 rounded-full bg-[#08090B]" />
             <span>Curated Fragrance Collections</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#08090B] tracking-tight mb-4">
             The Fragrance Collections
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#08090B] ml-1.5" />
           </h1>
           <p className="font-sans text-sm sm:text-base text-[#52545B] leading-relaxed">
             Explore UNSULID HIGH CLASS Eau de Parfum editions curated by occasion and wardrobe style across India.
@@ -127,7 +127,7 @@ export default function CollectionsPage() {
                   {col.tag}
                 </span>
                 <div className="absolute bottom-5 left-6 right-6 text-white">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#CDF22B] block mb-1">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/75 block mb-1">
                     {col.subtitle}
                   </span>
                   <h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight">
@@ -163,7 +163,7 @@ export default function CollectionsPage() {
         </div>
 
         <div className="rounded-3xl bg-[#08090B] text-white p-8 sm:p-10 text-center">
-          <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#CDF22B] block mb-2">
+          <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-white/75 block mb-2">
             UPCOMING • UNPUBLISHED
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl mb-2">
@@ -174,7 +174,7 @@ export default function CollectionsPage() {
           </p>
           <Link
             href="/#newsletter"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-xs uppercase tracking-[0.16em] font-bold"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FAF8F3] text-[#08090B] font-mono text-xs uppercase tracking-[0.16em] font-bold hover:bg-white transition-colors"
           >
             <span>Join Private Circle Updates</span>
             <ArrowRight className="w-3.5 h-3.5" />

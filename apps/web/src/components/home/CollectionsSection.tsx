@@ -74,14 +74,14 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({ classNam
         <div data-reveal="" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
           <div>
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+              <span className="w-2 h-2 rounded-full bg-[#08090B] animate-unsulid-dot" />
               <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold">
                 THE OLFACTORY FAMILIES
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold tracking-tight">
               Curated Fragrance Families
-              <span className="inline-block w-2 h-2 rounded-full bg-[#CDF22B] ml-1.5 animate-unsulid-dot" />
+              <span className="inline-block w-2 h-2 rounded-full bg-[#08090B] ml-1.5" />
             </h2>
           </div>
 
@@ -111,7 +111,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({ classNam
               >
                 <div>
                   <div className="flex items-center justify-between mb-8">
-                    <span className="font-serif text-2xl text-neutral-400 font-light group-hover:text-[#CDF22B] transition-colors">
+                    <span className="font-serif text-2xl text-neutral-400 font-light group-hover:text-white transition-colors">
                       {realm.numeral}
                     </span>
                     <span className="text-[8.5px] font-sans uppercase tracking-[0.24em] text-neutral-400 group-hover:text-white/60 font-semibold transition-colors">
@@ -132,7 +132,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({ classNam
                   <span className="text-[9.5px] font-sans uppercase tracking-[0.18em] text-neutral-500 group-hover:text-white/80 font-medium transition-colors">
                     {realm.signature}
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#CDF22B] group-hover:translate-x-1 transition-all" />
+                  <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-white group-hover:translate-x-1 transition-all" />
                 </div>
               </Link>
             </TiltCard>

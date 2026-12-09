@@ -43,9 +43,9 @@ export default function HomeFAQSection() {
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-4">
+          <div data-reveal="left" className="lg:col-span-4">
             <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.26em] text-[#08090B]/65 font-semibold mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+              <span className="w-2 h-2 rounded-full bg-[#08090B] animate-unsulid-dot" />
               <span>BRAND KNOWLEDGE &amp; FAQ</span>
             </span>
 
@@ -61,7 +61,7 @@ export default function HomeFAQSection() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/shop"
-                className="inline-flex items-center px-5 py-2.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-[10px] uppercase tracking-[0.18em] font-semibold hover:bg-[#17191E] transition-colors"
+                className="luxury-sheen-btn inline-flex items-center px-5 py-2.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-[10px] uppercase tracking-[0.18em] font-semibold hover:bg-[#17191E] transition-colors"
               >
                 Shop UNSULID
               </Link>
@@ -74,18 +74,18 @@ export default function HomeFAQSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-8 space-y-3">
+          <div data-reveal="right" className="lg:col-span-8 space-y-3">
             {homeFaqs.map((faq) => (
               <details
                 key={faq.question}
                 open
-                className="group rounded-2xl bg-white border border-[#08090B]/12 px-5 py-4 sm:px-6 sm:py-5"
+                className="group rounded-2xl bg-white border border-[#08090B]/12 px-5 py-4 sm:px-6 sm:py-5 transition-colors hover:border-[#08090B]/30"
               >
                 <summary className="list-none cursor-pointer flex items-center justify-between gap-4 font-serif text-lg sm:text-xl font-semibold text-[#08090B]">
                   <span>{faq.question}</span>
                   <span
                     aria-hidden="true"
-                    className="w-2.5 h-2.5 rounded-full bg-[#08090B]/20 group-open:bg-[#CDF22B] shrink-0 transition-colors"
+                    className="w-2.5 h-2.5 rounded-full bg-[#08090B]/20 group-open:bg-[#08090B] shrink-0 transition-colors"
                   />
                 </summary>
                 <p className="mt-3 font-sans text-xs sm:text-sm text-[#08090B]/75 leading-relaxed">

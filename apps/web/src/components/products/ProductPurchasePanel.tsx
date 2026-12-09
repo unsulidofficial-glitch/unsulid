@@ -216,7 +216,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             className={cn(
               'inline-flex items-center gap-2 px-4 h-10 rounded-full border text-[10px] font-mono uppercase tracking-wider font-semibold transition-colors cursor-pointer',
               isFav
-                ? 'bg-[#08090B] text-[#CDF22B] border-[#08090B]'
+                ? 'bg-[#08090B] text-[#FAF8F3] border-[#08090B]'
                 : 'bg-[#FAF8F3] text-[#08090B] border-[#08090B]/20 hover:border-[#08090B]'
             )}
           >
@@ -234,7 +234,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             className={cn(
               'py-3.5 px-4 rounded-full border text-[11px] font-mono font-semibold tracking-[0.16em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer disabled:opacity-50',
               isAdded
-                ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
+                ? 'bg-[#08090B] text-[#FAF8F3] border-[#08090B]'
                 : 'bg-[#FAF8F3] text-[#08090B] border-[#08090B] hover:bg-[#08090B] hover:text-[#FAF8F3]'
             )}
           >
@@ -266,8 +266,7 @@ export const ProductPurchasePanel: React.FC<ProductPurchasePanelProps> = ({
             className="py-3.5 px-4 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[11px] font-mono font-semibold tracking-[0.16em] uppercase transition-all duration-300 flex items-center justify-center gap-2 select-none cursor-pointer shadow-lg disabled:opacity-50"
           >
             <span>Checkout</span>
-            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
-            <ArrowRight className="w-3.5 h-3.5 text-[#CDF22B]" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#FAF8F3]" />
           </button>
         </div>
       </div>

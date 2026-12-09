@@ -75,7 +75,7 @@ export default function AboutPage() {
 
         <div className="relative rounded-3xl overflow-hidden bg-[#08090B] text-white p-8 sm:p-14 mb-16 shadow-xl">
           <div className="relative z-10 max-w-2xl">
-            <span className="text-xs uppercase tracking-[0.25em] text-[#CDF22B] font-mono font-semibold block mb-2">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#FAF8F3]/75 font-mono font-semibold block mb-2">
               Surat Fragrance &amp; Logistics Hub
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl font-normal mb-4">
@@ -86,15 +86,15 @@ export default function AboutPage() {
             </p>
             <div className="grid grid-cols-3 gap-4 max-w-md text-xs font-sans text-[#FAF8F3]">
               <div className="bg-white/10 rounded-2xl p-3.5">
-                <strong className="font-serif text-xl sm:text-2xl text-[#CDF22B] block">EDP</strong>
+                <strong className="font-serif text-xl sm:text-2xl text-white block">EDP</strong>
                 <span>50 ml Format</span>
               </div>
               <div className="bg-white/10 rounded-2xl p-3.5">
-                <strong className="font-serif text-xl sm:text-2xl text-[#CDF22B] block">₹1,499+</strong>
+                <strong className="font-serif text-xl sm:text-2xl text-white block">₹1,499+</strong>
                 <span>Direct Pricing</span>
               </div>
               <div className="bg-white/10 rounded-2xl p-3.5">
-                <strong className="font-serif text-xl sm:text-2xl text-[#CDF22B] block">Pan-India</strong>
+                <strong className="font-serif text-xl sm:text-2xl text-white block">Pan-India</strong>
                 <span>Surat Dispatch</span>
               </div>
             </div>

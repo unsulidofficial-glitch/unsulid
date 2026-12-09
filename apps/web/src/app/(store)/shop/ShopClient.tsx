@@ -97,7 +97,7 @@ function ShopContent({ products }: { products: ProductDetailData[] }) {
       <Container>
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+            <span className="w-2 h-2 rounded-full bg-[#08090B]" />
             <span>UNSULID HIGH CLASS • CATALOG</span>
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#08090B] tracking-tight mb-3">
@@ -288,7 +288,7 @@ function ShopContent({ products }: { products: ProductDetailData[] }) {
                           className={cn(
                             'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-mono uppercase tracking-[0.12em] font-semibold transition-all cursor-pointer disabled:opacity-50',
                             isAdded
-                              ? 'bg-[#CDF22B] text-[#08090B]'
+                              ? 'bg-[#08090B] text-[#FAF8F3] ring-2 ring-[#08090B]/20'
                               : 'bg-[#08090B] text-white hover:bg-neutral-800'
                           )}
                         >
@@ -335,7 +335,7 @@ function ShopContent({ products }: { products: ProductDetailData[] }) {
         {showUpcoming && (
           <div className="bg-[#08090B] text-white rounded-3xl border border-neutral-800 p-8 sm:p-12">
             <div className="max-w-2xl mb-10">
-              <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#CDF22B] font-semibold block mb-2">
+              <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-white/75 font-semibold block mb-2">
                 FORTHCOMING • UNPUBLISHED
               </span>
               <h2 className="font-serif text-3xl text-white font-normal mb-2">
@@ -354,7 +354,7 @@ function ShopContent({ products }: { products: ProductDetailData[] }) {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-[#CDF22B] flex items-center gap-1.5">
+                      <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-white/75 flex items-center gap-1.5">
                         <Lock className="w-3 h-3" />
                         VAULT 0{idx + 1}
                       </span>
@@ -375,7 +375,7 @@ function ShopContent({ products }: { products: ProductDetailData[] }) {
                     </span>
                     <Link
                       href="/#newsletter"
-                      className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#CDF22B] hover:underline inline-flex items-center gap-1"
+                      className="text-[11px] font-mono uppercase tracking-[0.16em] text-white hover:underline inline-flex items-center gap-1"
                     >
                       <span>Notify Me</span>
                       <ArrowRight className="w-3 h-3" />

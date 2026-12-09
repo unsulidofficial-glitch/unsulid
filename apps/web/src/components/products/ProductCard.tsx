@@ -176,7 +176,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               className={cn(
                 'py-2.5 rounded-full border text-[10px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-95',
                 isAdded
-                  ? 'bg-[#CDF22B] text-[#08090B] border-[#08090B]'
+                  ? 'bg-[#08090B] text-[#FAF8F3] border-[#08090B]'
                   : 'border-[#08090B]/25 text-[#08090B] hover:border-[#08090B]'
               )}
             >
@@ -190,7 +190,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               className="luxury-sheen-btn py-2.5 rounded-full bg-[#08090B] text-[#FAF8F3] hover:bg-[#17191E] text-[10px] font-mono uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
             >
               <span>Checkout</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#FAF8F3]/80" />
             </button>
           </div>
         </div>

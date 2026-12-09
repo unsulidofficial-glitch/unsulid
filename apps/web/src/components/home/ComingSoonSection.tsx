@@ -22,12 +22,12 @@ export const ComingSoonSection: React.FC<ComingSoonSectionProps> = ({ className 
       <Container className="relative z-10">
         <div data-reveal="" className="max-w-xl mx-auto text-center mb-12 sm:mb-16">
           <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+            <span className="w-2 h-2 rounded-full bg-[#08090B] animate-unsulid-dot" />
             <span>THE PRIVATE VAULT</span>
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-[#08090B] font-semibold tracking-tight mb-4">
             Upcoming Releases (Unpublished)
-            <span className="inline-block w-2 h-2 rounded-full bg-[#CDF22B] ml-1.5" />
+            <span className="inline-block w-2 h-2 rounded-full bg-[#08090B] ml-1.5" />
           </h2>
           <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed max-w-md mx-auto">
             Three future editions are currently planned under {PRIVATE_VAULT_UPCOMING.collectionName} and remain unpublished until official release.
@@ -46,11 +46,11 @@ export const ComingSoonSection: React.FC<ComingSoonSectionProps> = ({ className 
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-[9px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] flex items-center gap-1.5">
-                    <Lock className="w-3 h-3 text-[#CDF22B] transition-transform duration-300 group-hover:scale-110" />
+                  <span className="text-[9px] font-mono uppercase tracking-[0.24em] text-[#FAF8F3]/75 flex items-center gap-1.5">
+                    <Lock className="w-3 h-3 text-[#FAF8F3]/80 transition-transform duration-300 group-hover:scale-110" />
                     VAULT EDITION 0{index + 1}
                   </span>
-                  <span className="text-[9px] font-mono uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-[#CDF22B] text-[#08090B] font-bold">
+                  <span className="text-[9px] font-mono uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-[#FAF8F3] text-[#08090B] font-bold">
                     UNPUBLISHED
                   </span>
                 </div>
@@ -69,7 +69,7 @@ export const ComingSoonSection: React.FC<ComingSoonSectionProps> = ({ className 
                 </span>
                 <Link
                   href="/#newsletter"
-                  className="text-[11px] font-mono text-[#CDF22B] font-semibold uppercase tracking-wider hover:underline transition-transform duration-300 group-hover:translate-x-0.5"
+                  className="text-[11px] font-mono text-[#FAF8F3] font-semibold uppercase tracking-wider hover:underline transition-transform duration-300 group-hover:translate-x-0.5"
                 >
                   Notify Me
                 </Link>

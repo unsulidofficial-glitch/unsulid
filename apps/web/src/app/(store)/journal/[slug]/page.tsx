@@ -234,7 +234,7 @@ export default function JournalArticlePage({ params }: { params: { slug: string 
         {/* Internal Product CTAs */}
         <div className="rounded-3xl bg-[#08090B] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] block mb-1">
+            <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-white/75 block mb-1">
               EXPLORE THE COLLECTION
             </span>
             <h2 className="font-serif text-2xl text-white">Continue Exploring {BRAND_NAME}</h2>
@@ -244,7 +244,7 @@ export default function JournalArticlePage({ params }: { params: { slug: string 
               <Link
                 key={lnk.href}
                 href={lnk.href}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-[#08090B] text-xs font-mono font-semibold hover:bg-[#CDF22B] transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-[#08090B] text-xs font-mono font-semibold hover:bg-[#FAF8F3]/90 transition-colors"
               >
                 <span>{lnk.label}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

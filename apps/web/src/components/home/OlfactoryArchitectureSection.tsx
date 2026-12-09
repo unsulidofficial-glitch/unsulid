@@ -140,14 +140,14 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
         >
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B] animate-unsulid-dot" />
+              <span className="w-2 h-2 rounded-full bg-[#08090B] animate-unsulid-dot" />
               <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/60 font-semibold">
                 EAU DE PARFUM WARDROBE
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-[#08090B] font-semibold tracking-tight">
               Compare HIGH CLASS &amp; BLACK
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#CDF22B] ml-1.5" />
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#08090B] ml-1.5" />
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#08090B]/65 leading-relaxed mt-3">
               Inspect verified specifications for both active 50 ml Eau de Parfum expressions — choose the edition tailored to your schedule, or pair both in The Inaugural Duet.
@@ -173,7 +173,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
                   <span
                     className={cn(
                       'text-[8.5px] font-mono uppercase tracking-[0.22em] block',
-                      isSelected ? 'text-[#CDF22B]' : 'text-[#08090B]/45'
+                      isSelected ? 'text-white/75' : 'text-[#08090B]/45'
                     )}
                   >
                     {item.code}
@@ -242,7 +242,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
           >
             <div className="space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-white/15">
-                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#CDF22B] font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-white/75 font-semibold">
                   {active.concentration} • {active.volume}
                 </span>
                 <span className="font-serif text-2xl text-white">
@@ -254,9 +254,9 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
                 {active.highlights.map((item) => (
                   <div
                     key={item.label}
-                    className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] hover:border-[#CDF22B]/30 transition-all duration-300"
+                    className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] hover:border-white/25 transition-all duration-300"
                   >
-                    <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-[#CDF22B] block mb-1">
+                    <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-white/70 block mb-1">
                       {item.label}
                     </span>
                     <h4 className="font-serif text-xl text-white mb-1">{item.value}</h4>
@@ -270,7 +270,7 @@ export const OlfactoryArchitectureSection: React.FC<OlfactoryArchitectureSection
               <button
                 type="button"
                 onClick={handleReserve}
-                className="luxury-sheen-btn flex-1 py-3.5 px-6 rounded-full bg-[#CDF22B] text-[#08090B] font-mono text-xs uppercase tracking-[0.18em] font-bold hover:bg-[#d8f653] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="luxury-sheen-btn flex-1 py-3.5 px-6 rounded-full bg-[#FAF8F3] text-[#08090B] font-mono text-xs uppercase tracking-[0.18em] font-bold hover:bg-white transition-colors inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 {added ? (
                   <>

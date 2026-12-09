@@ -75,7 +75,7 @@ export const GoogleAuthModal: React.FC = () => {
 
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#08090B] text-[#CDF22B] mb-3 shadow-md">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#08090B] text-[#FAF8F3] mb-3 shadow-md">
             <ShieldCheck className="w-6 h-6 stroke-[1.5]" />
           </div>
           <span className="block text-[10px] uppercase font-mono tracking-[0.25em] text-[#08090B]/60 font-semibold">
@@ -118,14 +118,13 @@ export const GoogleAuthModal: React.FC = () => {
           >
             {redirecting ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin text-[#CDF22B]" />
+                <RefreshCw className="w-4 h-4 animate-spin text-[#FAF8F3]" />
                 <span>Connecting to Google...</span>
               </>
             ) : (
               <>
                 <GoogleLogo className="w-5 h-5 shrink-0" />
                 <span>Continue with Google</span>
-                <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
               </>
             )}
           </button>

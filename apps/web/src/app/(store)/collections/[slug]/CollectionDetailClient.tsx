@@ -62,7 +62,7 @@ export default function CollectionDetailClient({
 
         <div className="relative rounded-3xl overflow-hidden bg-[#08090B] text-white p-8 sm:p-12 mb-12 shadow-lg">
           <div className="relative z-10 max-w-2xl">
-            <span className="text-xs uppercase tracking-[0.25em] text-[#CDF22B] font-semibold block mb-3 font-mono">
+            <span className="text-xs uppercase tracking-[0.25em] text-white/75 font-semibold block mb-3 font-mono">
               {collection.tagline}
             </span>
             <h1 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-white mb-4">
@@ -212,7 +212,7 @@ export default function CollectionDetailClient({
         {/* Unpublished Private Vault Notice */}
         <div className="bg-[#08090B] text-white border border-[#08090B] rounded-3xl p-8 sm:p-12">
           <div className="max-w-2xl mb-8">
-            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#CDF22B] font-semibold mb-2">
+            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-white/75 font-semibold mb-2">
               <Lock className="w-3.5 h-3.5" />
               <span>Unpublished • Forthcoming</span>
             </span>
@@ -231,7 +231,7 @@ export default function CollectionDetailClient({
                 className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#CDF22B] block mb-2">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-white/75 block mb-2">
                     Edition 0{idx + 1} • Unpublished
                   </span>
                   <h3 className="font-serif text-xl font-medium text-white mb-2">{edition}</h3>
@@ -244,7 +244,7 @@ export default function CollectionDetailClient({
                   <span className="text-[11px] font-sans text-white/50">Private Circle Alert</span>
                   <Link
                     href="/#newsletter"
-                    className="text-xs font-mono text-[#CDF22B] inline-flex items-center gap-1 hover:underline"
+                    className="text-xs font-mono text-white inline-flex items-center gap-1 hover:underline"
                   >
                     <span>Notify Me</span>
                     <ArrowRight className="w-3 h-3" />

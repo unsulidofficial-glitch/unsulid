@@ -32,8 +32,8 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
               UNSULID HIGH CLASS is an Indian direct-to-consumer fragrance house dedicated to modern Eau de Parfum expressions crafted for everyday and evening wear.
             </p>
 
-            <div className="mt-6 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#CDF22B]">
-              <span className="w-2 h-2 rounded-full bg-[#CDF22B]" />
+            <div className="mt-6 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-300">
+              <span className="w-2 h-2 rounded-full bg-white/75" />
               <span>Eau de Parfum (EDP) • 50 ml Bottles</span>
             </div>
           </div>
