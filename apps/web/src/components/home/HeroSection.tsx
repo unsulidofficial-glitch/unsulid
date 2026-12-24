@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import TiltCard from '@/components/motion/TiltCard';
+import FlagshipStorefrontArchitectural from '@/components/store/FlagshipStorefrontArchitectural';
+import { useStoreEntrance } from '@/context/StoreEntranceContext';
 import { ProductDetailData, productsData } from '@/data/products';
 import { cn } from '@/lib/utils';
 
@@ -19,139 +19,94 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   className,
 }) => {
   const [pointerShift, setPointerShift] = useState({ x: 0, y: 0 });
+  const [isCardHovered, setIsCardHovered] = useState(false);
+  const { triggerEntrance, isEntering } = useStoreEntrance();
 
   const handleMouseMove = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 18;
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
     setPointerShift({ x: nx, y: ny });
   };
 
   return (
     <section
-      aria-label="UNSULID HIGH CLASS Flagship Campaign"
+      aria-label="UNSULID Flagship Boutique Entrance"
       onPointerMove={handleMouseMove}
-      onPointerLeave={() => setPointerShift({ x: 0, y: 0 })}
+      onPointerLeave={() => {
+        setPointerShift({ x: 0, y: 0 });
+        setIsCardHovered(false);
+      }}
       className={cn(
         'relative w-full overflow-hidden bg-[#FAF8F3] text-[#08090B] border-b border-[#08090B]/10',
         className
       )}
     >
-      <Container className="py-12 sm:py-18 lg:py-24 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* LEFT EDITORIAL COLUMN */}
-          <div className="lg:col-span-6 flex flex-col items-start text-left">
-            <div data-reveal="left" className="flex items-center gap-3 mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#08090B] animate-unsulid-dot" />
-              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.26em] text-[#08090B]/70 font-semibold">
-                UNSULID HIGH CLASS • EDITION 01
-              </span>
-              <span className="w-10 h-[1.5px] bg-[#08090B]/30" />
-            </div>
-
-            <h1
-              data-reveal=""
-              style={{ transitionDelay: '90ms' }}
-              className="font-serif text-5xl sm:text-6xl lg:text-[4.35rem] text-[#08090B] font-semibold leading-[0.98] tracking-tight mb-6"
-            >
-              UNSULID HIGH CLASS.{' '}
-              <span className="block">
-                Crafted for Presence
-                <span
-                  aria-hidden="true"
-                  className="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#08090B] ml-1.5 align-baseline"
-                />
-              </span>
-            </h1>
-
-            <p
-              data-reveal=""
-              style={{ transitionDelay: '180ms' }}
-              className="font-sans text-xs sm:text-sm text-[#08090B]/75 max-w-md leading-relaxed mb-9"
-            >
-              Our inaugural 50 ml Eau de Parfum built direct for India ({product.pricePlaceholder}). Quiet luxury, clean everyday poise, and Pan-India express shipping from Surat without retail middleman markups.
-            </p>
-
-            <div
-              data-reveal=""
-              style={{ transitionDelay: '260ms' }}
-              className="flex flex-wrap items-center gap-3 w-full sm:w-auto"
-            >
-              <a
-                href="#high-class-showcase"
-                className="luxury-sheen-btn inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full border border-[#08090B] bg-transparent text-[#08090B] font-mono text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-[#08090B] hover:text-[#FAF8F3] transition-all"
-              >
-                <span>Explore Bottle</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-
-              <Link
-                href="/product/high-class"
-                className="luxury-sheen-btn inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-[#17191E] transition-all shadow-lg"
-              >
-                <span>Shop High Class • {product.pricePlaceholder}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#FAF8F3]/80" />
-              </Link>
-            </div>
+      <Container className="py-6 sm:py-10 lg:py-12 relative z-10">
+        <div className="max-w-6xl mx-auto flex flex-col items-center text-center">
+          {/* Minimal Editorial Eyebrow */}
+          <div data-reveal="" className="inline-flex items-center gap-2.5 mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#08090B]" />
+            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-[#08090B]/65 font-semibold">
+              UNSULID® FLAGSHIP BOUTIQUE • SURAT
+            </span>
           </div>
 
-          {/* RIGHT SCULPTURAL FLACON FRAME */}
+          <h1
+            data-reveal=""
+            style={{ transitionDelay: '60ms' }}
+            className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] text-[#08090B] font-semibold leading-[1.06] tracking-tight mb-5 sm:mb-7"
+          >
+            Welcome to the Maison.
+          </h1>
+
+          {/* Large Roadside Flagship Storefront Building */}
           <div
             data-reveal="zoom"
-            style={{ transitionDelay: '150ms' }}
-            className="lg:col-span-6 grid grid-cols-12 gap-4 items-center"
+            style={{ transitionDelay: '120ms' }}
+            className="w-full"
           >
-            <div className="col-span-12 sm:col-span-10 relative">
-              <TiltCard
-                maxTilt={5.5}
-                className="rounded-[2rem] shadow-[0_30px_80px_rgba(8,9,11,0.28)]"
+            <TiltCard
+              maxTilt={1.8}
+              className="rounded-3xl shadow-[0_28px_80px_rgba(8,9,11,0.2)] border border-[#08090B]/20 overflow-hidden bg-[#090A0D]"
+            >
+              <button
+                type="button"
+                onMouseEnter={() => setIsCardHovered(true)}
+                onMouseLeave={() => setIsCardHovered(false)}
+                onClick={() => triggerEntrance('/shop')}
+                disabled={isEntering}
+                aria-label="Enter the UNSULID 360 degree flagship store"
+                className="group block relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-[#090A0D] cursor-pointer text-left"
               >
-                <Link
-                  href="/product/high-class"
-                  className="group block relative aspect-[4/4.2] w-full rounded-[2rem] overflow-hidden bg-[#08090B] border border-[#08090B]/20"
-                >
-                  <Image
-                    src="/images/products/high-class-quiet-luxury.jpg"
-                    alt="UNSULID HIGH CLASS 50ml Eau de Parfum Bottle"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover object-center select-none relative z-10 opacity-95 transition-transform duration-700 ease-out group-hover:scale-105"
-                    style={{
-                      transform: `translate3d(${pointerShift.x * -0.4}px, ${pointerShift.y * -0.4}px, 0) scale(1.03)`,
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#08090B]/85 via-transparent to-[#08090B]/20 pointer-events-none z-10" />
+                <FlagshipStorefrontArchitectural
+                  doorOpenProgress={isCardHovered ? 0.14 : 0}
+                  pointerShift={pointerShift}
+                />
+              </button>
+            </TiltCard>
+          </div>
 
-                  <div className="animate-unsulid-float absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#08090B]/90 backdrop-blur-md border border-white/15 text-[#FAF8F3]">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[#FAF8F3]/80" />
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
-                        HIGH CLASS • EDITION 01
-                      </span>
-                    </div>
-                    <span className="font-mono text-[10px] text-[#FAF8F3]/75 font-bold">
-                      50 ML EDP
-                    </span>
-                  </div>
-                </Link>
-              </TiltCard>
-            </div>
+          {/* Primary Button Directly Below Building (No Overlapping Image Over Button) */}
+          <div
+            data-reveal=""
+            style={{ transitionDelay: '200ms' }}
+            className="mt-7 sm:mt-8 flex flex-col items-center gap-3"
+          >
+            <button
+              type="button"
+              onClick={() => triggerEntrance('/shop')}
+              disabled={isEntering}
+              className="luxury-sheen-btn group inline-flex items-center justify-center gap-3 px-11 py-4 rounded-full bg-[#08090B] text-[#FAF8F3] font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] font-semibold hover:bg-[#17191E] transition-all shadow-[0_14px_35px_rgba(8,9,11,0.22)] active:scale-95 cursor-pointer disabled:opacity-70"
+            >
+              <span>Enter The Store</span>
+              <ArrowRight className="w-4 h-4 text-[#FAF8F3] transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
 
-            <div className="hidden sm:flex sm:col-span-2 flex-col items-start gap-2.5 pl-2 border-l border-[#08090B]/15">
-              {['HIGH CLASS', 'EDITION 01', '50 ML EDP', 'SURAT HUB'].map((tag, i) => (
-                <span
-                  key={tag}
-                  data-reveal="right"
-                  style={{ transitionDelay: `${220 + i * 70}ms` }}
-                  className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#08090B]/65 font-semibold hover:text-[#08090B] transition-colors"
-                >
-                  {tag}
-                </span>
-              ))}
-              <span className="w-5 h-[2px] bg-[#08090B]/30 mt-1" />
-            </div>
+            <span className="text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#08090B]/55">
+              {product.name} • Step Inside Our Roadside 360° Flagship Store
+            </span>
           </div>
         </div>
       </Container>

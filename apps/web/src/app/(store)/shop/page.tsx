@@ -3,21 +3,21 @@ import type { Metadata } from 'next';
 import ShopClient from './ShopClient';
 import JsonLd from '@/components/seo/JsonLd';
 import { BRAND_NAME, SITE_URL } from '@/data/products';
-import { getLiveCatalog } from '@/lib/catalog';
+import { fetchLiveMilestone, getLiveCatalog } from '@/lib/catalog';
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Shop Luxury Eau de Parfum India (HIGH CLASS, BLACK & The Duet)',
+  title: '360° Flagship Boutique & Shop | UNSULID®',
   description:
-    'Browse UNSULID HIGH CLASS (50 ml EDP, ₹1,499), BLACK (50 ml EDP, ₹1,699), and The Inaugural Duet (2 bottles, ₹2,599) with Pan-India express delivery.',
+    'Step inside the interactive UNSULID 360° Flagship Boutique to explore HIGH CLASS 50 ml Eau de Parfum and order direct across India.',
   alternates: {
     canonical: `${SITE_URL}/shop`,
   },
   openGraph: {
-    title: `Shop Luxury Eau de Parfum | ${BRAND_NAME}`,
+    title: `360° Flagship Boutique | ${BRAND_NAME}`,
     description:
-      'Explore active UNSULID 50 ml Eau de Parfum editions: HIGH CLASS (₹1,499), BLACK (₹1,699), and The Inaugural Duet (₹2,599).',
+      'Enter our 360° luxury perfume boutique and discover UNSULID HIGH CLASS (50 ml Eau de Parfum).',
     url: `${SITE_URL}/shop`,
     siteName: BRAND_NAME,
     locale: 'en_IN',
@@ -26,17 +26,17 @@ export const metadata: Metadata = {
 };
 
 export default async function ShopPage() {
-  const catalog = await getLiveCatalog();
+  const [catalog, milestone] = await Promise.all([getLiveCatalog(), fetchLiveMilestone()]);
+  const flagship = catalog.highClass;
 
   const shopSchema = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'CollectionPage',
-        name: 'Shop UNSULID HIGH CLASS Eau de Parfum Fragrances',
+        name: 'UNSULID 360° Flagship Store & HIGH CLASS Eau de Parfum',
         url: `${SITE_URL}/shop`,
-        description:
-          'Active UNSULID Eau de Parfum collection in India: HIGH CLASS, BLACK, and The Inaugural Duet.',
+        description: 'Interactive 360-degree UNSULID flagship store presenting HIGH CLASS 50 ml EDP.',
       },
       {
         '@type': 'BreadcrumbList',
@@ -46,30 +46,19 @@ export default async function ShopPage() {
         ],
       },
       {
-        '@type': 'ItemList',
-        numberOfItems: catalog.allActive.length,
-        itemListElement: catalog.allActive.map((product, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': 'Product',
-            name:
-              product.slug === 'the-inaugural-duet'
-                ? 'UNSULID The Inaugural Duet (2 × 50 ml Eau de Parfum)'
-                : `UNSULID ${product.name} 50 ml Eau de Parfum`,
-            url: `${SITE_URL}/product/${product.slug}`,
-            image: `${SITE_URL}${product.gallery[0]?.src || '/images/banners/hero-quiet-luxury.jpg'}`,
-            offers: {
-              '@type': 'Offer',
-              url: `${SITE_URL}/product/${product.slug}`,
-              priceCurrency: 'INR',
-              price: String(product.price),
-              availability: product.isAvailable
-                ? 'https://schema.org/InStock'
-                : 'https://schema.org/OutOfStock',
-            },
-          },
-        })),
+        '@type': 'Product',
+        name: `UNSULID ${flagship.name} 50 ml Eau de Parfum`,
+        url: `${SITE_URL}/product/${flagship.slug}`,
+        image: `${SITE_URL}${flagship.gallery[0]?.src || '/images/products/high-class-quiet-luxury.jpg'}`,
+        offers: {
+          '@type': 'Offer',
+          url: `${SITE_URL}/product/${flagship.slug}`,
+          priceCurrency: 'INR',
+          price: String(flagship.price),
+          availability: flagship.isAvailable
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/OutOfStock',
+        },
       },
     ],
   };
@@ -77,7 +66,7 @@ export default async function ShopPage() {
   return (
     <>
       <JsonLd data={shopSchema} />
-      <ShopClient products={catalog.allActive} />
+      <ShopClient product={flagship} milestone={milestone} />
     </>
   );
 }
